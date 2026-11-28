@@ -62,13 +62,16 @@ config_item     = IDENT , "=" , ( expr | STRING )               (* parameter ove
 (* ---------- assembly (format 0.2, spec/assembly.md) ---------- *)
 
 assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
-asm_item        = meta_decl | param_decl | instance_decl | ground_decl | tag_decl | config_decl
-                | reserved_stmt ;                               (* other statements: draft *)
+asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
+                | config_decl | reserved_stmt ;                               (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
                   [ override_block ] ;
 source_call     = ( "part" | "assembly" ) , "(" , STRING , ")" ;  (* a path, spec/assembly.md *)
 override_block  = "{" , { IDENT , "=" , expr , ( ";" | NEWLINE ) } , "}" ;
 ground_decl     = "ground" , IDENT ;
+(* the classic kinds of spec/assembly.md § Classic mates; the kind and its arguments are checked there *)
+mate_decl       = "mate" , IDENT , IDENT , "(" , reference , { "," , reference } , ")" ,
+                  [ "=" , expr ] , { arg } , [ suppress_clause ] ;
 
 
 (* ---------- reference geometry and features ---------- *)

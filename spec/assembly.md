@@ -4,9 +4,9 @@ Status: **draft** (Phase 2 of the format). Source requirements: 13 (Phase 2). De
 Sections become *normative* one by one as they are reviewed and covered by conformance cases; changes
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
-`config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29), and
-the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other
-section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+`config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
+the row `mate` with § Classic mates and § Solving (#33), and the part side (§ `meta`, § `connector`,
+§ `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -183,7 +183,8 @@ kernel-independent parameters.
 ## Assembly file
 
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance`, `ground`, `config`
-(parameter overrides and `suppress`, as in parts) and `tag`. The other statements, the `instance`
+(parameter overrides and `suppress`, as in parts), `tag` and `mate` (the classic kinds, § Classic
+mates). The other statements, the mate kinds that are not classic mates, the `instance`
 arguments `rev=`, `flexible` and `bom=`, `@hint(...)`, `skeleton(...)` and configuration overrides of
 instances are drafts; a tool that does not support one yet reports `E0001`.
 
@@ -292,8 +293,8 @@ sub-assembly's frame) to the frame of the assembly that contains it:
 `at=` and `rotate=` are **starting values** (soft), like coordinates in a sketch: an instance with no
 mate stays exactly there; a mated instance starts there. A grounded instance stays exactly there
 (hard). `@hint(x, y, z, qw, qx, qy, qz)` (millimetres and a unit quaternion) is a solved pose written
-by a tool and is used as the start when `at=` is absent. Until mates are specified (#33) every
-instance is placed exactly by its `at=` and `rotate=`.
+by a tool and is used as the start when `at=` is absent. A mated instance ends where the mates put it
+(§ Solving).
 
 ## Mates
 
@@ -302,13 +303,13 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 
 | Kind | Arguments (default primitive for a frame) | Removes | Orientation and options |
 | --- | --- | --- | --- |
-| `fastened(a, b)` | frame, frame | 6 | the frames coincide (same x, y, z); `rotate=<angle>` about z and `offset=(x, y, z)` in `b`'s frame |
+| `fastened(a, b)` | frame, frame | 6 | the frames coincide (same x, y, z), or with `opposed` meet z against z; `rotate=<angle>` about z and `offset=(x, y, z)` in `b`'s frame |
 | `coincident(a, b)` | point/point 3, point/line 2, point/plane 1, line/line 4, line/plane 2, plane/plane 3 (frame: `.xy`) | as listed | planes: `opposed` (default, normals opposite: faces touching) or `aligned`; lines: `aligned` (default) or `opposed` |
 | `concentric(a, b)` | line/line (frame: `.z`) | 4 | `aligned` (default) or `opposed` |
 | `parallel(a, b)` | line or plane pairs (frame: `.z`) | 2 | `aligned` (default) or `opposed` |
 | `perpendicular(a, b)` | line or plane pairs (frame: `.z`) | 1 | none |
-| `distance(a, b) = d` | point, line or plane pairs (frame: `.xy`) | 1 (planes: 3) | signed: positive along the normal (or z) of `b`; planes also take `opposed`/`aligned` |
-| `angle(a, b) = t` | line or plane pairs (frame: `.z`), `about=<line>` required | 1 | signed, right-handed about `about` |
+| `distance(a, b) = d` | point, line or plane pairs (frame: `.xy`) | 1 to 3 (§ Classic mates) | signed where a plane is involved; lines and planes are kept parallel; line and plane pairs also take `opposed`/`aligned` |
+| `angle(a, b) = t` | line or plane pairs (frame: `.z`), optional `about=<line>` | 1 | signed, right-handed about `about`; without it unsigned |
 | `tangent(a, b)` | published face and frame primitive or published face | 1 | `outside` (default) or `inside` |
 | `revolute(a, b)` | frame, frame | 5 | frames' z axes coincide, origins coincide; coordinate: angle of `a.x` about `b.z` from `b.x` |
 | `slider(a, b)` | frame, frame | 5 | z axes coincide, x axes parallel; coordinate: signed distance of `a.origin` from `b.origin` along `b.z` |
@@ -335,22 +336,112 @@ reported in the manifest.
 A mate whose primitives have the wrong kind is `E6101` (for example `concentric` on two planes); the
 message lists the primitives each argument offers.
 
+### Classic mates
+
+Status: **normative** (format 0.2, #33). This section makes the rows `fastened` ... `angle` of the
+table above precise; where the two differ, this section holds. The other kinds stay drafts (a tool
+that does not support one yet reports `E0001`).
+
+```
+mate pin_seat fastened(pin.pin_axis, clevis.pin) rotate=90 deg
+mate eye_on   concentric(eye.bearing, pin.pin_axis)
+mate eye_mid  coincident(eye.bearing.xy, pin.pin_axis.xy) aligned
+mate eye_tilt angle(eye.rod, clevis.rod) = 150 deg about=clevis.pin
+mate gap      distance(top.bottom, base.top) = 2 mm
+mate shafts   distance(gear_b.axis.z, gear_a.axis.z) = 60 mm
+```
+
+**Primitives.** An argument is a connector frame of an instance or one of its derived primitives
+(§ References): a *point* (`.origin`), a *line* (`.x`, `.y`, `.z`: a point and a unit direction) or a
+*plane* (`.xy`, `.yz`, `.xz`: a point and a unit normal). A bare frame stands for the kind's default
+primitive below. Published entities and datums are not arguments of these kinds (`E6101`; `tangent`
+and `cam` take published faces, #37; a datum is mated through a connector on it). The *direction* of a
+line is its direction, of a plane its normal. In the equations, `a` and `b` are the two arguments in
+the order written, `p` a primitive's point, `d` its direction, and `F` a frame (origin `o`, axes
+`x`, `y`, `z`), all in the assembly frame.
+
+| Kind | Default | Pairs and equations | Removes | Orientation |
+| --- | --- | --- | --- | --- |
+| `fastened(a, b)` | (frames only) | frame/frame: `F_a' = F_b · Trans(offset) · Rz(rotate)`: `a`'s origin is at `offset` in `b`'s frame, `a`'s axes are `b`'s turned by `rotate` about `b.z`; `F_a'` is `a`'s frame, or with `opposed` that frame turned a half turn about its x (its y and z reversed) | 6 | `aligned` (default: the frames coincide) or `opposed` (z against z: two face frames meeting face to face) |
+| `coincident(a, b)` | `.xy` | point/point `p_a = p_b`; point/line, line/point: the point lies on the line; point/plane, plane/point: on the plane; line/line: collinear; line/plane, plane/line: the line lies in the plane; plane/plane: the same plane | 3, 2, 1, 4, 2, 3 | line/line `aligned` (default) or `opposed`; plane/plane `opposed` (default: faces touching) or `aligned`; the others none |
+| `concentric(a, b)` | `.z` | line/line: collinear | 4 | `aligned` (default) or `opposed` |
+| `parallel(a, b)` | `.z` | line/line, plane/plane: `d_a = ±d_b`; line/plane, plane/line: the line's direction is perpendicular to the normal | 2, 2, 1 | line/line and plane/plane: `aligned` (default, `+`) or `opposed` (`−`); line/plane none |
+| `perpendicular(a, b)` | `.z` | line/line, plane/plane: `d_a · d_b = 0`; line/plane, plane/line: the line's direction is parallel to the normal (either sign) | 1, 1, 2 | none |
+| `distance(a, b) = s` | `.xy` | point/point `\|p_a − p_b\| = s`; point/line, line/point: the point's distance from the line is `s`; point/plane, plane/point: the point's signed distance from the plane, positive on the side its normal points to, is `s`; line/line: the lines are parallel (`d_a = ±d_b`) and `s` apart; line/plane, plane/line: the line is parallel to the plane and its signed distance from it is `s`; plane/plane: the planes are parallel and `(p_a − p_b) · d_b = s` | 1, 1, 1, 3, 2, 3 | line/line `aligned` (default) or `opposed`, as for `coincident`; plane/plane `opposed` (default) or `aligned`, as for `coincident`; the others none |
+| `angle(a, b) = t` | `.z` | line/line, plane/plane. With `about=<line>` (a frame: its `.z`): `t` is the angle from `b`'s direction to `a`'s, both projected onto the plane normal to `about`, right-handed about `about`'s direction. Without `about=`: `t` is the angle between the two directions, `0 deg < t < 180 deg` | 1 | none (with `about=` the sign of `t` chooses; without it the start chooses among the directions at that angle) |
+
+- **Order.** For the mixed pairs either order is accepted. `distance` and the orientation flags are
+  measured on `b` where the table says so; swapping the arguments of a `distance` between planes
+  changes the sign of `s` only if the planes are aligned.
+- **Signs.** `fastened`: `offset=(x, y, z)` (lengths) is in `b`'s frame and `rotate=<angle>` turns
+  right-handed about `b.z`; both default to zero. `distance` between planes: with the default
+  `opposed`, two plates stacked with a gap of 2 mm (`a` the upper plate's bottom face, normal down; `b`
+  the lower plate's top face, normal up) are `= 2 mm`; `= -2 mm` puts `a` 2 mm *into* `b`. `angle`:
+  looking against `about`'s direction (it points at the viewer), a positive `t` turns `b`'s direction
+  counterclockwise onto `a`'s. `t` and `t + 360 deg` are the same mate. Without `about=` the angle has
+  no sign and leaves a cone of directions; give `about=` where a hinge axis exists, so that the text
+  fixes the side.
+- **Zero distances.** `distance ... = 0 mm` between two points, a point and a line, or two lines is the
+  same mate as `coincident` on that pair (so it removes 3, 2 or 4 degrees of freedom, not 1, 1 or 3).
+  An `angle` without `about=` of 0 or 180 deg is `E5001` (use `parallel`, `aligned` or `opposed`).
+- **Values.** `distance` and `angle` take `= <value>` (a length, an angle; an expression in the
+  assembly's parameters); it is required for them and not allowed on the other kinds (`E5001`). A value
+  of the wrong dimension is `E2202`. `distance` between two points, a point and a line, or two lines
+  needs `s >= 0` (`E5001`).
+- **Arguments.** `aligned` and `opposed` are flags, allowed only where the table lists an orientation
+  choice, and not both (`E5001`). `about=` belongs to `angle` and must be a line (a frame: its `.z`;
+  anything else is `E6101`). `rotate=` and `offset=` belong to `fastened`. `drive=`, `min=` and
+  `max=` belong to joints (#34). Any other argument, or one on the wrong kind, is `E5001`; an unknown
+  kind is `E5001` with the nearest kind names.
+- **Bodies.** A mate whose two arguments lie on the same rigid body (§ Solving) is `E5001`. A mate on
+  a suppressed instance is suppressed with it (`I6202` lists such mates); `suppress if <expr>` on a
+  mate suppresses it alone.
+- **Names.** Mate names share the assembly's name scope (`E2101`) and may not be keywords (`E1104`).
+- **Wrong kinds.** A pair the table does not list for the kind is `E6101`; the message names, for
+  each argument, the primitive it resolved to and the primitives its frame offers.
+
 ### Solving
 
-Each non-grounded instance (or rigid sub-assembly) is a rigid body with six degrees of freedom, and
-each mate is a set of equations on the world positions of its primitives. A solver must find the
-solution nearest to the starting pose (`at=`, `rotate=`, `@hint`) in the sense of a minimum-norm change
-from it, respecting the explicit orientation flags, and must report:
-- **Over-constrained**: a set of mates with no solution is `E6102` naming a minimal conflicting set
-  (with related locations), as `E4101` does for sketches; a mate that removes no further DOF is
-  `W6103`.
-- **Under-constrained** is allowed: `I6201` reports the remaining DOF per instance and names them
-  (`rod: 1 rotation about barrel.bore_axis`). Tools may offer a strict mode that treats it as an
-  error for release builds.
-- **No solution near the start** is `E6301` and names the mates with the largest residual.
-- Joint limits are inequality constraints; a `drive` outside `min`/`max` is `E6302`.
-- Tolerances: positions within the assembly's modeling tolerance (default 1e-6 mm), angles within
-  1e-9 rad.
+Status: **normative** (format 0.2, #33), except joint limits and `drive` (#34). What a solution is
+(how a solver finds it is up to the implementation):
+
+1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
+   on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
+   it is a fixed frame of that body. A grounded instance is fixed where it is placed. An instance that
+   no mate refers to stays exactly where `at=` and `rotate=` place it.
+2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above). The
+   assembly is solved when every equation holds within 1e-6 mm for positions and 1e-9 rad for
+   directions and angles. Mates that share bodies, other than grounded ones, form a **cluster**;
+   clusters are independent of each other.
+3. **Nearest solution.** Of all solutions, the solver returns the one nearest to the starting pose
+   (`at=` and `rotate=`, or `@hint` when `at=` is absent): the least change of each body, measured by
+   how far its frame origin moves and how far it turns. How a tool weighs turning against moving is its
+   choice; the conformance cases are built so that one solution moves *and* turns each body the least,
+   so that every such weighting agrees. The orientation flags choose between mirror solutions; the
+   start chooses only within them.
+4. **Agreement.** Different solvers must agree within the T2 tolerances (spec/kernel.md): instance
+   origins to 1e-5 mm and axis components to 1e-9.
+
+#### Degrees of freedom and diagnostics
+
+After solving, the null space of the mate equations' Jacobian (with respect to the six pose
+variables of every body that is not grounded) gives the motions that remain; its dimension is the
+assembly's degrees of freedom. An instance's degrees of freedom are the rank of the null space
+projected onto its six variables (the motions it can still make, the other bodies moving along as they
+must); its *rotations* are the rank of the projection onto its three angular variables, and its
+*translations* the rest. So a pin in a bore (`concentric`) has 2: 1 translation, 1 rotation.
+
+| Code | Severity | Meaning |
+| --- | --- | --- |
+| `I6201` | info | The assembly is under-constrained: the total degrees of freedom and, for every instance that a mate refers to and that has some left, its number, split into translations and rotations (`pin: 2 (1 translation, 1 rotation)`). A tool should name an axis when a remaining rotation or translation is along a primitive of a mate (`about clevis.pin.z`). This is normal and not a failure; a tool may offer a strict mode that makes it an error for release builds. |
+| `W6103` | warning | A mate removes no degree of freedom that the mates before it (in source order) have not already removed, and is consistent with them. |
+| `E6102` | error | Mates that cannot all be satisfied. The report is a *minimal* set: removing any one of the named mates makes the rest satisfiable. The last of them in source order is the primary location, the others are related locations. |
+| `E6301` | error | The solver found no solution near the start, but no conflicting set; the message names the mates with the largest remaining residuals. Also for an `angle` whose directions are parallel to `about` at the solution, where the angle is undefined. |
+| `I6202` | info | Mates suppressed with a suppressed instance. |
+| `E6302` | error | A driving value is outside the joint's limits (#34). |
+
+Configurations are solved separately, as sketches are; a problem that exists in the default
+configuration is reported once.
 
 ## Sub-assemblies
 
@@ -552,12 +643,12 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6012 | no grounded instance |
 | E6013 | opposite-hand part lacks connectors of the seed |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (normative) |
-| E6101 | mate arguments have the wrong primitive kinds |
-| E6102 | mates conflict (names a minimal conflicting set) |
-| W6103 | redundant mate |
-| I6201 | remaining degrees of freedom, per instance |
-| I6202 | mates suppressed with a suppressed instance |
-| E6301 | the solver found no solution near the start |
+| E6101 | mate arguments have the wrong primitive kinds (normative) |
+| E6102 | mates conflict (names a minimal conflicting set) (normative) |
+| W6103 | redundant mate (normative) |
+| I6201 | remaining degrees of freedom, per instance (normative) |
+| I6202 | mates suppressed with a suppressed instance (normative) |
+| E6301 | the solver found no solution near the start (normative) |
 | E6302 | a driving value is outside the joint's limits |
 | E6401 | no standard fastener length fits the grip |
 | E6402 | a route cannot keep its minimum bend radius |
@@ -569,17 +660,15 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `param`, `tag`, `config` and `meta` (normative). The rules below add the
-draft statements.
+with `instance`, `ground`, `mate`, `param`, `tag`, `config` and `meta` (normative). The rules below add
+the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) mate_decl | pattern_decl | mirror_inst_decl
+asm_item        = (* the normative ones, plus *) pattern_decl | mirror_inst_decl
                 | bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
 instance_decl   = (* as in grammar.ebnf, plus *) [ hint ] ;
 source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
-mate_decl       = "mate" , IDENT , IDENT , "(" , reference , { "," , reference } , ")" ,
-                  [ "=" , expr ] , { arg } , [ suppress_clause ] ;
 pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
 mirror_inst_decl= "mirror_instance" , IDENT , { arg } , [ suppress_clause ] ;
 bom_decl        = "bom" , { arg } ;

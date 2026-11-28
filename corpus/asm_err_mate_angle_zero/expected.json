@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "An angle of 0 deg without `about=` leaves no turn to measure: use `parallel`."
+}

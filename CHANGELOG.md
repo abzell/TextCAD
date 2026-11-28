@@ -6,6 +6,14 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for the classic mates and solving (#33): `spec/assembly.md` § Classic mates gives, for
+  `fastened`, `coincident`, `concentric`, `parallel`, `perpendicular`, `distance` and `angle`, the
+  default primitive, every allowed pair with its equation and the degrees of freedom it removes, the
+  orientation flags and their defaults, the signs (`distance` along `b`'s normal, `angle` right-handed
+  about the required `about=`, `fastened` `rotate=`/`offset=` in `b`'s frame) and the argument errors
+  (`E5001`, `E2202`, `E6101`). The set covers FreeCAD's Assembly constraints between points, lines and planes: `distance` also between two lines (parallel, apart) and between a line and a plane (parallel, offset), a zero distance is `coincident`, `fastened` takes `opposed` (z against z), and `angle` without `about=` is unsigned. § Solving: rigid bodies (a rigid sub-assembly solved first), tolerances,
+  the nearest solution, degrees of freedom split into translations and rotations, `I6201`, `W6103`,
+  `E6102`, `E6301`, `I6202`. 18 conformance cases from `tools/gen_mates.py`.
 - Rules for `bundle.lock` (#30): which files it lists (everything reachable from the entry),
   their hashes (the source hash of `.tcad` files, a plain SHA-256 of other files), its exact bytes,
   `W6003`/`E6003` and strict mode, `rev=` against the configured `meta revision` (`E6005`), and notes
@@ -47,6 +55,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- The classic mates and solving are normative (#33): `spec/assembly.md` § Classic mates and § Solving
+  (except joint limits and `drive`, #34), the statement `mate`; `mate_decl` is in `grammar.ebnf`;
+  `E6101`, `E6102`, `W6103`, `I6201`, `I6202` and `E6301` are in `spec/diagnostics.md`.
 - The version lock is normative (#30): `spec/assembly.md` § Version lock, with `W6003`, `E6003` and
   `E6005` in `spec/diagnostics.md`. Only the `[libraries]` table of § Files and bundles stays a draft.
 - Assembly files are normative (#29): `spec/assembly.md` § Files and bundles (without the version lock
