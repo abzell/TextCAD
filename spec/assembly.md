@@ -293,7 +293,9 @@ sub-assembly's frame) to the frame of the assembly that contains it:
 `at=` and `rotate=` are **starting values** (soft), like coordinates in a sketch: an instance with no
 mate stays exactly there; a mated instance starts there. A grounded instance stays exactly there
 (hard). `@hint(x, y, z, qw, qx, qy, qz)` (millimetres and a unit quaternion) is a solved pose written
-by a tool and is used as the start when `at=` is absent. A mated instance ends where the mates put it
+by a tool and is used as the start when `at=` is absent (draft: it follows the override block, see
+§ Grammar; it is ignored for an instance that no mate moves; a tool writes the quaternion with
+`qw >= 0`, so the same pose always gives the same text). A mated instance ends where the mates put it
 (§ Solving).
 
 ## Mates
