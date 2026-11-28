@@ -26,6 +26,13 @@ assembly asm_mate_pairs "Every pair of every classic mate" {
   instance dist_planes = part("../parts/slab.tcad") at=(-120 mm, 0 mm, 30 mm) rotate=[(+Y, 172 deg)]
   instance dist_planes_al = part("../parts/slab.tcad") at=(-120 mm, 60 mm, 30 mm) rotate=[(+Y, 6 deg)]
   instance ang_line = part("../parts/slab.tcad") at=(120 mm, -60 mm, 0 mm) rotate=[(+Z, 75 deg)]
+  instance fast_op = part("../parts/slab.tcad") at=(160 mm, 0 mm, 0 mm) rotate=[(+X, 170 deg)]
+  instance dist_lines = part("../parts/slab.tcad") at=(90 mm, 20 mm, 30 mm) rotate=[(+Y, 80 deg)]
+  instance dist_lines_op = part("../parts/slab.tcad") at=(-30 mm, 90 mm, 10 mm) rotate=[(+X, 100 deg)]
+  instance dist_line_plane = part("../parts/slab.tcad") at=(-40 mm, -120 mm, 30 mm) rotate=[(+Y, -25 deg)]
+  instance dist_plane_line = part("../parts/slab.tcad") at=(40 mm, -120 mm, 30 mm) rotate=[(+X, 10 deg)]
+  instance dist_zero = part("../parts/slab.tcad") at=(110 mm, -5 mm, 12 mm) rotate=[(+Z, 25 deg)]
+  instance ang_free = part("../parts/slab.tcad") at=(150 mm, 0 mm, 0 mm) rotate=[(+X, 50 deg)]
   instance ang_plane = part("../parts/slab.tcad") at=(120 mm, 60 mm, 0 mm) rotate=[(+Z, -10 deg)]
 
   ground base
@@ -54,5 +61,12 @@ assembly asm_mate_pairs "Every pair of every classic mate" {
   mate dist_planes_m distance(dist_planes.origin, base.top) = 5 mm
   mate dist_planes_al_m distance(dist_planes_al.origin, base.top) = -3 mm aligned
   mate ang_line_m angle(ang_line.origin.x, base.east) = 30 deg about=base.top
+  mate fast_op_m fastened(fast_op.origin, base.top) opposed
+  mate dist_lines_m distance(dist_lines.origin.z, base.east.z) = 15 mm
+  mate dist_lines_op_m distance(dist_lines_op.origin.z, base.north.z) = 10 mm opposed
+  mate dist_line_plane_m distance(dist_line_plane.origin.x, base.top.xy) = 7 mm
+  mate dist_plane_line_m distance(base.top.xy, dist_plane_line.origin.y) = -4 mm
+  mate dist_zero_m distance(dist_zero.origin.origin, base.east.z) = 0 mm
+  mate ang_free_m angle(ang_free.origin.z, base.top) = 30 deg
   mate ang_plane_m angle(ang_plane.origin.xz, base.north.xy) = -45 deg about=base.top
 }

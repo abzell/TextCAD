@@ -184,6 +184,8 @@ def residual(kind, a, b, value=None, flags=(), about=None, rotate=0.0, offset=(0
         c, s = math.cos(math.radians(rotate)), math.sin(math.radians(rotate))
         x = c * fb[1] + s * fb[2]
         fa = a[1]
+        if "opposed" in flags:  # a's frame turned a half turn about its x
+            fa = (fa[0], fa[1], -fa[2], -fa[3])
         return np.concatenate([fa[0] - o, np.cross(fa[1], x), np.cross(fa[3], fb[3]),
                                [np.dot(fa[1], x) - 1, np.dot(fa[3], fb[3]) - 1]])
     ka, kb = a[0], b[0]
@@ -224,7 +226,15 @@ def residual(kind, a, b, value=None, flags=(), about=None, rotate=0.0, offset=(0
             return [np.dot(a[2], b[2])]
         ln, pl = (a, b) if ka == "line" else (b, a)
         return np.cross(ln[2], pl[2])
+    if kind == "distance" and value == 0 and pair in (("point", "point"), ("point", "line"),
+                                                      ("line", "point"), ("line", "line")):
+        return residual("coincident", a, b, flags=flags)
     if kind == "distance":
+        if pair == ("line", "line"):
+            return np.concatenate([a[2] - sign * b[2], [np.linalg.norm(on_line(a[1], b)) - value]])
+        if pair in (("line", "plane"), ("plane", "line")):
+            ln, pl = (a, b) if ka == "line" else (b, a)
+            return [np.dot(ln[2], pl[2]), np.dot(ln[1] - pl[1], pl[2]) - value]
         if pair == ("point", "point"):
             return [np.linalg.norm(a[1] - b[1]) - value]
         if pair in (("point", "line"), ("line", "point")):
@@ -236,6 +246,8 @@ def residual(kind, a, b, value=None, flags=(), about=None, rotate=0.0, offset=(0
         if pair == ("plane", "plane"):
             sign = 1.0 if "aligned" in flags else -1.0
             return np.concatenate([a[2] - sign * b[2], [np.dot(a[1] - b[1], b[2]) - value]])
+    if kind == "angle" and about is None:
+        return [math.atan2(np.linalg.norm(np.cross(a[2], b[2])), np.dot(a[2], b[2])) - math.radians(value)]
     if kind == "angle":
         w = about[2]
         u = a[2] - np.dot(a[2], w) * w
@@ -550,6 +562,21 @@ PAIRS = [
      ([((0, 1, 0), 6)], (-120, 60, 30))),
     ("ang_line", "angle(ang_line.origin.x, base.east) = 30 deg about=base.top", "angle", "ang_line.origin.x",
      "base.east", {"value": 30.0, "about": "base.top"}, ([((0, 0, 1), 75)], (120, -60, 0))),
+    ("fast_op", "fastened(fast_op.origin, base.top) opposed", "fastened", "fast_op.origin", "base.top",
+     {"rotate": 0.0, "offset": (0, 0, 0), "flags": ("opposed",)}, ([((1, 0, 0), 170)], (160, 0, 0))),
+    ("dist_lines", "distance(dist_lines.origin.z, base.east.z) = 15 mm", "distance", "dist_lines.origin.z",
+     "base.east.z", {"value": 15.0}, ([((0, 1, 0), 80)], (90, 20, 30))),
+    ("dist_lines_op", "distance(dist_lines_op.origin.z, base.north.z) = 10 mm opposed", "distance",
+     "dist_lines_op.origin.z", "base.north.z", {"value": 10.0, "flags": ("opposed",)},
+     ([((1, 0, 0), 100)], (-30, 90, 10))),
+    ("dist_line_plane", "distance(dist_line_plane.origin.x, base.top.xy) = 7 mm", "distance",
+     "dist_line_plane.origin.x", "base.top.xy", {"value": 7.0}, ([((0, 1, 0), -25)], (-40, -120, 30))),
+    ("dist_plane_line", "distance(base.top.xy, dist_plane_line.origin.y) = -4 mm", "distance", "base.top.xy",
+     "dist_plane_line.origin.y", {"value": -4.0}, ([((1, 0, 0), 10)], (40, -120, 30))),
+    ("dist_zero", "distance(dist_zero.origin.origin, base.east.z) = 0 mm", "distance", "dist_zero.origin.origin",
+     "base.east.z", {"value": 0.0}, ([((0, 0, 1), 25)], (110, -5, 12))),
+    ("ang_free", "angle(ang_free.origin.z, base.top) = 30 deg", "angle", "ang_free.origin.z", "base.top",
+     {"value": 30.0}, ([((1, 0, 0), 50)], (150, 0, 0))),
     ("ang_plane", "angle(ang_plane.origin.xz, base.north.xy) = -45 deg about=base.top", "angle",
      "ang_plane.origin.xz", "base.north.xy", {"value": -45.0, "about": "base.top"},
      ([((0, 0, 1), -10)], (120, 60, 0))),
@@ -572,6 +599,8 @@ def nearest(kind, a_text, b_text, kw, start):
         off = kw["offset"]
         o = fb[0] + off[0] * fb[1] + off[1] * fb[2] + off[2] * fb[3]
         x = c * fb[1] + s * fb[2]
+        if "opposed" in kw.get("flags", ()):
+            return pose_for(SLAB_FRAMES["origin"], (o, x, -np.cross(fb[3], x), -fb[3]))
         return pose_for(SLAB_FRAMES["origin"], (o, x, np.cross(fb[3], x), fb[3]))
     local = {"x": np.array([1.0, 0, 0]), "y": np.array([0, 1.0, 0]), "z": np.array([0, 0, 1.0]),
              "xy": np.array([0, 0, 1.0]), "yz": np.array([1.0, 0, 0]), "xz": np.array([0, 1.0, 0])}
@@ -582,12 +611,12 @@ def nearest(kind, a_text, b_text, kw, start):
     q = np.eye(3)
     if kind in ("coincident", "concentric", "parallel", "distance") and u is not None and bk in ("line", "plane") \
             and (suffix in ("x", "y", "z")) == (bk == "line"):
-        if kind == "distance" or (kind == "coincident" and bk == "plane"):
+        if bk == "plane" and kind in ("distance", "coincident"):
             sign = 1.0 if "aligned" in flags else -1.0
         else:
             sign = -1.0 if "opposed" in flags else 1.0
         q = geodesic(u, sign * bd)
-    elif kind == "coincident" and u is not None:      # a line in a plane
+    elif kind in ("coincident", "distance") and u is not None:  # a line in, or parallel to, a plane
         q = geodesic(u, (u - np.dot(u, bd) * bd) / np.linalg.norm(u - np.dot(u, bd) * bd))
     elif kind == "parallel":                           # line/plane
         q = geodesic(u, (u - np.dot(u, bd) * bd) / np.linalg.norm(u - np.dot(u, bd) * bd))
@@ -596,6 +625,11 @@ def nearest(kind, a_text, b_text, kw, start):
             q = geodesic(u, (u - np.dot(u, bd) * bd) / np.linalg.norm(u - np.dot(u, bd) * bd))
         else:
             q = geodesic(u, math.copysign(1.0, np.dot(u, bd)) * bd)
+    elif kind == "angle" and "about" not in kw:
+        e = u - np.dot(u, bd) * bd
+        e = e / np.linalg.norm(e)
+        t = math.radians(kw["value"])
+        q = geodesic(u, math.cos(t) * bd + math.sin(t) * e)
     elif kind == "angle":
         w = primitive(place(placement(), SLAB_FRAMES[kw["about"].split(".")[1]]), "z")[2]
         if abs(np.dot(u, w)) > 1e-12 or abs(np.dot(bd, w)) > 1e-12:
@@ -606,7 +640,9 @@ def nearest(kind, a_text, b_text, kw, start):
     r = q @ r0
     # the move of the origin (the block's primitive point)
     o = t0
-    if kind == "distance":
+    if kind == "distance" and kw["value"] == 0 and bk in ("point", "line"):
+        o = bp if bk == "point" else bp + np.dot(o - bp, bd) * bd
+    elif kind == "distance":
         s = kw["value"]
         if bk == "point":
             d = o - bp
@@ -694,7 +730,8 @@ def mate_pairs():
                 "pairs, and the orientation flags), each mated to the grounded base by that mate alone. Each "
                 "block's primitive passes through its frame origin, so the nearest solution is exact: the "
                 "origin moves to the nearest point the mate allows and the block turns by the least rotation "
-                "it allows. I6201 lists every block but the fastened one.",
+                "it allows. I6201 lists every block but the fastened ones. A distance of 0 is a coincident "
+                "mate (dist_zero); an angle without about= is unsigned (ang_free).",
         "codes": [],
         "info": ["I6201"],
         "fails": False,
@@ -737,8 +774,8 @@ def diagnostics():
          "`distance` without its value."),
         ("asm_err_mate_extra_value", ["E5001"], "  mate m coincident(a.bottom, base.top) = 2 mm\n",
          "A value on a kind that takes none."),
-        ("asm_err_mate_about", ["E5001"], "  mate m angle(a.east, base.east) = 30 deg\n",
-         "`angle` without `about=`."),
+        ("asm_err_mate_angle_zero", ["E5001"], "  mate m angle(a.east, base.east) = 0 deg\n",
+         "An angle of 0 deg without `about=` leaves no turn to measure: use `parallel`."),
         ("asm_err_mate_dimension", ["E2202"], "  mate m distance(a.bottom, base.top) = 30 deg\n",
          "A distance given as an angle."),
         ("asm_err_mate_negative", ["E5001"], "  mate m distance(a.origin.origin, base.origin.origin) = -2 mm\n",

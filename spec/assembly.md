@@ -302,13 +302,13 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 
 | Kind | Arguments (default primitive for a frame) | Removes | Orientation and options |
 | --- | --- | --- | --- |
-| `fastened(a, b)` | frame, frame | 6 | the frames coincide (same x, y, z); `rotate=<angle>` about z and `offset=(x, y, z)` in `b`'s frame |
+| `fastened(a, b)` | frame, frame | 6 | the frames coincide (same x, y, z), or with `opposed` meet z against z; `rotate=<angle>` about z and `offset=(x, y, z)` in `b`'s frame |
 | `coincident(a, b)` | point/point 3, point/line 2, point/plane 1, line/line 4, line/plane 2, plane/plane 3 (frame: `.xy`) | as listed | planes: `opposed` (default, normals opposite: faces touching) or `aligned`; lines: `aligned` (default) or `opposed` |
 | `concentric(a, b)` | line/line (frame: `.z`) | 4 | `aligned` (default) or `opposed` |
 | `parallel(a, b)` | line or plane pairs (frame: `.z`) | 2 | `aligned` (default) or `opposed` |
 | `perpendicular(a, b)` | line or plane pairs (frame: `.z`) | 1 | none |
-| `distance(a, b) = d` | point, line or plane pairs (frame: `.xy`) | 1 (planes: 3) | signed: positive along the normal (or z) of `b`; planes also take `opposed`/`aligned` |
-| `angle(a, b) = t` | line or plane pairs (frame: `.z`), `about=<line>` required | 1 | signed, right-handed about `about` |
+| `distance(a, b) = d` | point, line or plane pairs (frame: `.xy`) | 1 to 3 (§ Classic mates) | signed where a plane is involved; lines and planes are kept parallel; line and plane pairs also take `opposed`/`aligned` |
+| `angle(a, b) = t` | line or plane pairs (frame: `.z`), optional `about=<line>` | 1 | signed, right-handed about `about`; without it unsigned |
 | `tangent(a, b)` | published face and frame primitive or published face | 1 | `outside` (default) or `inside` |
 | `revolute(a, b)` | frame, frame | 5 | frames' z axes coincide, origins coincide; coordinate: angle of `a.x` about `b.z` from `b.x` |
 | `slider(a, b)` | frame, frame | 5 | z axes coincide, x axes parallel; coordinate: signed distance of `a.origin` from `b.origin` along `b.z` |
@@ -347,6 +347,7 @@ mate eye_on   concentric(eye.bearing, pin.pin_axis)
 mate eye_mid  coincident(eye.bearing.xy, pin.pin_axis.xy) aligned
 mate eye_tilt angle(eye.rod, clevis.rod) = 150 deg about=clevis.pin
 mate gap      distance(top.bottom, base.top) = 2 mm
+mate shafts   distance(gear_b.axis.z, gear_a.axis.z) = 60 mm
 ```
 
 **Primitives.** An argument is a connector frame of an instance or one of its derived primitives
@@ -360,13 +361,13 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
 
 | Kind | Default | Pairs and equations | Removes | Orientation |
 | --- | --- | --- | --- | --- |
-| `fastened(a, b)` | (frames only) | frame/frame: `F_a = F_b · Trans(offset) · Rz(rotate)`: `a`'s origin is at `offset` in `b`'s frame, `a`'s axes are `b`'s turned by `rotate` about `b.z` | 6 | none |
+| `fastened(a, b)` | (frames only) | frame/frame: `F_a' = F_b · Trans(offset) · Rz(rotate)`: `a`'s origin is at `offset` in `b`'s frame, `a`'s axes are `b`'s turned by `rotate` about `b.z`; `F_a'` is `a`'s frame, or with `opposed` that frame turned a half turn about its x (its y and z reversed) | 6 | `aligned` (default: the frames coincide) or `opposed` (z against z: two face frames meeting face to face) |
 | `coincident(a, b)` | `.xy` | point/point `p_a = p_b`; point/line, line/point: the point lies on the line; point/plane, plane/point: on the plane; line/line: collinear; line/plane, plane/line: the line lies in the plane; plane/plane: the same plane | 3, 2, 1, 4, 2, 3 | line/line `aligned` (default) or `opposed`; plane/plane `opposed` (default: faces touching) or `aligned`; the others none |
 | `concentric(a, b)` | `.z` | line/line: collinear | 4 | `aligned` (default) or `opposed` |
 | `parallel(a, b)` | `.z` | line/line, plane/plane: `d_a = ±d_b`; line/plane, plane/line: the line's direction is perpendicular to the normal | 2, 2, 1 | line/line and plane/plane: `aligned` (default, `+`) or `opposed` (`−`); line/plane none |
 | `perpendicular(a, b)` | `.z` | line/line, plane/plane: `d_a · d_b = 0`; line/plane, plane/line: the line's direction is parallel to the normal (either sign) | 1, 1, 2 | none |
-| `distance(a, b) = s` | `.xy` | point/point `\|p_a − p_b\| = s`; point/line, line/point: the point's distance from the line is `s`; point/plane, plane/point: the point's signed distance from the plane, positive on the side its normal points to, is `s`; plane/plane: the planes are parallel and `(p_a − p_b) · d_b = s` | 1, 1, 1, 3 | plane/plane `opposed` (default) or `aligned`, as for `coincident`; the others none |
-| `angle(a, b) = t` | `.z` | line/line, plane/plane, with `about=<line>` (a frame: its `.z`): `t` is the angle from `b`'s direction to `a`'s, both projected onto the plane normal to `about`, right-handed about `about`'s direction | 1 | none (the sign of `t` chooses) |
+| `distance(a, b) = s` | `.xy` | point/point `\|p_a − p_b\| = s`; point/line, line/point: the point's distance from the line is `s`; point/plane, plane/point: the point's signed distance from the plane, positive on the side its normal points to, is `s`; line/line: the lines are parallel (`d_a = ±d_b`) and `s` apart; line/plane, plane/line: the line is parallel to the plane and its signed distance from it is `s`; plane/plane: the planes are parallel and `(p_a − p_b) · d_b = s` | 1, 1, 1, 3, 2, 3 | line/line `aligned` (default) or `opposed`, as for `coincident`; plane/plane `opposed` (default) or `aligned`, as for `coincident`; the others none |
+| `angle(a, b) = t` | `.z` | line/line, plane/plane. With `about=<line>` (a frame: its `.z`): `t` is the angle from `b`'s direction to `a`'s, both projected onto the plane normal to `about`, right-handed about `about`'s direction. Without `about=`: `t` is the angle between the two directions, `0 deg < t < 180 deg` | 1 | none (with `about=` the sign of `t` chooses; without it the start chooses among the directions at that angle) |
 
 - **Order.** For the mixed pairs either order is accepted. `distance` and the orientation flags are
   measured on `b` where the table says so; swapping the arguments of a `distance` between planes
@@ -376,14 +377,19 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
   `opposed`, two plates stacked with a gap of 2 mm (`a` the upper plate's bottom face, normal down; `b`
   the lower plate's top face, normal up) are `= 2 mm`; `= -2 mm` puts `a` 2 mm *into* `b`. `angle`:
   looking against `about`'s direction (it points at the viewer), a positive `t` turns `b`'s direction
-  counterclockwise onto `a`'s. `t` and `t + 360 deg` are the same mate.
+  counterclockwise onto `a`'s. `t` and `t + 360 deg` are the same mate. Without `about=` the angle has
+  no sign and leaves a cone of directions; give `about=` where a hinge axis exists, so that the text
+  fixes the side.
+- **Zero distances.** `distance ... = 0 mm` between two points, a point and a line, or two lines is the
+  same mate as `coincident` on that pair (so it removes 3, 2 or 4 degrees of freedom, not 1, 1 or 3).
+  An `angle` without `about=` of 0 or 180 deg is `E5001` (use `parallel`, `aligned` or `opposed`).
 - **Values.** `distance` and `angle` take `= <value>` (a length, an angle; an expression in the
   assembly's parameters); it is required for them and not allowed on the other kinds (`E5001`). A value
-  of the wrong dimension is `E2202`. `distance` between two points or between a point and a line needs
-  `s >= 0` (`E5001`).
+  of the wrong dimension is `E2202`. `distance` between two points, a point and a line, or two lines
+  needs `s >= 0` (`E5001`).
 - **Arguments.** `aligned` and `opposed` are flags, allowed only where the table lists an orientation
-  choice, and not both (`E5001`). `about=` is required for `angle` and must be a line (a frame: its
-  `.z`; anything else is `E6101`). `rotate=` and `offset=` belong to `fastened`. `drive=`, `min=` and
+  choice, and not both (`E5001`). `about=` belongs to `angle` and must be a line (a frame: its `.z`;
+  anything else is `E6101`). `rotate=` and `offset=` belong to `fastened`. `drive=`, `min=` and
   `max=` belong to joints (#34). Any other argument, or one on the wrong kind, is `E5001`; an unknown
   kind is `E5001` with the nearest kind names.
 - **Bodies.** A mate whose two arguments lie on the same rigid body (§ Solving) is `E5001`. A mate on

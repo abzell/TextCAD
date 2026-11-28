@@ -11,7 +11,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   default primitive, every allowed pair with its equation and the degrees of freedom it removes, the
   orientation flags and their defaults, the signs (`distance` along `b`'s normal, `angle` right-handed
   about the required `about=`, `fastened` `rotate=`/`offset=` in `b`'s frame) and the argument errors
-  (`E5001`, `E2202`, `E6101`). § Solving: rigid bodies (a rigid sub-assembly solved first), tolerances,
+  (`E5001`, `E2202`, `E6101`). The set covers FreeCAD's Assembly constraints between points, lines and planes: `distance` also between two lines (parallel, apart) and between a line and a plane (parallel, offset), a zero distance is `coincident`, `fastened` takes `opposed` (z against z), and `angle` without `about=` is unsigned. § Solving: rigid bodies (a rigid sub-assembly solved first), tolerances,
   the nearest solution, degrees of freedom split into translations and rotations, `I6201`, `W6103`,
   `E6102`, `E6301`, `I6202`. 18 conformance cases from `tools/gen_mates.py`.
 - Rules for `bundle.lock` (#30): which files it lists (everything reachable from the entry),

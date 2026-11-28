@@ -1,11 +1,11 @@
 {
-  "note": "One block per pair of primitives of every classic mate kind (and both orders of the mixed pairs, and the orientation flags), each mated to the grounded base by that mate alone. Each block's primitive passes through its frame origin, so the nearest solution is exact: the origin moves to the nearest point the mate allows and the block turns by the least rotation it allows. I6201 lists every block but the fastened one.",
+  "note": "One block per pair of primitives of every classic mate kind (and both orders of the mixed pairs, and the orientation flags), each mated to the grounded base by that mate alone. Each block's primitive passes through its frame origin, so the nearest solution is exact: the origin moves to the nearest point the mate allows and the block turns by the least rotation it allows. I6201 lists every block but the fastened ones. A distance of 0 is a coincident mate (dist_zero); an angle without about= is unsigned (ang_free).",
   "codes": [],
   "info": [
     "I6201"
   ],
   "fails": false,
-  "dof": 95,
+  "dof": 118,
   "free": {
     "pt_pt": {
       "translations": 0,
@@ -96,6 +96,30 @@
       "rotations": 1
     },
     "ang_line": {
+      "translations": 3,
+      "rotations": 2
+    },
+    "dist_lines": {
+      "translations": 2,
+      "rotations": 1
+    },
+    "dist_lines_op": {
+      "translations": 2,
+      "rotations": 1
+    },
+    "dist_line_plane": {
+      "translations": 2,
+      "rotations": 2
+    },
+    "dist_plane_line": {
+      "translations": 2,
+      "rotations": 2
+    },
+    "dist_zero": {
+      "translations": 1,
+      "rotations": 3
+    },
+    "ang_free": {
       "translations": 3,
       "rotations": 2
     },
@@ -703,6 +727,174 @@
         0.0,
         0.0,
         1.0
+      ]
+    },
+    "fast_op": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "dist_lines": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        90.0,
+        9.370425713316363,
+        16.713032141645456
+      ],
+      "x": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dist_lines_op": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        -9.863939238321437,
+        90.0,
+        6.643989873053573
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "z": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "dist_line_plane": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        -40.0,
+        -120.0,
+        17.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "dist_plane_line": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        40.0,
+        -120.0,
+        6.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "dist_zero": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        110.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.90630778703665,
+        0.422618261740699,
+        0.0
+      ],
+      "y": [
+        -0.422618261740699,
+        0.90630778703665,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "ang_free": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        150.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.866025403784439,
+        0.5
+      ],
+      "z": [
+        0.0,
+        -0.5,
+        0.866025403784439
       ]
     },
     "ang_plane": {
