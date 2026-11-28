@@ -4,9 +4,9 @@ Status: **draft** (Phase 2 of the format). Source requirements: 13 (Phase 2). De
 Sections become *normative* one by one as they are reviewed and covered by conformance cases; changes
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
-`config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29), and
-the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other
-section is a draft; § Classic mates and § Solving are the next to be reviewed (#33). The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+`config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
+the row `mate` with § Classic mates and § Solving (#33), and the part side (§ `meta`, § `connector`,
+§ `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -183,7 +183,8 @@ kernel-independent parameters.
 ## Assembly file
 
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance`, `ground`, `config`
-(parameter overrides and `suppress`, as in parts) and `tag`. The other statements, the `instance`
+(parameter overrides and `suppress`, as in parts), `tag` and `mate` (the classic kinds, § Classic
+mates). The other statements, the mate kinds that are not classic mates, the `instance`
 arguments `rev=`, `flexible` and `bom=`, `@hint(...)`, `skeleton(...)` and configuration overrides of
 instances are drafts; a tool that does not support one yet reports `E0001`.
 
@@ -337,9 +338,9 @@ message lists the primitives each argument offers.
 
 ### Classic mates
 
-Status: **draft** (#33). This section makes the rows `fastened` ... `angle` of the table above precise;
-where the two differ, this section holds. The other kinds stay drafts (a tool that does not support one
-yet reports `E0001`).
+Status: **normative** (format 0.2, #33). This section makes the rows `fastened` ... `angle` of the
+table above precise; where the two differ, this section holds. The other kinds stay drafts (a tool
+that does not support one yet reports `E0001`).
 
 ```
 mate pin_seat fastened(pin.pin_axis, clevis.pin) rotate=90 deg
@@ -401,7 +402,8 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
 
 ### Solving
 
-What a solution is (how a solver finds it is up to the implementation; Status: **draft**, #33):
+Status: **normative** (format 0.2, #33), except joint limits and `drive` (#34). What a solution is
+(how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
@@ -641,12 +643,12 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6012 | no grounded instance |
 | E6013 | opposite-hand part lacks connectors of the seed |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (normative) |
-| E6101 | mate arguments have the wrong primitive kinds |
-| E6102 | mates conflict (names a minimal conflicting set) |
-| W6103 | redundant mate |
-| I6201 | remaining degrees of freedom, per instance |
-| I6202 | mates suppressed with a suppressed instance |
-| E6301 | the solver found no solution near the start |
+| E6101 | mate arguments have the wrong primitive kinds (normative) |
+| E6102 | mates conflict (names a minimal conflicting set) (normative) |
+| W6103 | redundant mate (normative) |
+| I6201 | remaining degrees of freedom, per instance (normative) |
+| I6202 | mates suppressed with a suppressed instance (normative) |
+| E6301 | the solver found no solution near the start (normative) |
 | E6302 | a driving value is outside the joint's limits |
 | E6401 | no standard fastener length fits the grip |
 | E6402 | a route cannot keep its minimum bend radius |
@@ -658,17 +660,15 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `param`, `tag`, `config` and `meta` (normative). The rules below add the
-draft statements.
+with `instance`, `ground`, `mate`, `param`, `tag`, `config` and `meta` (normative). The rules below add
+the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) mate_decl | pattern_decl | mirror_inst_decl
+asm_item        = (* the normative ones, plus *) pattern_decl | mirror_inst_decl
                 | bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
 instance_decl   = (* as in grammar.ebnf, plus *) [ hint ] ;
 source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
-mate_decl       = "mate" , IDENT , IDENT , "(" , reference , { "," , reference } , ")" ,
-                  [ "=" , expr ] , { arg } , [ suppress_clause ] ;
 pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
 mirror_inst_decl= "mirror_instance" , IDENT , { arg } , [ suppress_clause ] ;
 bom_decl        = "bom" , { arg } ;

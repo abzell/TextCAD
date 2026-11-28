@@ -110,6 +110,12 @@ Every diagnostic has:
 | E6011 | connector axes are parallel or degenerate (x parallel to z, or a zero direction), or a zero rotation axis |
 | E6012 | an assembly has no grounded instance |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (information) |
+| E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
+| E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |
+| W6103 | a mate removes no degree of freedom beyond the mates before it and is consistent with them |
+| I6201 | the assembly is under-constrained: total degrees of freedom and, per mated instance, its translations and rotations (information) |
+| I6202 | mates suppressed with a suppressed instance (information) |
+| E6301 | no solution near the start and no conflicting set, or an `angle` whose directions are parallel to `about=` at the solution |
 
 ## Recovery (recommended)
 

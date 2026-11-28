@@ -6,7 +6,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
-- Draft rules for the classic mates and solving (#33): `spec/assembly.md` § Classic mates gives, for
+- Rules for the classic mates and solving (#33): `spec/assembly.md` § Classic mates gives, for
   `fastened`, `coincident`, `concentric`, `parallel`, `perpendicular`, `distance` and `angle`, the
   default primitive, every allowed pair with its equation and the degrees of freedom it removes, the
   orientation flags and their defaults, the signs (`distance` along `b`'s normal, `angle` right-handed
@@ -55,6 +55,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- The classic mates and solving are normative (#33): `spec/assembly.md` § Classic mates and § Solving
+  (except joint limits and `drive`, #34), the statement `mate`; `mate_decl` is in `grammar.ebnf`;
+  `E6101`, `E6102`, `W6103`, `I6201`, `I6202` and `E6301` are in `spec/diagnostics.md`.
 - The version lock is normative (#30): `spec/assembly.md` § Version lock, with `W6003`, `E6003` and
   `E6005` in `spec/diagnostics.md`. Only the `[libraries]` table of § Files and bundles stays a draft.
 - Assembly files are normative (#29): `spec/assembly.md` § Files and bundles (without the version lock
