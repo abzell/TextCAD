@@ -44,13 +44,10 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   whose frames are listed for every swept parameter set (#28).
 
 ### Fixed
-- `hyd_rod_clevis` (and `spec/examples/rod_clevis.tcad`): `pin_dia` ranges from 10 to 28 mm instead of
-  60 mm (#96). From 29 mm the bore's rim chamfer cuts the nose fillets and the persistent names change;
-  from 32 mm the bore reaches the nose fillets and the slot's root fillets and the part fails.
-  `hyd_grease_pin`'s `pin_d` now starts at 20 mm instead of 30 mm, so the pin still fits the clevis,
-  and `asm_pin_clevis` joins the clevis, pin and eye at 25 mm instead of 30 mm (same poses). Both
-  parts' `expected.json` have a sweep over their whole range (clevis 10, 15, 20, 25, 28 mm; pin 20,
-  25, 30, 40, 50, 60 mm) with values from the build123d models.
+- `hyd_rod_clevis` (and `spec/examples/rod_clevis.tcad`): `pin_dia` ranges from 10 to 30 mm instead of
+  60 mm. From 32 mm the bore reaches the slot's root fillets and the nose fillets, and the part no
+  longer builds (#96). `expected.json` now has a sweep over the whole range (10, 15, 20, 25 and 30 mm)
+  with values from the build123d model.
 - § Degrees of freedom counts only the bodies that a mate refers to: an instance that no mate refers to
   stays where it is placed (§ Solving) and adds no degrees of freedom, as `asm_placement` already
   assumed.
