@@ -1,5 +1,5 @@
 {
-  "note": "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends.",
+  "note": "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends. The sweep covers the range of pin_d (20 to 60 mm).",
   "volume_mm3": 145374.0791931516,
   "area_mm2": 19347.07533781544,
   "center_of_mass_mm": [
@@ -26,6 +26,104 @@
     "center_of_mass_mm",
     "bbox_min_mm",
     "bbox_max_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "pin_d": "20 mm"
+      },
+      "volume_mm3": 33566.87442963452,
+      "bbox_min_mm": [
+        -10.0,
+        -10.0,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        10.0,
+        10.0,
+        120.0
+      ]
+    },
+    {
+      "set": {
+        "pin_d": "25 mm"
+      },
+      "volume_mm3": 54449.727957739895,
+      "bbox_min_mm": [
+        -12.5,
+        -12.5,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        12.5,
+        12.5,
+        120.0
+      ]
+    },
+    {
+      "set": {
+        "pin_d": "30 mm"
+      },
+      "volume_mm3": 80045.30584623669,
+      "bbox_min_mm": [
+        -15.0,
+        -15.0,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        15.0,
+        15.0,
+        120.0
+      ]
+    },
+    {
+      "set": {
+        "pin_d": "40 mm"
+      },
+      "volume_mm3": 145374.0791931516,
+      "bbox_min_mm": [
+        -20.0,
+        -20.0,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        20.0,
+        20.0,
+        120.0
+      ]
+    },
+    {
+      "set": {
+        "pin_d": "50 mm"
+      },
+      "volume_mm3": 229552.6855921912,
+      "bbox_min_mm": [
+        -25.0,
+        -25.0,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        25.0,
+        25.0,
+        120.0
+      ]
+    },
+    {
+      "set": {
+        "pin_d": "60 mm"
+      },
+      "volume_mm3": 332580.97797988233,
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        30.0,
+        30.0,
+        120.0
+      ]
+    }
   ],
   "connectors": {
     "pin_axis": {

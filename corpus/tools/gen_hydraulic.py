@@ -37,13 +37,26 @@ def vertical_edges_at(x, y):
     )
 
 
+def num(v):
+    return int(v) if v == int(v) else v
+
+
+def sweep_of(ref, param, values):
+    """A sweep over one length parameter, with values from the build123d model `ref(value)`."""
+    out = []
+    for v in values:
+        got = run_reference(ref(v))
+        out.append({"set": {param: f"{v} mm"}, "volume_mm3": got["volume_mm3"],
+                    "bbox_min_mm": got["bbox_min_mm"], "bbox_max_mm": got["bbox_max_mm"]})
+    return out
+
+
 # 1. rod clevis (also the example in spec/examples)
 text = source("rod_clevis")
 
 
 def clevis_ref(pin_dia):
-    r = pin_dia / 2
-    r = int(r) if r == int(r) else r
+    r = num(pin_dia / 2)
     return (
         "body = Box(70, 58, 40, align=(Align.MIN, Align.CENTER, Align.CENTER))\n"
         "shape = body - Pos(30, 0, 0) * Box(45, 26, 100, align=(Align.MIN, Align.CENTER, Align.CENTER))\n"
@@ -57,20 +70,17 @@ def clevis_ref(pin_dia):
     )
 
 
-# The pin bore (at x = 50 mm) must stay clear of the slot's root fillets (x = 30..34 mm) and the nose
-# fillets (x = 66..70 mm): at 32 mm it touches both, so the range ends at 30 mm (issue #96). The sweep
-# keeps it honest: every value in it must build, keep its names and match the build123d model.
-clevis_sweeps = []
-for d in (10, 15, 20, 25, 30):
-    got = run_reference(clevis_ref(d))
-    clevis_sweeps.append({"set": {"pin_dia": f"{d} mm"}, "volume_mm3": got["volume_mm3"],
-                          "bbox_min_mm": got["bbox_min_mm"], "bbox_max_mm": got["bbox_max_mm"]})
+# The pin bore (at x = 50 mm) and its 1.5 mm rim chamfer must stay clear of the nose fillets
+# (x = 66..70 mm): from 29 mm the chamfer cuts them and the names change; from 32 mm the bore itself
+# reaches them and the slot's root fillets (x = 30..34 mm) and the part fails. So the range ends at
+# 28 mm (issue #96). The sweep keeps it honest: every value in it must build, keep its names and match the
+# build123d model.
 emit(
     "hyd_rod_clevis", "Rod clevis", None,
     "A clevis: a block with a fork slot, filleted gap root and nose corners, a 20 mm pin bore through both jaws "
     "with chamfered rims and an M24x2 tapped hole for the rod. Faces are found by name, tags and ordinals. "
-    "The sweep covers the whole range of pin_dia (10 to 30 mm).",
-    None, None, None, clevis_ref(20), sweeps=clevis_sweeps,
+    "The sweep covers the range of pin_dia (10 to 28 mm).",
+    None, None, None, clevis_ref(20), sweeps=sweep_of(clevis_ref, "pin_dia", (10, 15, 20, 25, 28)),
     source=text,
 )
 with open(os.path.join(os.path.dirname(__file__), "..", "..", "spec", "examples", "rod_clevis.tcad"), "w") as f:
@@ -146,17 +156,26 @@ emit(
 )
 
 # 6. pin with a grease groove and cross hole
+
+
+def pin_ref(pin_d):
+    r = num(pin_d / 2)
+    return (
+        f"shape = Pos(0, 0, 60) * Cylinder({r}, 120)\n"
+        "shape = shape - Pos(0, 0, 30) * Cylinder(4, 60)\n"
+        f"shape = shape - Pos(0, 0, 60) * (Cylinder({num(r + 1.5)}, 8) - Cylinder({num(r - 1.5)}, 8))\n"
+        f"shape = shape - Pos(0, {num((r + 2) / 2)}, 60) * (Rot(90, 0, 0) * Cylinder(3, {num(r + 2)}))\n"
+        f"ends = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - {r}) < 1e-6 "
+        "and (abs(e.arc_center.Z) < 1e-6 or abs(e.arc_center.Z - 120) < 1e-6)]\n"
+        "shape = chamfer(ends, 2)\n"
+    )
+
+
 emit(
     "hyd_grease_pin", "Pin with a grease groove", None,
-    "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends.",
-    None, None, None,
-    "shape = Pos(0, 0, 60) * Cylinder(20, 120)\n"
-    "shape = shape - Pos(0, 0, 30) * Cylinder(4, 60)\n"
-    "shape = shape - Pos(0, 0, 60) * (Cylinder(21.5, 8) - Cylinder(18.5, 8))\n"
-    "shape = shape - Pos(0, 11, 60) * (Rot(90, 0, 0) * Cylinder(3, 22))\n"
-    "ends = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - 20) < 1e-6 "
-    "and (abs(e.arc_center.Z) < 1e-6 or abs(e.arc_center.Z - 120) < 1e-6)]\n"
-    "shape = chamfer(ends, 2)\n",
+    "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends. "
+    "The sweep covers the range of pin_d (20 to 60 mm).",
+    None, None, None, pin_ref(40), sweeps=sweep_of(pin_ref, "pin_d", (20, 25, 30, 40, 50, 60)),
     source=source("grease_pin"),
 )
 
