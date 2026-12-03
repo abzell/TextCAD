@@ -6,6 +6,11 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for an instance's `@hint` (spec/assembly.md § Placement): it follows the override block
+  (`instance_decl` in grammar.ebnf, canonical order), is the start of a mated instance without `at=`
+  (in place of `rotate=`), is not used when `at=` is given, and is ignored for an instance that no mate
+  refers to; the quaternion is normalized when read and written with `qw >= 0`; a malformed hint is
+  `E5001`, even where it is not used. Conformance cases `asm_hint` and three `asm_err_hint_*`.
 - Rules for the classic mates and solving (#33): `spec/assembly.md` § Classic mates gives, for
   `fastened`, `coincident`, `concentric`, `parallel`, `perpendicular`, `distance` and `angle`, the
   default primitive, every allowed pair with its equation and the degrees of freedom it removes, the
@@ -37,6 +42,11 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 - `con_sweep_flange`, `con_sweep_pocket`, `con_sweep_shell`, `con_sweep_mirror`: the naming-robustness
   parts with connectors (on pattern instances, tagged faces, mirrored holes, chamfered bore walls),
   whose frames are listed for every swept parameter set (#28).
+
+### Fixed
+- § Degrees of freedom counts only the bodies that a mate refers to: an instance that no mate refers to
+  stays where it is placed (§ Solving) and adds no degrees of freedom, as `asm_placement` already
+  assumed.
 
 ### Clarified
 - `spec/features.md` § Published geometry: a tool may store a tessellation or sampled polyline of

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "The position of a hint is three lengths; a hint is checked even where it is not used (no mate moves the instance)."
+}

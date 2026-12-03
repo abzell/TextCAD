@@ -1,0 +1,117 @@
+{
+  "note": "`@hint` is the start of a mated instance without `at=` (it replaces `rotate=` too; the quaternion is normalized when read), `at=` and `rotate=` are the start when `at=` is given (the hint is not used), and an instance that no mate moves ignores its hint. Each mated block lies on the base's top plane and turns by the least rotation from its start.",
+  "codes": [],
+  "info": [
+    "I6201"
+  ],
+  "fails": false,
+  "dof": 6,
+  "free": {
+    "hinted": {
+      "translations": 2,
+      "rotations": 1
+    },
+    "placed": {
+      "translations": 2,
+      "rotations": 1
+    }
+  },
+  "instances": {
+    "base": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "hinted": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        12.0,
+        -7.0,
+        10.0
+      ],
+      "x": [
+        0.975609756097561,
+        0.219512195121951,
+        0.0
+      ],
+      "y": [
+        -0.219512195121951,
+        0.975609756097561,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "placed": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        10.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "loose": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.965925826289068,
+        0.258819045102521,
+        0.0
+      ],
+      "y": [
+        -0.258819045102521,
+        0.965925826289068,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  }
+}

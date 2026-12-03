@@ -297,9 +297,11 @@ class Asm:
 
     def freedom(self, poses):
         """Degrees of freedom by § Degrees of freedom: the null space of the Jacobian of all mate
-        equations with respect to (translation of the origin, rotation) of every free body."""
-        free = [n for n, v in self.inst.items() if not v[2]]
+        equations with respect to (translation of the origin, rotation) of every mated body that is not
+        grounded."""
         mated = {m[2].split(".")[0] for m in self.mates} | {m[3].split(".")[0] for m in self.mates}
+        # a body that no mate refers to stays where it is placed, like a grounded one
+        free = [n for n, v in self.inst.items() if not v[2] and n in mated]
 
         def moved(x):
             p = dict(poses)
@@ -841,11 +843,88 @@ def diagnostics():
                     "remains."})
 
 
+# --- 5. asm_hint: where a solved pose starts ---------------------------------------------------------
+
+
+def quat(w, x, y, z):
+    """The rotation of a quaternion, normalized first (spec/assembly.md § Placement)."""
+    n = math.sqrt(w * w + x * x + y * y + z * z)
+    w, x, y, z = w / n, x / n, y / n, z / n
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
+def hint_text(t, q):
+    return "@hint(" + ", ".join([fmt(c) + " mm" for c in t] + [fmt(c) for c in q]) + ")"
+
+
+def hint_case():
+    name = "asm_hint"
+    a = Asm()
+    a.add("base", SLAB_FRAMES, placement(), grounded=True)
+    # hinted: no at=, so the hint is the start (rotate= too is replaced by it); written unnormalized
+    h_t, h_q = (12, -7, 30), (1.8, 0.6, 0.6, 0.2)
+    a.add("hinted", SLAB_FRAMES, (quat(*h_q), np.array(h_t, float)))
+    # placed: at= is given, so the start is at= and rotate= and its hint is not used
+    a.add("placed", SLAB_FRAMES, placement([((1, 0, 0), 20)], (60, 10, 25)))
+    # loose: no mate moves it, so its hint is ignored and it stays where rotate= puts it
+    a.add("loose", SLAB_FRAMES, placement([((0, 0, 1), 15)]))
+    kw = {"flags": ("aligned",)}
+    a.mate("hinted_on", "coincident", "hinted.origin", "base.top", **kw)
+    a.mate("placed_on", "coincident", "placed.origin", "base.top", **kw)
+    poses = {n: v[1] for n, v in a.inst.items()}
+    for n in ("hinted", "placed"):
+        poses[n] = nearest("coincident", f"{n}.origin", "base.top", kw, a.inst[n][1])
+    a.check(name, poses)
+    dof, per = a.freedom(poses)
+    for n in ("hinted", "placed"):
+        check_nearest(name, a, n, poses, "coincident", kw)
+    src = (f"tcad 0.2\n\nassembly {name} \"Where a solved pose starts\" {{\n"
+           "  instance base = part(\"../parts/slab.tcad\")\n"
+           "  instance hinted = part(\"../parts/slab.tcad\") rotate=[(+Z, 40 deg)] "
+           + hint_text(h_t, h_q) + "\n"
+           "  instance placed = part(\"../parts/slab.tcad\") at=(60 mm, 10 mm, 25 mm) rotate=[(+X, 20 deg)] "
+           + hint_text((-50, 5, 5), (0.6, 0, 0.8, 0)) + "\n"
+           "  instance loose = part(\"../parts/slab.tcad\") rotate=[(+Z, 15 deg)] "
+           + hint_text((30, 30, 30), (0.6, 0.8, 0, 0)) + "\n\n"
+           "  ground base\n\n"
+           "  mate hinted_on coincident(hinted.origin, base.top) aligned\n"
+           "  mate placed_on coincident(placed.origin, base.top) aligned\n}\n")
+    files = {n: "parts/slab.tcad" for n in a.inst}
+    expected = {
+        "note": "`@hint` is the start of a mated instance without `at=` (it replaces `rotate=` too; the "
+                "quaternion is normalized when read), `at=` and `rotate=` are the start when `at=` is given "
+                "(the hint is not used), and an instance that no mate moves ignores its hint. Each mated "
+                "block lies on the base's top plane and turns by the least rotation from its start.",
+        "codes": [],
+        "info": ["I6201"],
+        "fails": False,
+        "dof": dof,
+        "free": per,
+        "instances": instances_json(a, poses, files),
+    }
+    bundle(name, {"parts/slab.tcad": SLAB, f"assemblies/{name}.tcad": src}, f"assemblies/{name}.tcad", expected)
+
+    for err, text, note in [
+        ("asm_err_hint_arity", "@hint(1 mm, 2 mm, 3 mm)", "An instance's `@hint` with three values instead of seven."),
+        ("asm_err_hint_quat", "@hint(0 mm, 0 mm, 10 mm, 0, 0, 0, 0)", "A zero quaternion is not a rotation."),
+        ("asm_err_hint_unit", "@hint(0, 0, 10, 1, 0, 0, 0)",
+         "The position of a hint is three lengths; a hint is checked even where it is not used (no mate moves "
+         "the instance)."),
+    ]:
+        body = "" if err == "asm_err_hint_unit" else "  mate m coincident(a.bottom, base.top)\n"
+        text_src = slab_asm(err, body).replace("at=(0 mm, 0 mm, 10 mm)", text).replace("base\n\n}", "base\n}")
+        bundle(err, {"parts/slab.tcad": SLAB, f"assemblies/{err}.tcad": text_src}, f"assemblies/{err}.tcad",
+               {"codes": ["E5001"], "fails": True, "note": note})
+
+
 def main():
     pin_clevis()
     plate_stack()
     mate_pairs()
     diagnostics()
+    hint_case()
 
 
 if __name__ == "__main__":
