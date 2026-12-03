@@ -293,8 +293,11 @@ sub-assembly's frame) to the frame of the assembly that contains it:
 `at=` and `rotate=` are **starting values** (soft), like coordinates in a sketch: an instance with no
 mate stays exactly there; a mated instance starts there. A grounded instance stays exactly there
 (hard). `@hint(x, y, z, qw, qx, qy, qz)` (millimetres and a unit quaternion) is a solved pose written
-by a tool and is used as the start when `at=` is absent. A mated instance ends where the mates put it
-(§ Solving).
+by a tool. It follows the override block. When `at=` is absent it is the start of a mated instance,
+in place of `rotate=` too; when `at=` is given it is not used, and an instance that no mate refers to
+ignores it. The quaternion is normalized when read; a hint that is not three lengths and a non-zero
+quaternion is `E5001`, even where it is not used. A tool writes the quaternion with `qw >= 0`, so the same pose always gives the
+same text. A mated instance ends where the mates put it (§ Solving).
 
 ## Mates
 
@@ -425,7 +428,8 @@ Status: **normative** (format 0.2, #33), except joint limits and `drive` (#34). 
 #### Degrees of freedom and diagnostics
 
 After solving, the null space of the mate equations' Jacobian (with respect to the six pose
-variables of every body that is not grounded) gives the motions that remain; its dimension is the
+variables of every body that a mate refers to and that is not grounded; an instance that no mate refers
+to stays where it is placed, § Solving) gives the motions that remain; its dimension is the
 assembly's degrees of freedom. An instance's degrees of freedom are the rank of the null space
 projected onto its six variables (the motions it can still make, the other bodies moving along as they
 must); its *rotations* are the rank of the projection onto its three angular variables, and its
@@ -667,7 +671,6 @@ the draft statements.
 asm_item        = (* the normative ones, plus *) pattern_decl | mirror_inst_decl
                 | bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
-instance_decl   = (* as in grammar.ebnf, plus *) [ hint ] ;
 source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
 pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
 mirror_inst_decl= "mirror_instance" , IDENT , { arg } , [ suppress_clause ] ;

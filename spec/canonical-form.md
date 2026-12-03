@@ -62,7 +62,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | loft | sections, guides, op |
 | hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
-| instance | config, rev, at, rotate, bom, then the flag `flexible`; then the override block |
+| instance | config, rev, at, rotate, bom, then the flag `flexible`; then the override block; then `@hint(...)` |
 | mate | the value (`= ...`), then about, rotate, offset, then the flags `aligned`, `opposed` |
 | fillet | edges, r |
 | chamfer | edges, d, d2, angle |

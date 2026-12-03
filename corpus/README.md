@@ -110,7 +110,7 @@ the block less *and* turns it less than the expected one (there must be none).
 `python3 corpus/tools/compare_reference.py corpus` cross-checks every `expected.json` against its
 build123d model at T2 (needs `pip install build123d`).
 
-## The 112 cases
+## The 116 cases
 
 | Group | Parts |
 | --- | --- |
@@ -123,7 +123,7 @@ build123d model at T2 (needs `pip install build123d`).
 | Hydraulic (6) | `hyd_rod_clevis`, `hyd_rod_eye`, `hyd_end_cap`, `hyd_tie_rod_head`, `hyd_manifold_4port`, `hyd_grease_pin`; expected values from the independent build123d model (`baseline` lists every value taken from it); each has connectors (and most a published face) for the Phase 2 assemblies, the clevis also for its `heavy` configuration |
 | Assemblies (16) | `asm_placement` (parts and a rigid sub-assembly used twice, with an override, a configuration, rotations about fixed and skew axes, nested paths); `asm_err_*`: E6001 (unknown connector; unknown instance), E6002 (missing file; outside the bundle; `assembly()` on a part), E6004 (cycle), E6012, E5001 (`ground` with `at=`), E2401, E2402, E6006, E2101, E6011, E0001 (format 0.1), E2701 |
 | Version lock (5) | `asm_lock` (a matching lock, the exact bytes a tool must write; `rev=` pins, one under a configuration that overrides `meta.revision`), `asm_lock_modified`, `asm_lock_unlisted` (W6003, E6003 in strict mode), `asm_lock_missing` (E6003 in strict mode only), `asm_err_rev` (E6005) |
-| Mates (18) | `asm_pin_clevis` (the hydraulic clevis, grease pin and rod eye: fastened, concentric, coincident, an angle from a parameter), `asm_plate_stack` (coincident, signed distances, concentric, angles; a rigid sub-assembly with its own mate, mated through nested references), `asm_mate_pairs` (every primitive pair of every classic kind, both orders and the orientation flags, `fastened ... opposed`, a zero distance, an angle without `about=`, with the nearest solutions and `I6201`), `asm_mate_redundant` (W6103), `asm_mate_suppressed` (I6202); `asm_err_mate_*`: E6101, E5001 (a flag without a choice; both flags; missing value; a value on a kind without one; an angle of 0 deg without `about=`; a negative distance between points; both arguments on one body; an unknown kind), E2202, E6001, E2101, E6102 (a named minimal conflicting set) |
+| Mates (22) | `asm_pin_clevis` (the hydraulic clevis, grease pin and rod eye: fastened, concentric, coincident, an angle from a parameter), `asm_plate_stack` (coincident, signed distances, concentric, angles; a rigid sub-assembly with its own mate, mated through nested references), `asm_mate_pairs` (every primitive pair of every classic kind, both orders and the orientation flags, `fastened ... opposed`, a zero distance, an angle without `about=`, with the nearest solutions and `I6201`), `asm_mate_redundant` (W6103), `asm_mate_suppressed` (I6202); `asm_err_mate_*`: E6101, E5001 (a flag without a choice; both flags; missing value; a value on a kind without one; an angle of 0 deg without `about=`; a negative distance between points; both arguments on one body; an unknown kind), E2202, E6001, E2101, E6102 (a named minimal conflicting set); `asm_hint` (`@hint` is the start of a mated instance without `at=`, not used with `at=`, ignored without a mate; an instance that no mate refers to adds no degrees of freedom); `asm_err_hint_*`: E5001 (three values; a zero quaternion; a position without units, on an instance no mate moves) |
 
 Surface area, center of mass and volume in `expected.json` are integrated to a relative precision of
 1e-12.

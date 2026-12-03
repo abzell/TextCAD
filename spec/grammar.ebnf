@@ -65,7 +65,7 @@ assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
 asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
                 | config_decl | reserved_stmt ;                               (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
-                  [ override_block ] ;
+                  [ override_block ] , [ hint ] ;
 source_call     = ( "part" | "assembly" ) , "(" , STRING , ")" ;  (* a path, spec/assembly.md *)
 override_block  = "{" , { IDENT , "=" , expr , ( ";" | NEWLINE ) } , "}" ;
 ground_decl     = "ground" , IDENT ;

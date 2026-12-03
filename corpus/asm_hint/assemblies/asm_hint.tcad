@@ -1,0 +1,13 @@
+tcad 0.2
+
+assembly asm_hint "Where a solved pose starts" {
+  instance base = part("../parts/slab.tcad")
+  instance hinted = part("../parts/slab.tcad") rotate=[(+Z, 40 deg)] @hint(12 mm, -7 mm, 30 mm, 1.8, 0.6, 0.6, 0.2)
+  instance placed = part("../parts/slab.tcad") at=(60 mm, 10 mm, 25 mm) rotate=[(+X, 20 deg)] @hint(-50 mm, 5 mm, 5 mm, 0.6, 0, 0.8, 0)
+  instance loose = part("../parts/slab.tcad") rotate=[(+Z, 15 deg)] @hint(30 mm, 30 mm, 30 mm, 0.6, 0.8, 0, 0)
+
+  ground base
+
+  mate hinted_on coincident(hinted.origin, base.top) aligned
+  mate placed_on coincident(placed.origin, base.top) aligned
+}
