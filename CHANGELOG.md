@@ -50,6 +50,11 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   whose frames are listed for every swept parameter set (#28).
 
 ### Fixed
+- `spec/diagnostics.md` said that a file with *any* error has no canonical form. That contradicted
+  `spec/canonical-form.md` (syntax errors only) and the corpus, whose invalid cases are in canonical
+  form. Both now say syntax errors only, and `canonical-form.md` defines them: the `E1xxx` codes,
+  `E0101`, `E0103`, and `E0001` for a statement that starts with a reserved word.
+  `corpus/README.md` says which cases are exempt from canonical form.
 - `hyd_rod_clevis` (and `spec/examples/rod_clevis.tcad`): `pin_dia` ranges from 10 to 36 mm instead
   of 60 mm (#96): from 37 mm the bore's rim chamfer reaches the faces of the 40 mm jaw, and from 40 mm
   the bore leaves it. `expected.json` has a sweep over 10, 15, 20, 25 and 28 mm, where the topology

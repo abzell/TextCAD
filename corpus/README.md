@@ -3,7 +3,10 @@
 Each case lives in `corpus/<name>/` as `parts/<name>.tcad` plus `expected.json`; cases with geometry
 also have a `bundle.toml` and a `reference.py` build123d model that computes the same part
 independently (requirements section 11). Assembly cases (`asm_*`) are bundles of several files whose
-`bundle.toml` names the top assembly as `entry`. All sources are in canonical form.
+`bundle.toml` names the top assembly as `entry`. All sources are in canonical form, except those of
+the cases whose `codes` include a syntax error (spec/canonical-form.md: `E1xxx`, `E0101`, `E0103`,
+`E0001`). Those have no canonical form. Invalid cases with other errors are in canonical form, like the valid
+ones.
 
 A tool conforms when, for every case it supports, it reports exactly the expected diagnostics, and (if
 it regenerates geometry) matches the expected values at determinism tier T2 (spec/kernel.md). The cases
