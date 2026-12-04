@@ -1,5 +1,5 @@
 {
-  "note": "A clevis: a block with a fork slot, filleted gap root and nose corners, a 20 mm pin bore through both jaws with chamfered rims and an M24x2 tapped hole for the rod. Faces are found by name, tags and ordinals.",
+  "note": "A clevis: a block with a fork slot, filleted gap root and nose corners, a 20 mm pin bore through both jaws with chamfered rims and an M24x2 tapped hole for the rod. Faces are found by name, tags and ordinals. The sweep keeps the topology (pin_dia 10 to 28 mm); larger pins up to the end of the range (36 mm) change it (the chamfer meets the nose fillets, the bore cuts the fillets) and must still build.",
   "volume_mm3": 99954.74734526835,
   "area_mm2": 21789.95062476088,
   "center_of_mass_mm": [
@@ -26,6 +26,138 @@
     "center_of_mass_mm",
     "bbox_min_mm",
     "bbox_max_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "pin_dia": "10 mm"
+      },
+      "volume_mm3": 107565.25554858959,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0,
+        -20.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        29.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "15 mm"
+      },
+      "volume_mm3": 104388.31997764688,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0,
+        -20.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        29.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "20 mm"
+      },
+      "volume_mm3": 99954.74734526835,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0,
+        -20.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        29.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "25 mm"
+      },
+      "volume_mm3": 94264.53765145381,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0,
+        -20.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        29.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "28 mm"
+      },
+      "volume_mm3": 90247.22604567587,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0,
+        -20.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        29.0,
+        20.0
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "set": {
+        "pin_dia": "30 mm"
+      },
+      "volume_mm3": 87317.53351995835,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0000001,
+        -20.0000001
+      ],
+      "bbox_max_mm": [
+        70.0000001,
+        29.0000001,
+        20.0000001
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "34 mm"
+      },
+      "volume_mm3": 80855.1161340598,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0000001,
+        -20.0000001
+      ],
+      "bbox_max_mm": [
+        70.0000001,
+        29.0000001,
+        20.0000001
+      ]
+    },
+    {
+      "set": {
+        "pin_dia": "36 mm"
+      },
+      "volume_mm3": 77325.67587876185,
+      "bbox_min_mm": [
+        -2.4424906541753444e-15,
+        -29.0000001,
+        -20.0000001
+      ],
+      "bbox_max_mm": [
+        70.0000001,
+        29.0000001,
+        20.0000001
+      ]
+    }
   ],
   "connectors": {
     "pin": {

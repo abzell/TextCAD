@@ -44,6 +44,18 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   whose frames are listed for every swept parameter set (#28).
 
 ### Fixed
+- `hyd_rod_clevis` (and `spec/examples/rod_clevis.tcad`): `pin_dia` ranges from 10 to 36 mm instead
+  of 60 mm (#96): from 37 mm the bore's rim chamfer reaches the faces of the 40 mm jaw, and from 40 mm
+  the bore leaves it. `expected.json` has a sweep over 10, 15, 20, 25 and 28 mm, where the topology
+  stays the same, and a new `builds` list for 30, 34 and 36 mm, where it changes (the chamfer meets
+  the nose fillets, the bore cuts the fillets) and the part must still build and match; values from
+  the build123d model. The failure at 32 mm reported in #96 was a kernel artifact, see below.
+- `spec/naming.md`: what a kernel stores as several faces or edges where geometry has one (cut at the
+  seam of a periodic surface) is one face or one edge. Faces with the same ID on the same surface
+  that share an edge are one face, and ordinals count these pieces. Edges that join the same faces
+  and continue one another on one line or circle are one edge, and a reference selects all of them.
+  Edges with the same faces are ordered by their halfway point (a closed circle by its centre)
+  rather than "midpoint position", which a kernel's seam decides for a closed edge.
 - § Degrees of freedom counts only the bodies that a mate refers to: an instance that no mate refers to
   stays where it is placed (§ Solving) and adds no degrees of freedom, as `asm_placement` already
   assumed.

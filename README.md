@@ -12,7 +12,7 @@ part rod_clevis "Rod clevis, 20 mm pin" {
   material "AISI 1045" density=7.85 g/cm^3
   meta number="TC-HYD-001" revision="A"
 
-  param pin_dia = 20 mm range(10 mm, 60 mm)
+  param pin_dia = 20 mm range(10 mm, 36 mm)
   sketch side on plane.XY {
     rect outline corner=(0 mm, -29 mm) w=70 mm h=58 mm
   }
