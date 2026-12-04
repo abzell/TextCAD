@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2401"
+  ],
+  "fails": true,
+  "note": "A configuration may override only the metadata keys."
+}

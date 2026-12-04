@@ -1,0 +1,12 @@
+tcad 0.2
+
+part meta_config "Part metadata with configuration overrides" {
+  param num = "HC-110-014"
+  meta number=num revision="B" kind=purchased vendor="Acme Hydraulics" vendor_number="AH-2041" mass=0.84 kg com=(0 mm, 0 mm, 12 mm) color=(0.7, 0.7, 0.72)
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  config heavy { meta.number = "HC-110-015"; meta.kind = made; meta.mass = 1200 g }
+  config default standard { }
+}

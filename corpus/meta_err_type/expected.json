@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2202"
+  ],
+  "fails": true,
+  "note": "number is a string."
+}

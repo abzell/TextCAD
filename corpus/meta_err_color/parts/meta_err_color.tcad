@@ -1,0 +1,9 @@
+tcad 0.2
+
+part meta_err_color "Colour component above 1" {
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  meta color=(0.5, 1.2, 0)
+}

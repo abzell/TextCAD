@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2303"
+  ],
+  "fails": true,
+  "note": "meta may appear once in a part; put every key in one statement."
+}

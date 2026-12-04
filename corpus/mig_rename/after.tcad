@@ -1,0 +1,14 @@
+tcad 0.2
+
+part mig_rename "Names that are keywords of format 0.2" {
+  param meta_2 = 4 mm
+  param meta_1 = 2 * meta_2
+  sketch publish_1 on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=meta_2 h=meta_1
+    constrain fix(r.bottom_left)
+  }
+  extrude connector_1 from publish_1.r distance=meta_2
+  tag top = connector_1.cap_end
+  config big { meta_2 = 6 mm; suppress connector_1 }
+  config default small { }
+}

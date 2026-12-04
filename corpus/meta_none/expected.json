@@ -1,0 +1,8 @@
+{
+  "codes": [],
+  "dof": 0,
+  "meta": {
+    "kind": "made"
+  },
+  "note": "Without `meta` a part has no metadata but its kind, which defaults to made."
+}

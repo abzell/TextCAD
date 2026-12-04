@@ -6,6 +6,12 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Conformance cases for part metadata (#9): `meta_config` and `meta_none` list the resolved metadata
+  (new `meta` key, also under `configs`), and ten `meta_err_*` cases cover E2303, E5001, E2202,
+  E2301, E2501 and E2401. For keyword gating (#13), `ver_name_01`, `ver_err_name` (E1104) and
+  `ver_err_statement` (E0103). For migration (#13), four `mig_*` cases with `before.tcad` and
+  `after.tcad` or `refused`, a layout defined in `corpus/README.md`. All come from
+  `tools/gen_format.py`.
 - Rules for an instance's `@hint` (spec/assembly.md § Placement): it follows the override block
   (`instance_decl` in grammar.ebnf, canonical order), is the start of a mated instance without `at=`
   (in place of `rotate=`), is not used when `at=` is given, and is ignored for an instance that no mate

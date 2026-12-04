@@ -1,0 +1,65 @@
+{
+  "codes": [],
+  "dof": 0,
+  "meta": {
+    "number": "HC-110-014",
+    "revision": "B",
+    "kind": "purchased",
+    "vendor": "Acme Hydraulics",
+    "vendor_number": "AH-2041",
+    "mass_kg": 0.84,
+    "com_mm": [
+      0,
+      0,
+      12
+    ],
+    "color": [
+      0.7,
+      0.7,
+      0.72
+    ]
+  },
+  "configs": {
+    "heavy": {
+      "meta": {
+        "number": "HC-110-015",
+        "revision": "B",
+        "kind": "made",
+        "vendor": "Acme Hydraulics",
+        "vendor_number": "AH-2041",
+        "mass_kg": 1.2,
+        "com_mm": [
+          0,
+          0,
+          12
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.72
+        ]
+      }
+    },
+    "standard": {
+      "meta": {
+        "number": "HC-110-014",
+        "revision": "B",
+        "kind": "purchased",
+        "vendor": "Acme Hydraulics",
+        "vendor_number": "AH-2041",
+        "mass_kg": 0.84,
+        "com_mm": [
+          0,
+          0,
+          12
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.72
+        ]
+      }
+    }
+  },
+  "note": "Every metadata key, one of them from a string parameter. A configuration overrides some keys (mass in grams, given in kg) and keeps the others; an empty configuration keeps them all."
+}

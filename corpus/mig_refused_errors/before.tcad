@@ -1,0 +1,6 @@
+tcad 0.1
+
+part mig_refused_errors "A file with errors" {
+  param meta = 4 mm
+  param a = 2 * nope
+}

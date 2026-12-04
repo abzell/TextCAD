@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E0103"
+  ],
+  "fails": true,
+  "note": "A statement that starts with a keyword newer than the header requires that format; the fix changes the header."
+}
