@@ -42,6 +42,7 @@ never edited by hand.
 | `area_mm2`, `center_of_mass_mm` | Closed-form for the primitives; for parts with fillets and tapers taken from the build123d model (listed under `baseline`). |
 | `topology` | Counts that must match exactly (any of `solids`, `faces`, `edges`, `vertices`). |
 | `sweeps` | `[{ "set": { "param": "value" }, "volume_mm3", "bbox_min_mm", "bbox_max_mm" }]`: for every parameter set the part must build, keep the same persistent names, and match. |
+| `builds` | Like `sweeps`, for parameter sets where the topology changes (so the names may differ): the part must build, resolve every reference and match. |
 
 ## Connectors and published geometry
 

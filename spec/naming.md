@@ -40,13 +40,25 @@ A face that no rule names (for example a corner patch where fillets meet) is cal
   ordinal `#k` (1-based), ordered by the kernel-independent rule: centroid x, then y, then z, then
   area (all rounded to 1e-6 mm). A split ID without ordinal is `E3002` and lists the candidates.
   The ordinal appears as soon as more than one face carries the same ID.
+* **One face, several kernel faces.** Faces that carry the same ID, lie on the same surface and
+  share an edge are one face, however a kernel stores them (kernels cut faces at the seam of a
+  periodic surface, and differ in where the seam lies). Ordinals count these connected pieces; a
+  piece's centroid and area are those of all its parts together.
 
 ## Edges
 
 An edge is named by the faces it joins: `edge(<face> & <face>)` (the order does not matter; aliases
 are accepted). `edge(a)` names edges of a single face. When several edges join the same faces
-(for example two circles) they are told apart by ordinal, ordered by midpoint position. A face
-reference where edges are wanted stands for all edges of the face.
+(for example two circles) they are told apart by ordinal, ordered by the position (x, then y, then
+z) of the point halfway along each edge, or the centre of a closed circle. A face reference where
+edges are wanted stands for all edges of the face.
+
+Edges that join the same faces and continue one another end to end on the same line or circle are
+one edge, however a kernel stores them: a kernel may cut an edge at a vertex where nothing else
+changes, such as the seam of a periodic surface, and where that vertex lies differs between kernels.
+For example, where a later feature cuts a gap into the circle in which a bore meets a face, what
+remains is one arc, even if the kernel stores it as two edges at the bore's seam. A reference to such
+an edge selects all of its parts.
 
 ## Tags
 

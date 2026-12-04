@@ -57,20 +57,31 @@ def clevis_ref(pin_dia):
     )
 
 
-# The pin bore (at x = 50 mm) must stay clear of the slot's root fillets (x = 30..34 mm) and the nose
-# fillets (x = 66..70 mm): at 32 mm it touches both, so the range ends at 30 mm (issue #96). The sweep
-# keeps it honest: every value in it must build, keep its names and match the build123d model.
-clevis_sweeps = []
-for d in (10, 15, 20, 25, 30):
-    got = run_reference(clevis_ref(d))
-    clevis_sweeps.append({"set": {"pin_dia": f"{d} mm"}, "volume_mm3": got["volume_mm3"],
-                          "bbox_min_mm": got["bbox_min_mm"], "bbox_max_mm": got["bbox_max_mm"]})
+
+
+def values_at(diameters):
+    out = []
+    for d in diameters:
+        got = run_reference(clevis_ref(d))
+        out.append({"set": {"pin_dia": f"{d} mm"}, "volume_mm3": got["volume_mm3"],
+                    "bbox_min_mm": got["bbox_min_mm"], "bbox_max_mm": got["bbox_max_mm"]})
+    return out
+
+
+# The pin bore (at x = 50 mm) and its 1.5 mm rim chamfer lie inside the 40 mm jaw up to 36 mm: from
+# 37 mm the chamfer reaches the jaw's faces at z = +-20 mm, from 40 mm the bore leaves the jaw. Up to
+# 28 mm the topology stays the same (the sweep). From 29 mm the chamfer runs onto the nose fillets
+# (x = 66..70 mm) and gains a face there; from 32 mm the bore cuts the nose and root fillets: those
+# values must still build (`builds`), with names that differ. Above 32 mm the edge where the top face
+# meets the bore is cut open by the nose fillet, and some kernels store the remaining arc as two edges
+# at the cylinder's seam; it is still one edge (spec/naming.md), which `bore_edges` relies on (#96).
 emit(
     "hyd_rod_clevis", "Rod clevis", None,
     "A clevis: a block with a fork slot, filleted gap root and nose corners, a 20 mm pin bore through both jaws "
     "with chamfered rims and an M24x2 tapped hole for the rod. Faces are found by name, tags and ordinals. "
-    "The sweep covers the whole range of pin_dia (10 to 30 mm).",
-    None, None, None, clevis_ref(20), sweeps=clevis_sweeps,
+    "The sweep keeps the topology (pin_dia 10 to 28 mm); larger pins up to the end of the range (36 mm) "
+    "change it (the chamfer meets the nose fillets, the bore cuts the fillets) and must still build.",
+    None, None, None, clevis_ref(20), sweeps=values_at((10, 15, 20, 25, 28)), builds=values_at((30, 34, 36)),
     source=text,
 )
 with open(os.path.join(os.path.dirname(__file__), "..", "..", "spec", "examples", "rod_clevis.tcad"), "w") as f:

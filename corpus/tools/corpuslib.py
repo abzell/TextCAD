@@ -52,7 +52,8 @@ def run_reference(code):
     return json.loads(out.stdout.strip().splitlines()[-1])
 
 
-def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, closed_volume=None, source=None):
+def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, closed_volume=None, source=None,
+         builds=None):
     """Writes a corpus part. With `volume` None the values come from the independent build123d model
     (listed under "baseline"), otherwise volume and box are closed-form and checked against it."""
     got = run_reference(ref)
@@ -87,6 +88,8 @@ def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, cl
         }
     if sweeps:
         expected["sweeps"] = sweeps
+    if builds:
+        expected["builds"] = builds
     d = os.path.join(ROOT, name)
     write(os.path.join(d, "bundle.toml"), f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.tcad"\nunits = "mm"\nlicense = "Apache-2.0"\n')
     write(os.path.join(d, "parts", f"{name}.tcad"), source if source is not None else part_source(name, title, body))
