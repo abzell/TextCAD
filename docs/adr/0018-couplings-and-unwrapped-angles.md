@@ -1,6 +1,6 @@
 # 0018. Couplings: references to joints and unwrapped angles
 
-- Status: proposed (Phase 2 draft, #36; accepted with its first implementation)
+- Status: accepted
 - Date: 2026-12-05
 
 ## Context

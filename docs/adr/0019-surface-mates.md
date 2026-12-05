@@ -1,6 +1,6 @@
 # 0019. Surface mates: analytic contact, paths as joints, cams by offset profiles
 
-- Status: proposed (Phase 2 draft, #37; accepted with its first implementation)
+- Status: accepted
 - Date: 2026-12-05
 
 ## Context

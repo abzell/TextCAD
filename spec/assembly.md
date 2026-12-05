@@ -5,7 +5,8 @@ Sections become *normative* one by one as they are reviewed and covered by confo
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
-the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), and the part side (§ `meta`, § `connector`,
+the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
+§ Surface mates (#37), and the part side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
@@ -342,8 +343,7 @@ message lists the primitives each argument offers.
 ### Classic mates
 
 Status: **normative** (format 0.2, #33). This section makes the rows `fastened` ... `angle` of the
-table above precise; where the two differ, this section holds. The other kinds stay drafts (a tool
-that does not support one yet reports `E0001`).
+table above precise; where the two differ, this section holds.
 
 ```
 mate pin_seat fastened(pin.pin_axis, clevis.pin) rotate=90 deg
@@ -475,9 +475,8 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
 
 ### Couplings
 
-Status: **draft** (format 0.2, #36). This section makes the rows `gear`, `rack_pinion`, `screw` and
-`couple` of the table above precise; where the two differ, this section holds. A tool that does not
-support couplings yet reports `E0001`.
+Status: **normative** (format 0.2, #36). This section makes the rows `gear`, `rack_pinion`, `screw`
+and `couple` of the table above precise; where the two differ, this section holds.
 
 ```
 mate g1 gear(pinion_rev, wheel_rev) = 3 opposed
@@ -527,9 +526,8 @@ joint does not have is `E6101`, and the message lists what the argument offers.
 
 ### Surface mates
 
-Status: **draft** (format 0.2, #37). This section makes the rows `tangent`, `path` and `cam` of the
-table above precise; where the two differ, this section holds. A tool that does not support them yet
-reports `E0001`.
+Status: **normative** (format 0.2, #37). This section makes the rows `tangent`, `path` and `cam` of
+the table above precise; where the two differ, this section holds.
 
 ```
 mate ball_on  tangent(ball.surface, table.top)
@@ -610,7 +608,7 @@ classic mate or a joint stays `E6101`.
 
 ### Solving
 
-Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35). What a solution is (how a solver finds it is up to the implementation):
+Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35; couplings #36; surface mates #37). What a solution is (how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into

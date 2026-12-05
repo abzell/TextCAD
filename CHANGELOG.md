@@ -114,6 +114,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Couplings and surface mates are normative (#36, #37): `spec/assembly.md` § Couplings and § Surface
+  mates, with unwrapped angles and the surface mates in § Solving; ADR 0018 and ADR 0019 are accepted.
+  Every mate kind in the table of the statement `mate` is now normative.
 - Joints are normative (#34, #35): `spec/assembly.md` § Joints, with their drives, limits, poses and
   sweeps, and the joint kinds of the statement `mate`; `I6203` and `E6302` are in
   `spec/diagnostics.md`. ADR 0017 is accepted.
