@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_tangent"
+entry = "assemblies/asm_tangent.tcad"
+units = "mm"
+license = "Apache-2.0"

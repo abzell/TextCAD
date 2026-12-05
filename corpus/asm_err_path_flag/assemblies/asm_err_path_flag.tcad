@@ -1,0 +1,13 @@
+tcad 0.2
+
+assembly asm_err_path_flag "A pin along an arc slot" {
+  param travel = 20 mm doc "Arc length along the slot's inner edge"
+
+  instance plate = part("../parts/plate.tcad")
+  instance pin = part("../parts/pin.tcad") at=(40 mm, 20 mm, 5 mm) rotate=[(+Z, 110 deg)]
+
+  ground plate
+
+  mate run path(pin.follow, plate.slot_path) drive=travel inside tangent
+  mate up parallel(pin.follow, plate.top)
+}

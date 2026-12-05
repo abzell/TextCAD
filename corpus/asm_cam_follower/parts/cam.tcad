@@ -1,0 +1,11 @@
+tcad 0.2
+
+part cam "Eccentric cam" {
+  sketch s on plane.XY {
+    circle c center=(10 mm, 0 mm) r=30 mm
+  }
+  extrude body from s.c distance=10 mm
+
+  publish lobe = body.side(s.c)
+  connector shaft origin=(0 mm, 0 mm, 0 mm) z=+Z
+}

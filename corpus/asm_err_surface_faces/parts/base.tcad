@@ -1,0 +1,23 @@
+tcad 0.2
+
+part base "Base with a post and a bore" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=120 mm h=60 mm
+  }
+  extrude block from s.r distance=20 mm
+  sketch t on block.cap_end {
+    circle c center=(30 mm, 30 mm) r=5 mm
+  }
+  extrude post from t.c distance=30 mm
+  sketch u on plane.XY {
+    circle c center=(90 mm, 30 mm) r=15 mm
+  }
+  extrude bore from u.c op=subtract through_all
+
+  publish top = block.cap_end
+  publish post_side = post.side(t.c)
+  publish bore_wall = bore.side(u.c)
+  publish caps = block.cap_start, block.cap_end
+  connector lane origin=(0 mm, 30 mm, 20 mm) z=+Y
+  connector side origin=(60 mm, 0 mm, 20 mm) z=+X
+}

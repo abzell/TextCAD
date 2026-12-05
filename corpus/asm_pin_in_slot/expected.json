@@ -1,0 +1,667 @@
+{
+  "note": "A plate with a slot along a quarter circle (radii 45 and 55 mm) publishes the slot's inner edge on its top face, an arc about +Z that starts at (45, 0) mm. A pin (radius 5 mm, its frame on its side) runs along it: `path(pin.follow, plate.slot_path) drive=travel tangent` puts the pin's frame at arc length `travel` along the edge with its x axis along the edge, and `parallel` keeps it upright, so the pin's centre stays midway across the slot. At `travel` = 0 mm, the chain's start, `run.s` is at its lower limit (I6203). `sweep` runs the pin from 0 to 70 mm in 7 steps (the edge is 70.686 mm long).",
+  "codes": [],
+  "info": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "plate": {
+      "file": "parts/plate.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pin": {
+      "file": "parts/pin.tcad",
+      "config": null,
+      "origin_mm": [
+        40.62823512115044,
+        19.348036358776,
+        5.0
+      ],
+      "x": [
+        -0.429956363528356,
+        0.902849669358899,
+        0.0
+      ],
+      "y": [
+        -0.902849669358899,
+        -0.429956363528356,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "run": {
+      "s": 20.0
+    }
+  },
+  "active": [],
+  "poses": [
+    "start",
+    "end"
+  ],
+  "configs": {
+    "start": {
+      "instances": {
+        "plate": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pin": {
+          "file": "parts/pin.tcad",
+          "config": null,
+          "origin_mm": [
+            40.62823512115044,
+            19.348036358776,
+            5.0
+          ],
+          "x": [
+            -0.429956363528356,
+            0.902849669358899,
+            0.0
+          ],
+          "y": [
+            -0.902849669358899,
+            -0.429956363528356,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "run": {
+          "s": 20.0
+        }
+      },
+      "active": []
+    },
+    "end": {
+      "instances": {
+        "plate": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pin": {
+          "file": "parts/pin.tcad",
+          "config": null,
+          "origin_mm": [
+            0.685808155004487,
+            44.99477377623461,
+            5.0
+          ],
+          "x": [
+            -0.999883861694102,
+            0.015240181222322,
+            0.0
+          ],
+          "y": [
+            -0.015240181222322,
+            -0.999883861694102,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "run": {
+          "s": 70.0
+        }
+      },
+      "active": []
+    }
+  },
+  "sweep": {
+    "param": "travel",
+    "from": 0.0,
+    "to": 70.0,
+    "steps": 7,
+    "results": [
+      {
+        "value": 0.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              45.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 0.0
+          }
+        },
+        "active": [
+          "run.s.min"
+        ]
+      },
+      {
+        "value": 10.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              43.89345384252514,
+              9.917898455525501,
+              5.0
+            ],
+            "x": [
+              -0.220397743456122,
+              0.975410085389448,
+              0.0
+            ],
+            "y": [
+              -0.975410085389448,
+              -0.220397743456122,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 9.999999999999998
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 20.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              40.62823512115044,
+              19.348036358776,
+              5.0
+            ],
+            "x": [
+              -0.429956363528356,
+              0.902849669358899,
+              0.0
+            ],
+            "y": [
+              -0.902849669358899,
+              -0.429956363528356,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 20.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 30.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              35.36492673496266,
+              27.826641138138164,
+              5.0
+            ],
+            "x": [
+              -0.618369803069737,
+              0.785887260776948,
+              0.0
+            ],
+            "y": [
+              -0.785887260776948,
+              -0.618369803069737,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 30.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 40.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              28.362377291532532,
+              34.93673645852972,
+              5.0
+            ],
+            "x": [
+              -0.77637192130066,
+              0.630275050922945,
+              0.0
+            ],
+            "y": [
+              -0.630275050922945,
+              -0.77637192130066,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 40.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 50.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              19.964970976600284,
+              40.32864904634803,
+              5.0
+            ],
+            "x": [
+              -0.896192201029956,
+              0.443666021702229,
+              0.0
+            ],
+            "y": [
+              -0.443666021702229,
+              -0.896192201029956,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 50.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 60.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              10.585690798634523,
+              43.73720556134907,
+              5.0
+            ],
+            "x": [
+              -0.971937901363313,
+              0.235237573302989,
+              0.0
+            ],
+            "y": [
+              -0.235237573302989,
+              -0.971937901363313,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 60.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 70.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "pin": {
+            "file": "parts/pin.tcad",
+            "config": null,
+            "origin_mm": [
+              0.685808155004487,
+              44.99477377623461,
+              5.0
+            ],
+            "x": [
+              -0.999883861694102,
+              0.015240181222322,
+              0.0
+            ],
+            "y": [
+              -0.015240181222322,
+              -0.999883861694102,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "run": {
+            "s": 70.0
+          }
+        },
+        "active": []
+      }
+    ]
+  }
+}

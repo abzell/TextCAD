@@ -1,0 +1,19 @@
+tcad 0.2
+
+assembly asm_cam_follower "Eccentric cam and roller follower" {
+  param theta = 30 deg doc "The cam's angle"
+
+  instance base = part("../parts/base.tcad")
+  instance cam = part("../parts/cam.tcad") at=(0 mm, 0 mm, 5 mm)
+  instance follower = part("../parts/follower.tcad") at=(0 mm, 45 mm, 5 mm)
+
+  ground base
+
+  mate cam_rev revolute(cam.shaft, base.shaft) drive=theta
+  mate lift slider(follower.guide, base.track) min=0 mm
+  mate follow cam(follower.roller, cam.lobe)
+
+  config default start { }
+  config quarter { theta = 90 deg }
+  config half { theta = 180 deg }
+}

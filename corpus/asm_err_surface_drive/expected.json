@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`tangent` is not a joint: it has no coordinate to drive."
+}

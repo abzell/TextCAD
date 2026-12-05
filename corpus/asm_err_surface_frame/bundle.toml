@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_err_surface_frame"
+entry = "assemblies/asm_err_surface_frame.tcad"
+units = "mm"
+license = "Apache-2.0"

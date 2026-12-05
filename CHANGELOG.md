@@ -6,6 +6,14 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Draft rules for surface mates (#37): `spec/assembly.md` § Surface mates defines `tangent` (the
+  analytic pairs of planes, cylinders and spheres, `outside`/`inside`), `path` (a point on a published
+  chain of lines and arcs, a joint with the arc-length coordinate `s`, limited to the chain, and the
+  flag `tangent`) and `cam` (a roller or ball follower on the offset of an extruded profile of lines and
+  arcs, `outside`/`inside`), on published geometry placed with the instances, with the chain's start
+  and the argument errors fixed (ADR 0019). The canonical flag order of `mate` adds `outside`,
+  `inside` and `tangent`. Conformance cases `asm_cam_follower`, `asm_pin_in_slot`, `asm_tangent`,
+  six `asm_err_surface_*` and three `asm_err_path_*` cases, from `tools/gen_surface.py`.
 - Draft rules for couplings (#36): `spec/assembly.md` § Couplings defines `gear`, `rack_pinion`,
   `screw` and `couple` as one linear equation over joint coordinates, named by mate name or
   `<mate>.<coordinate>`, with their values, flags, argument errors and dimensions. An angle that a

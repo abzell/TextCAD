@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_cam_follower"
+entry = "assemblies/asm_cam_follower.tcad"
+units = "mm"
+license = "Apache-2.0"

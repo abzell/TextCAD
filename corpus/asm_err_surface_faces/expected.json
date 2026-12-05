@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "`base.caps` publishes two faces; `tangent` takes one."
+}

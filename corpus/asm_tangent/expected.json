@@ -1,0 +1,121 @@
+{
+  "note": "Tangent mates on published faces (spec/assembly.md \u00a7 Surface mates). A ball (a sphere of radius 10 mm) rests on the base's top face (sphere / plane), in the lane y = 30 mm, against the post (a cylinder of radius 5 mm: sphere / cylinder, outside), so its centre is at (15, 30, 30) mm; it can still turn every way. A shaft (radius 8 mm) stands in the bore (radius 15 mm, cylinder / cylinder `inside`: parallel axes 7 mm apart), in the lane and on the floor, at (97, 30, 0) mm; it can still spin. A roller (radius 8 mm) lies on the top (cylinder / plane: its axis parallel to the plane, 8 mm above it), along +X, its end at x = 60 mm and y = 10 mm; it can still roll about its axis. Each body keeps the branch it starts on.",
+  "codes": [],
+  "info": [
+    "I6201"
+  ],
+  "fails": false,
+  "dof": 5,
+  "free": {
+    "ball": {
+      "translations": 0,
+      "rotations": 3
+    },
+    "shaft": {
+      "translations": 0,
+      "rotations": 1
+    },
+    "roller": {
+      "translations": 0,
+      "rotations": 1
+    }
+  },
+  "instances": {
+    "base": {
+      "file": "parts/base.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "ball": {
+      "file": "parts/ball.tcad",
+      "config": null,
+      "origin_mm": [
+        15.0,
+        30.0,
+        30.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "shaft": {
+      "file": "parts/shaft.tcad",
+      "config": null,
+      "origin_mm": [
+        97.0,
+        30.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "roller": {
+      "file": "parts/roller.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        10.0,
+        28.0
+      ],
+      "x": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

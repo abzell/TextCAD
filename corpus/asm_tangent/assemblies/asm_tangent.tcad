@@ -1,0 +1,21 @@
+tcad 0.2
+
+assembly asm_tangent "A ball, a shaft and a roller on a base" {
+  instance base = part("../parts/base.tcad")
+  instance ball = part("../parts/ball.tcad") at=(10 mm, 25 mm, 35 mm)
+  instance shaft = part("../parts/shaft.tcad") at=(95 mm, 28 mm, 2 mm)
+  instance roller = part("../parts/roller.tcad") at=(62 mm, 12 mm, 30 mm) rotate=[(+Y, 90 deg)]
+
+  ground base
+
+  mate ball_on tangent(ball.skin, base.top)
+  mate ball_lane coincident(ball.centre.origin, base.lane.xy)
+  mate ball_post tangent(ball.skin, base.post_side)
+  mate shaft_in tangent(shaft.skin, base.bore_wall) inside
+  mate shaft_lane coincident(shaft.foot.origin, base.lane.xy)
+  mate shaft_floor coincident(shaft.foot.origin, base.origin.xy)
+  mate roll tangent(roller.skin, base.top)
+  mate roll_dir perpendicular(roller.end, base.lane)
+  mate roll_x coincident(roller.end.origin, base.side.xy)
+  mate roll_y distance(roller.end.origin, base.lane.xy) = -20 mm
+}

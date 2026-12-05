@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "`path` takes a published edge chain; `base.post_side` is a face."
+}
