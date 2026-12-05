@@ -1,6 +1,6 @@
 # 0020. Flexible sub-assemblies and assembly configurations
 
-- Status: proposed (Phase 2 draft, #38, #39; accepted with its first implementation)
+- Status: accepted
 - Date: 2026-12-05
 
 ## Context

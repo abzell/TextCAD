@@ -124,6 +124,10 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Sub-assemblies and assembly configurations are normative (#38, #39): `spec/assembly.md`
+  § Sub-assemblies (rigid and `flexible`) and § Configurations and suppression (`<instance>.config`,
+  boolean `suppress if`); ADR 0020 is accepted. The status of § Statements now also lists `rev=` and
+  `@hint(...)`, normative since #30 and #33, and every mate kind.
 - Couplings and surface mates are normative (#36, #37): `spec/assembly.md` § Couplings and § Surface
   mates, with unwrapped angles and the surface mates in § Solving; ADR 0018 and ADR 0019 are accepted.
   Every mate kind in the table of the statement `mate` is now normative.
