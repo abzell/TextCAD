@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`screw` needs its lead: `lead=5 mm`."
+}

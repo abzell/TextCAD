@@ -1,0 +1,1485 @@
+{
+  "note": "Three gears on revolutes about +Z: the input (r 20 mm) is driven by `turn`; `g1` turns the middle gear (r 40 mm) by -0.5 times the input (`opposed`), `g2` the output (r 25 mm) by -1.6 times the middle one, so the output turns 0.8 times the input, as the ratio of the outer radii says. Every angle a coupling uses is unwrapped: `two_turns` drives the input to 720 deg, the middle gear to -360 deg and the output to 576 deg, not to their remainders (spec/assembly.md \u00a7 Couplings). `sweep` turns the input through two turns in 8 steps.",
+  "codes": [],
+  "info": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "plate": {
+      "file": "parts/plate.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "input": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mid": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.965925826289068,
+        -0.258819045102521,
+        0.0
+      ],
+      "y": [
+        0.258819045102521,
+        0.965925826289068,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "output": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        125.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.913545457642601,
+        0.4067366430758,
+        0.0
+      ],
+      "y": [
+        -0.4067366430758,
+        0.913545457642601,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "input_rev": {
+      "angle": 30.0
+    },
+    "mid_rev": {
+      "angle": -15.0
+    },
+    "out_rev": {
+      "angle": 24.0
+    }
+  },
+  "active": [],
+  "poses": [
+    "start",
+    "two_turns",
+    "back"
+  ],
+  "configs": {
+    "start": {
+      "instances": {
+        "plate": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "input": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.866025403784439,
+            0.5,
+            0.0
+          ],
+          "y": [
+            -0.5,
+            0.866025403784439,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mid": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.965925826289068,
+            -0.258819045102521,
+            0.0
+          ],
+          "y": [
+            0.258819045102521,
+            0.965925826289068,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "output": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            125.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.913545457642601,
+            0.4067366430758,
+            0.0
+          ],
+          "y": [
+            -0.4067366430758,
+            0.913545457642601,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "input_rev": {
+          "angle": 30.0
+        },
+        "mid_rev": {
+          "angle": -15.0
+        },
+        "out_rev": {
+          "angle": 24.0
+        }
+      },
+      "active": []
+    },
+    "two_turns": {
+      "instances": {
+        "plate": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "input": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mid": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "output": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            125.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            -0.809016994374948,
+            -0.587785252292473,
+            0.0
+          ],
+          "y": [
+            0.587785252292473,
+            -0.809016994374948,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "input_rev": {
+          "angle": 720.0
+        },
+        "mid_rev": {
+          "angle": -360.0
+        },
+        "out_rev": {
+          "angle": 576.0
+        }
+      },
+      "active": []
+    },
+    "back": {
+      "instances": {
+        "plate": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "input": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "y": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mid": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            -0.707106781186548,
+            -0.707106781186547,
+            0.0
+          ],
+          "y": [
+            0.707106781186547,
+            -0.707106781186548,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "output": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            125.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "input_rev": {
+          "angle": -450.0
+        },
+        "mid_rev": {
+          "angle": 225.0
+        },
+        "out_rev": {
+          "angle": -360.0
+        }
+      },
+      "active": []
+    }
+  },
+  "sweep": {
+    "param": "turn",
+    "from": 0.0,
+    "to": 720.0,
+    "steps": 8,
+    "results": [
+      {
+        "value": 0.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 0.0
+          },
+          "mid_rev": {
+            "angle": 0.0
+          },
+          "out_rev": {
+            "angle": 0.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 90.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.707106781186548,
+              -0.707106781186547,
+              0.0
+            ],
+            "y": [
+              0.707106781186547,
+              0.707106781186548,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.309016994374947,
+              0.951056516295154,
+              0.0
+            ],
+            "y": [
+              -0.951056516295154,
+              0.309016994374947,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 90.0
+          },
+          "mid_rev": {
+            "angle": -45.0
+          },
+          "out_rev": {
+            "angle": 72.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 180.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.809016994374947,
+              0.587785252292473,
+              0.0
+            ],
+            "y": [
+              -0.587785252292473,
+              -0.809016994374947,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 180.0
+          },
+          "mid_rev": {
+            "angle": -90.0
+          },
+          "out_rev": {
+            "angle": 144.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 270.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.707106781186547,
+              -0.707106781186548,
+              0.0
+            ],
+            "y": [
+              0.707106781186548,
+              -0.707106781186547,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.809016994374947,
+              -0.587785252292473,
+              0.0
+            ],
+            "y": [
+              0.587785252292473,
+              -0.809016994374947,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 270.0
+          },
+          "mid_rev": {
+            "angle": -135.0
+          },
+          "out_rev": {
+            "angle": 216.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 360.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.309016994374947,
+              -0.951056516295154,
+              0.0
+            ],
+            "y": [
+              0.951056516295154,
+              0.309016994374947,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 360.0
+          },
+          "mid_rev": {
+            "angle": -180.0
+          },
+          "out_rev": {
+            "angle": 288.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 450.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.707106781186548,
+              0.707106781186547,
+              0.0
+            ],
+            "y": [
+              -0.707106781186547,
+              -0.707106781186548,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 450.0
+          },
+          "mid_rev": {
+            "angle": -225.0
+          },
+          "out_rev": {
+            "angle": 360.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 540.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.309016994374948,
+              0.951056516295154,
+              0.0
+            ],
+            "y": [
+              -0.951056516295154,
+              0.309016994374948,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 540.0
+          },
+          "mid_rev": {
+            "angle": -270.0
+          },
+          "out_rev": {
+            "angle": 432.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 630.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.707106781186547,
+              0.707106781186548,
+              0.0
+            ],
+            "y": [
+              -0.707106781186548,
+              0.707106781186547,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.809016994374947,
+              0.587785252292473,
+              0.0
+            ],
+            "y": [
+              -0.587785252292473,
+              -0.809016994374947,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 630.0
+          },
+          "mid_rev": {
+            "angle": -315.0
+          },
+          "out_rev": {
+            "angle": 504.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 720.0,
+        "instances": {
+          "plate": {
+            "file": "parts/plate.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "input": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mid": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              60.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "output": {
+            "file": "parts/gear.tcad",
+            "config": null,
+            "origin_mm": [
+              125.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.809016994374948,
+              -0.587785252292473,
+              0.0
+            ],
+            "y": [
+              0.587785252292473,
+              -0.809016994374948,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "input_rev": {
+            "angle": 720.0
+          },
+          "mid_rev": {
+            "angle": -360.0
+          },
+          "out_rev": {
+            "angle": 576.0
+          }
+        },
+        "active": []
+      }
+    ]
+  }
+}

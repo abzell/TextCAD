@@ -6,6 +6,22 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Draft rules for surface mates (#37): `spec/assembly.md` § Surface mates defines `tangent` (the
+  analytic pairs of planes, cylinders and spheres, `outside`/`inside`), `path` (a point on a published
+  chain of lines and arcs, a joint with the arc-length coordinate `s`, limited to the chain, and the
+  flag `tangent`) and `cam` (a roller or ball follower on the offset of an extruded profile of lines and
+  arcs, `outside`/`inside`), on published geometry placed with the instances, with the chain's start
+  and the argument errors fixed (ADR 0019). The canonical flag order of `mate` adds `outside`,
+  `inside` and `tangent`. Conformance cases `asm_cam_follower`, `asm_pin_in_slot`, `asm_tangent`,
+  six `asm_err_surface_*` and three `asm_err_path_*` cases, from `tools/gen_surface.py`.
+- Draft rules for couplings (#36): `spec/assembly.md` § Couplings defines `gear`, `rack_pinion`,
+  `screw` and `couple` as one linear equation over joint coordinates, named by mate name or
+  `<mate>.<coordinate>`, with their values, flags, argument errors and dimensions. An angle that a
+  coupling uses is unwrapped: it counts whole turns, its drive and limits are not taken modulo 360 deg,
+  and its turns are fixed by the drives through the couplings (ADR 0018). The canonical argument order
+  of `mate` adds `ratio`, `offset`, `radius` and `lead`. Conformance cases `asm_gear_train`,
+  `asm_rack_pinion`, `asm_lead_screw`, `asm_gear_free` and fourteen `asm_err_coupling_*`, from
+  `tools/gen_couplings.py`.
 - Rules for joints (#34, #35): `spec/assembly.md` § Joints defines `revolute`, `slider`,
   `cylindrical`, `planar`, `ball`, `universal` and `pin_slot` by the motion `J` that places `a` on `b`,
   their equations and named coordinates, the angle window (`(−180, 180]`, or centred on the limits),
@@ -98,6 +114,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Couplings and surface mates are normative (#36, #37): `spec/assembly.md` § Couplings and § Surface
+  mates, with unwrapped angles and the surface mates in § Solving; ADR 0018 and ADR 0019 are accepted.
+  Every mate kind in the table of the statement `mate` is now normative.
 - Joints are normative (#34, #35): `spec/assembly.md` § Joints, with their drives, limits, poses and
   sweeps, and the joint kinds of the statement `mate`; `I6203` and `E6302` are in
   `spec/diagnostics.md`. ADR 0017 is accepted.

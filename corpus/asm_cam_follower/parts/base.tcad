@@ -1,0 +1,11 @@
+tcad 0.2
+
+part base "Cam base" {
+  sketch s on plane.XY {
+    rect r corner=(-60 mm, -60 mm) w=120 mm h=160 mm
+  }
+  extrude body from s.r distance=5 mm
+
+  connector shaft origin=(0 mm, 0 mm, 5 mm) z=+Z
+  connector track origin=(0 mm, 0 mm, 5 mm) z=+Y
+}

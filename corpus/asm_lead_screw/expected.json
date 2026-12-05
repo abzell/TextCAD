@@ -1,0 +1,557 @@
+{
+  "note": "A nut on a cylindrical joint about the base's +Z, its angle driven by `spin`, and a `screw` with a lead of 5 mm: five turns (1800 deg) lift it 25 mm, `ten` turns 50 mm. The angle is unwrapped, so its drive is not taken modulo 360 deg and its limits (0 to 7200 deg) may be twenty turns apart. `left` makes the lead -5 mm, a left-hand thread: the nut goes down 25 mm; it changes a parameter that is not a drive, so it is not a pose. `sweep` turns the nut from 0 to 3600 deg in 4 steps; at 0 deg the angle is at its minimum (I6203).",
+  "codes": [],
+  "info": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "base": {
+      "file": "parts/base.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "nut": {
+      "file": "parts/nut.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "x": [
+        1.0,
+        -1e-15,
+        0.0
+      ],
+      "y": [
+        1e-15,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "lift": {
+      "distance": 25.0,
+      "angle": 1800.0
+    }
+  },
+  "active": [],
+  "poses": [
+    "start",
+    "ten"
+  ],
+  "configs": {
+    "start": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "nut": {
+          "file": "parts/nut.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            35.0
+          ],
+          "x": [
+            1.0,
+            -1e-15,
+            0.0
+          ],
+          "y": [
+            1e-15,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "lift": {
+          "distance": 25.0,
+          "angle": 1800.0
+        }
+      },
+      "active": []
+    },
+    "ten": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "nut": {
+          "file": "parts/nut.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            60.0
+          ],
+          "x": [
+            1.0,
+            -2e-15,
+            0.0
+          ],
+          "y": [
+            2e-15,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "lift": {
+          "distance": 50.0,
+          "angle": 3600.0
+        }
+      },
+      "active": []
+    },
+    "left": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "nut": {
+          "file": "parts/nut.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            -15.0
+          ],
+          "x": [
+            1.0,
+            -1e-15,
+            0.0
+          ],
+          "y": [
+            1e-15,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "lift": {
+          "distance": -25.0,
+          "angle": 1800.0
+        }
+      },
+      "active": []
+    }
+  },
+  "sweep": {
+    "param": "spin",
+    "from": 0.0,
+    "to": 3600.0,
+    "steps": 4,
+    "results": [
+      {
+        "value": 0.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "nut": {
+            "file": "parts/nut.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              10.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "lift": {
+            "distance": 0.0,
+            "angle": 0.0
+          }
+        },
+        "active": [
+          "lift.angle.min"
+        ]
+      },
+      {
+        "value": 900.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "nut": {
+            "file": "parts/nut.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              22.5
+            ],
+            "x": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "lift": {
+            "distance": 12.5,
+            "angle": 900.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 1800.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "nut": {
+            "file": "parts/nut.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              35.0
+            ],
+            "x": [
+              1.0,
+              -1e-15,
+              0.0
+            ],
+            "y": [
+              1e-15,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "lift": {
+            "distance": 25.0,
+            "angle": 1800.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 2700.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "nut": {
+            "file": "parts/nut.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              47.5
+            ],
+            "x": [
+              -1.0,
+              -2e-15,
+              0.0
+            ],
+            "y": [
+              2e-15,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "lift": {
+            "distance": 37.5,
+            "angle": 2700.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 3600.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "nut": {
+            "file": "parts/nut.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              60.0
+            ],
+            "x": [
+              1.0,
+              -2e-15,
+              0.0
+            ],
+            "y": [
+              2e-15,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "lift": {
+            "distance": 50.0,
+            "angle": 3600.0
+          }
+        },
+        "active": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "note": "A pinion (r 20 mm, on a revolute driven by `turn`) drives a rack on a slider along +X: `rack_pinion` makes the rack's travel 20 mm times the pinion's angle in radians. A dial follows the rack: `couple(dial_rev.angle, slide.distance) ratio=2 deg/mm offset=10 deg`, a linear-to-rotary coupling. The pinion's and the dial's angles are unwrapped: `three_turns` turns the pinion 1080 deg, moves the rack 376.99 mm and turns the dial 763.98 deg (spec/assembly.md \u00a7 Couplings).",
+  "codes": [],
+  "info": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "frame": {
+      "file": "parts/frame.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pinion": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "y": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "rack": {
+      "file": "parts/rack.tcad",
+      "config": null,
+      "origin_mm": [
+        -68.58407346410206,
+        -20.0,
+        5.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "dial": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        80.0,
+        5.0
+      ],
+      "x": [
+        0.29517692598557,
+        0.95544261071281,
+        0.0
+      ],
+      "y": [
+        -0.95544261071281,
+        0.29517692598557,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "spin": {
+      "angle": 90.0
+    },
+    "slide": {
+      "distance": 31.41592653589794
+    },
+    "dial_rev": {
+      "angle": 72.83185307179586
+    }
+  },
+  "active": [],
+  "poses": [
+    "start",
+    "three_turns",
+    "reverse"
+  ],
+  "configs": {
+    "start": {
+      "instances": {
+        "frame": {
+          "file": "parts/frame.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pinion": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rack": {
+          "file": "parts/rack.tcad",
+          "config": null,
+          "origin_mm": [
+            -68.58407346410206,
+            -20.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "dial": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            80.0,
+            5.0
+          ],
+          "x": [
+            0.29517692598557,
+            0.95544261071281,
+            0.0
+          ],
+          "y": [
+            -0.95544261071281,
+            0.29517692598557,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "spin": {
+          "angle": 90.0
+        },
+        "slide": {
+          "distance": 31.41592653589794
+        },
+        "dial_rev": {
+          "angle": 72.83185307179586
+        }
+      },
+      "active": []
+    },
+    "three_turns": {
+      "instances": {
+        "frame": {
+          "file": "parts/frame.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pinion": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rack": {
+          "file": "parts/rack.tcad",
+          "config": null,
+          "origin_mm": [
+            276.99111843077515,
+            -20.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "dial": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            80.0,
+            5.0
+          ],
+          "x": [
+            0.719555127401256,
+            0.69443532357633,
+            0.0
+          ],
+          "y": [
+            -0.69443532357633,
+            0.719555127401256,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "spin": {
+          "angle": 1080.0
+        },
+        "slide": {
+          "distance": 376.99111843077515
+        },
+        "dial_rev": {
+          "angle": 763.9822368615503
+        }
+      },
+      "active": []
+    },
+    "reverse": {
+      "instances": {
+        "frame": {
+          "file": "parts/frame.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pinion": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.707106781186548,
+            -0.707106781186547,
+            0.0
+          ],
+          "y": [
+            0.707106781186547,
+            0.707106781186548,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rack": {
+          "file": "parts/rack.tcad",
+          "config": null,
+          "origin_mm": [
+            -115.70796326794897,
+            -20.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "dial": {
+          "file": "parts/gear.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            80.0,
+            5.0
+          ],
+          "x": [
+            0.930954354915134,
+            -0.36513557627893,
+            0.0
+          ],
+          "y": [
+            0.36513557627893,
+            0.930954354915134,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "spin": {
+          "angle": -45.0
+        },
+        "slide": {
+          "distance": -15.70796326794897
+        },
+        "dial_rev": {
+          "angle": -21.41592653589793
+        }
+      },
+      "active": []
+    }
+  }
+}

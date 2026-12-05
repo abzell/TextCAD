@@ -1,0 +1,28 @@
+tcad 0.2
+
+assembly asm_gear_train "Three gears on a plate" {
+  param turn = 30 deg doc "The input gear's angle"
+
+  instance plate = part("../parts/plate.tcad")
+  instance input = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 5 deg)] {
+    r = 20 mm
+  }
+  instance mid = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -3 deg)] {
+    r = 40 mm
+  }
+  instance output = part("../parts/gear.tcad") at=(125 mm, 0 mm, 5 mm) rotate=[(+Z, 12 deg)] {
+    r = 25 mm
+  }
+
+  ground plate
+
+  mate input_rev revolute(input.hub, plate.p1) drive=turn
+  mate mid_rev revolute(mid.hub, plate.p2)
+  mate out_rev revolute(output.hub, plate.p3)
+  mate g1 gear(mid_rev, input_rev) = 0.5 opposed
+  mate g2 gear(out_rev, mid_rev) = 1.6 opposed
+
+  config default start { }
+  config two_turns { turn = 720 deg }
+  config back { turn = -450 deg }
+}

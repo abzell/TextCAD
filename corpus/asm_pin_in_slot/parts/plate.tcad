@@ -1,0 +1,18 @@
+tcad 0.2
+
+part plate "Plate with an arc slot" {
+  sketch s on plane.XY {
+    rect r corner=(-20 mm, -20 mm) w=100 mm h=100 mm
+  }
+  extrude base from s.r distance=5 mm
+  sketch t on plane.XY {
+    arc inner start=(45 mm, 0 mm) end=(0 mm, 45 mm) through=(45 mm * cos(45 deg), 45 mm * sin(45 deg))
+    line top start=(0 mm, 45 mm) end=(0 mm, 55 mm)
+    arc outer start=(0 mm, 55 mm) end=(55 mm, 0 mm) through=(55 mm * cos(45 deg), 55 mm * sin(45 deg))
+    line bottom start=(55 mm, 0 mm) end=(45 mm, 0 mm)
+  }
+  extrude slot from t op=subtract through_all
+
+  publish slot_path = edge(base.cap_end & slot.side(t.inner))
+  connector top origin=(0 mm, 0 mm, 5 mm) z=+Z
+}

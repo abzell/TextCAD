@@ -1,0 +1,12 @@
+tcad 0.2
+
+part frame "Rack frame" {
+  sketch s on plane.XY {
+    rect r corner=(-120 mm, -40 mm) w=560 mm h=150 mm
+  }
+  extrude body from s.r distance=5 mm
+
+  connector pivot origin=(0 mm, 0 mm, 5 mm) z=+Z
+  connector track origin=(-100 mm, -20 mm, 5 mm) z=+X
+  connector dial_pivot origin=(0 mm, 80 mm, 5 mm) z=+Z
+}

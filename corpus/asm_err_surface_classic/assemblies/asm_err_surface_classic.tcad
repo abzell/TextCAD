@@ -1,0 +1,11 @@
+tcad 0.2
+
+assembly asm_err_surface_classic "Invalid" {
+  instance base = part("../parts/base.tcad")
+  instance ball = part("../parts/ball.tcad") at=(15 mm, 30 mm, 30 mm)
+  instance shaft = part("../parts/shaft.tcad") at=(97 mm, 30 mm, 0 mm)
+
+  ground base
+
+  mate c concentric(shaft.skin, base.bore_wall)
+}

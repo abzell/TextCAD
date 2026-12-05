@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "A cam's profile is the section of faces parallel to one direction that close a loop; the top face alone is not."
+}

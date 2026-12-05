@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "Classic mates take connector frames and their primitives, not published faces (use `tangent`)."
+}

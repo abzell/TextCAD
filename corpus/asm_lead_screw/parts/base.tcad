@@ -1,0 +1,10 @@
+tcad 0.2
+
+part base "Screw base" {
+  sketch s on plane.XY {
+    rect r corner=(-30 mm, -30 mm) w=60 mm h=60 mm
+  }
+  extrude body from s.r distance=10 mm
+
+  connector bore origin=(0 mm, 0 mm, 10 mm) z=+Z
+}

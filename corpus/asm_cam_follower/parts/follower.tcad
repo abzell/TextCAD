@@ -1,0 +1,11 @@
+tcad 0.2
+
+part follower "Roller follower" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=8 mm
+  }
+  extrude body from s.c distance=10 mm
+
+  publish roller = body.side(s.c)
+  connector guide origin=(0 mm, 0 mm, 0 mm) z=+Y
+}

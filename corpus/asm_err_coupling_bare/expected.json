@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "`jc` is cylindrical, with two coordinates: `couple` must name one (`jc.angle`)."
+}

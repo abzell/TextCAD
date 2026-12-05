@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6302"
+  ],
+  "fails": true,
+  "note": "The slot's edge is 70.686 mm long: `run.s` is limited to it, so driving it to 80 mm is outside the limits."
+}

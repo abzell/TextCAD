@@ -1,0 +1,26 @@
+tcad 0.2
+
+assembly asm_rack_pinion "Rack, pinion and dial" {
+  param turn = 90 deg doc "The pinion's angle"
+
+  instance frame = part("../parts/frame.tcad")
+  instance pinion = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 4 deg)] {
+    r = 20 mm
+  }
+  instance rack = part("../parts/rack.tcad") at=(-90 mm, -20 mm, 5 mm)
+  instance dial = part("../parts/gear.tcad") at=(0 mm, 80 mm, 5 mm) rotate=[(+Z, 20 deg)] {
+    r = 15 mm
+  }
+
+  ground frame
+
+  mate spin revolute(pinion.hub, frame.pivot) drive=turn
+  mate slide slider(rack.guide, frame.track) min=-100 mm max=400 mm
+  mate rp rack_pinion(spin, slide) radius=20 mm
+  mate dial_rev revolute(dial.hub, frame.dial_pivot)
+  mate link couple(dial_rev.angle, slide.distance) ratio=2 deg/mm offset=10 deg
+
+  config default start { }
+  config three_turns { turn = 1080 deg }
+  config reverse { turn = -45 deg }
+}

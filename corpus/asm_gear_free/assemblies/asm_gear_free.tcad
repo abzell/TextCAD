@@ -1,0 +1,14 @@
+tcad 0.2
+
+assembly asm_gear_free "A free gear pair" {
+  instance plate = part("../parts/plate.tcad")
+  instance a = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 10 deg)]
+  instance b = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -5 deg)] { r = 40 mm }
+
+  ground plate
+
+  mate a_rev revolute(a.hub, plate.p1)
+  mate b_rev revolute(b.hub, plate.p2)
+  mate mesh gear(b_rev, a_rev) = 0.5 opposed
+  mate again couple(a_rev, b_rev) ratio=-2
+}

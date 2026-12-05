@@ -1,0 +1,1478 @@
+{
+  "note": "An eccentric cam (a disk of radius 30 mm whose centre is 10 mm from its shaft) turns on a revolute driven by `theta`; a roller follower (radius 8 mm) slides along +Y through the shaft's axis. `cam(follower.roller, cam.lobe)` keeps the roller's centre on the offset of the cam's profile by the roller's radius, outside it: a circle of radius 38 mm about the eccentric's centre. The follower's line meets that circle twice; `min=0 mm` on the slider keeps the branch above the shaft, so the lift is 10 sin(theta) + sqrt(38^2 - (10 cos(theta))^2) mm. `sweep` turns the cam once in 12 steps.",
+  "codes": [],
+  "info": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "base": {
+      "file": "parts/base.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "cam": {
+      "file": "parts/cam.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "follower": {
+      "file": "parts/follower.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        42.0,
+        5.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "cam_rev": {
+      "angle": 30.0
+    },
+    "lift": {
+      "distance": 42.0
+    }
+  },
+  "active": [],
+  "poses": [
+    "start",
+    "quarter",
+    "half"
+  ],
+  "configs": {
+    "start": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "cam": {
+          "file": "parts/cam.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.866025403784439,
+            0.5,
+            0.0
+          ],
+          "y": [
+            -0.5,
+            0.866025403784439,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "follower": {
+          "file": "parts/follower.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            42.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "cam_rev": {
+          "angle": 30.0
+        },
+        "lift": {
+          "distance": 42.0
+        }
+      },
+      "active": []
+    },
+    "quarter": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "cam": {
+          "file": "parts/cam.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "follower": {
+          "file": "parts/follower.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            48.0,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "cam_rev": {
+          "angle": 90.0
+        },
+        "lift": {
+          "distance": 48.0
+        }
+      },
+      "active": []
+    },
+    "half": {
+      "instances": {
+        "base": {
+          "file": "parts/base.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "cam": {
+          "file": "parts/cam.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "follower": {
+          "file": "parts/follower.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            36.66060555964672,
+            5.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "cam_rev": {
+          "angle": 180.0
+        },
+        "lift": {
+          "distance": 36.66060555964672
+        }
+      },
+      "active": []
+    }
+  },
+  "sweep": {
+    "param": "theta",
+    "from": 0.0,
+    "to": 360.0,
+    "steps": 12,
+    "results": [
+      {
+        "value": 0.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              36.66060555964672,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 0.0
+          },
+          "lift": {
+            "distance": 36.66060555964672
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 30.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.866025403784439,
+              0.5,
+              0.0
+            ],
+            "y": [
+              -0.5,
+              0.866025403784439,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              42.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 30.0
+          },
+          "lift": {
+            "distance": 42.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 60.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.5,
+              0.866025403784439,
+              0.0
+            ],
+            "y": [
+              -0.866025403784439,
+              0.5,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              46.329870441519105,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 60.0
+          },
+          "lift": {
+            "distance": 46.329870441519105
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 90.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              48.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 90.0
+          },
+          "lift": {
+            "distance": 48.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 120.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.5,
+              0.866025403784439,
+              0.0
+            ],
+            "y": [
+              -0.866025403784439,
+              -0.5,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              46.32987044151911,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 120.0
+          },
+          "lift": {
+            "distance": 46.32987044151911
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 150.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.866025403784439,
+              0.5,
+              0.0
+            ],
+            "y": [
+              -0.5,
+              -0.866025403784439,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              42.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 150.0
+          },
+          "lift": {
+            "distance": 42.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 180.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              36.66060555964672,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 180.0
+          },
+          "lift": {
+            "distance": 36.66060555964672
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 210.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.866025403784439,
+              -0.5,
+              0.0
+            ],
+            "y": [
+              0.5,
+              -0.866025403784439,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              32.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": -150.0
+          },
+          "lift": {
+            "distance": 32.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 240.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              -0.5,
+              -0.866025403784438,
+              0.0
+            ],
+            "y": [
+              0.866025403784438,
+              -0.5,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              29.00936236583034,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": -120.00000000000004
+          },
+          "lift": {
+            "distance": 29.00936236583034
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 270.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              28.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": -90.00000000000001
+          },
+          "lift": {
+            "distance": 28.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 300.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.5,
+              -0.866025403784439,
+              0.0
+            ],
+            "y": [
+              0.866025403784439,
+              0.5,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              29.009362365830338,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": -60.0
+          },
+          "lift": {
+            "distance": 29.009362365830338
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 330.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              0.866025403784438,
+              -0.5,
+              0.0
+            ],
+            "y": [
+              0.5,
+              0.866025403784438,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              31.999999999999996,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": -30.00000000000003
+          },
+          "lift": {
+            "distance": 31.999999999999996
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 360.0,
+        "instances": {
+          "base": {
+            "file": "parts/base.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "cam": {
+            "file": "parts/cam.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "follower": {
+            "file": "parts/follower.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              36.66060555964672,
+              5.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "cam_rev": {
+            "angle": 0.0
+          },
+          "lift": {
+            "distance": 36.66060555964672
+          }
+        },
+        "active": []
+      }
+    ]
+  }
+}

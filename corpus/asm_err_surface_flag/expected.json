@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`inside` and `outside` choose between contacts of two curved surfaces; against a plane the plane's normal gives the side."
+}

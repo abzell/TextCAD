@@ -5,7 +5,8 @@ Sections become *normative* one by one as they are reviewed and covered by confo
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
-the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), and the part side (§ `meta`, § `connector`,
+the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
+§ Surface mates (#37), and the part side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
@@ -313,7 +314,7 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 | `perpendicular(a, b)` | line or plane pairs (frame: `.z`) | 1 | none |
 | `distance(a, b) = d` | point, line or plane pairs (frame: `.xy`) | 1 to 3 (§ Classic mates) | signed where a plane is involved; lines and planes are kept parallel; line and plane pairs also take `opposed`/`aligned` |
 | `angle(a, b) = t` | line or plane pairs (frame: `.z`), optional `about=<line>` | 1 | signed, right-handed about `about`; without it unsigned |
-| `tangent(a, b)` | published face and frame primitive or published face | 1 | `outside` (default) or `inside` |
+| `tangent(a, b)` | published face, and a published face or a plane | 1 to 3 (§ Surface mates) | `outside` (default) or `inside` for two curved surfaces |
 | `revolute(a, b)` | frame, frame | 5 | frames' z axes coincide, origins coincide; coordinate: angle of `a.x` about `b.z` from `b.x` |
 | `slider(a, b)` | frame, frame | 5 | z axes coincide, x axes parallel; coordinate: signed distance of `a.origin` from `b.origin` along `b.z` |
 | `cylindrical(a, b)` | frame, frame | 4 | z axes coincide; coordinates: distance along and angle about `b.z` |
@@ -321,12 +322,12 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 | `ball(a, b)` | frame, frame | 3 | origins coincide; coordinates: a rotation (reported as three angles, z-y-x) |
 | `universal(a, b)` | frame, frame | 4 | origins coincide and the cross pins stay perpendicular (`a.y` perpendicular to `b.x`); coordinates: angle about `b.x`, angle about `a.y` |
 | `pin_slot(a, b)` | frame (pin), frame (slot, x along the slot) | 4 | origins on `b`'s x axis, z axes aligned; coordinates: distance along `b.x`, angle |
-| `path(a, b)` | point primitive, published edge chain | 2 | coordinate: arc length from the chain's start; `tangent` flag aligns `a.x` with the chain |
-| `cam(a, b)` | published face (follower), published face (cam) | 1 | contact maintained; `outside` (default) or `inside` |
-| `gear(j1, j2) = ratio` | two `revolute` or `cylindrical` mates | 1 | `coord(j1) = ratio * coord(j2)`; flag `opposed` negates |
-| `rack_pinion(jr, js)` | `revolute` (pinion) and `slider` (rack), `radius=<length>` | 1 | `coord(js) = radius * coord(jr)` |
-| `screw(j)` | one `cylindrical` mate, `lead=<length per turn>` | 1 | distance = lead * angle / 360 deg |
-| `couple(j1, j2)` | two joint coordinates, `ratio=<number or quantity>`, `offset=` | 1 | `coord(j1) = ratio * coord(j2) + offset` (linear-to-rotary uses a length per angle ratio) |
+| `path(a, b)` | point primitive (a frame: `.origin`), published edge chain | 2 | a joint with coordinate `s`, the arc length from the chain's start; `drive=`, `min=`, `max=`; flag `tangent` also aligns `a.x` with the chain |
+| `cam(a, b)` | published face (a roller or ball follower), published faces (an extruded cam profile) | 1 | the follower's centre on the profile's offset; `outside` (default) or `inside` |
+| `gear(j1, j2) = ratio` | two joints with an `angle` coordinate | 1 | `angle(j1) = ratio * angle(j2)`; flag `opposed` negates (§ Couplings) |
+| `rack_pinion(jr, js)` | a joint with an angle (pinion) and one with a distance (rack), `radius=<length>` | 1 | `distance(js) = radius * angle(jr)`, the angle in radians; flag `opposed` negates |
+| `screw(j)` | one `cylindrical` mate, `lead=<length per turn>` | 1 | `distance = lead * angle / 360 deg` |
+| `couple(c1, c2)` | two joint coordinates, `ratio=<number or quantity>`, `offset=` | 1 | `c1 = ratio * c2 + offset` (linear-to-rotary uses a length per angle ratio) |
 
 Arguments common to all mates: `= <value>` for kinds that take one; `suppress if <expr>`. Joints also
 take `drive=` (a coordinate set from a value; it then removes that degree of freedom too) and `min=`
@@ -342,8 +343,7 @@ message lists the primitives each argument offers.
 ### Classic mates
 
 Status: **normative** (format 0.2, #33). This section makes the rows `fastened` ... `angle` of the
-table above precise; where the two differ, this section holds. The other kinds stay drafts (a tool
-that does not support one yet reports `E0001`).
+table above precise; where the two differ, this section holds.
 
 ```
 mate pin_seat fastened(pin.pin_axis, clevis.pin) rotate=90 deg
@@ -357,8 +357,8 @@ mate shafts   distance(gear_b.axis.z, gear_a.axis.z) = 60 mm
 **Primitives.** An argument is a connector frame of an instance or one of its derived primitives
 (§ References): a *point* (`.origin`), a *line* (`.x`, `.y`, `.z`: a point and a unit direction) or a
 *plane* (`.xy`, `.yz`, `.xz`: a point and a unit normal). A bare frame stands for the kind's default
-primitive below. Published entities and datums are not arguments of these kinds (`E6101`; `tangent`
-and `cam` take published faces, #37; a datum is mated through a connector on it). The *direction* of a
+primitive below. Published entities and datums are not arguments of these kinds (`E6101`; the surface
+mates take published geometry, § Surface mates; a datum is mated through a connector on it). The *direction* of a
 line is its direction, of a plane its normal. In the equations, `a` and `b` are the two arguments in
 the order written, `p` a primitive's point, `d` its direction, and `F` a frame (origin `o`, axes
 `x`, `y`, `z`), all in the assembly frame.
@@ -459,7 +459,7 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
 - **Argument errors.** `E5001` for: `drive=`, `min=` or `max=` on a joint with several coordinates;
   a coordinate name the joint does not have (the message lists its coordinates); the same coordinate
   driven or limited twice (`drive=` and `drive_angle=` on a `revolute`); `min` greater than `max`;
-  angle limits more than 360 deg apart (a coordinate that turns several times needs a `screw`, #36);
+  angle limits more than 360 deg apart on a coordinate that is not unwrapped (§ Couplings);
   a limit on `ball`; `drive`, `min` or `max` on a mate that is not a joint. A driving value outside
   the coordinate's limits is `E6302`, naming the value and the limits.
 - **Poses.** A configuration is a **pose** when every parameter it overrides is used only in `drive`
@@ -471,19 +471,151 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
   so a mechanism stays on the branch it starts on. Every step is a solution as defined in § Solving;
   a step whose driving value is outside the limits is `E6302` for that step. Clearance checks (§ Checks,
   #51) and the conformance cases use this definition.
-- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38), and the couplings
-  `gear`, `rack_pinion`, `screw` and `couple` that relate joint coordinates (#36).
+- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38).
+
+### Couplings
+
+Status: **normative** (format 0.2, #36). This section makes the rows `gear`, `rack_pinion`, `screw`
+and `couple` of the table above precise; where the two differ, this section holds.
+
+```
+mate g1 gear(pinion_rev, wheel_rev) = 3 opposed
+mate rp rack_pinion(pinion_rev, rack_slide) radius=20 mm
+mate ls screw(nut_cyl) lead=5 mm
+mate c1 couple(boom_rev.angle, bucket_rev.angle) ratio=-0.5 offset=10 deg
+```
+
+A **coupling** relates coordinates of joints (§ Joints) by one linear equation, so it removes one
+degree of freedom. It refers to joints, not to instances, and has no coordinates of its own.
+
+**Arguments.** An argument of a coupling names a joint by its mate name (`pinion_rev`), or one
+coordinate of a joint as `<mate>.<coordinate>` (`boom_rev.angle`). Mates may be referred to before
+they are declared. A name that is no mate of the assembly is `E6001`; a mate that is not a joint (a
+classic mate, another coupling), a joint without the coordinate the kind needs, or a coordinate the
+joint does not have is `E6101`, and the message lists what the argument offers.
+
+| Kind | Arguments | Equation | Values and flags |
+| --- | --- | --- | --- |
+| `gear(j1, j2) = r` | two joints with an `angle` coordinate (`revolute`, `cylindrical`, `planar`, `pin_slot`) | `angle(j1) = r · angle(j2)` | `r` a dimensionless number, not 0; `aligned` (default) or `opposed`, which uses `−r` |
+| `rack_pinion(jr, js) radius=ρ` | a joint with an `angle` (the pinion) and a joint with a `distance` (`slider`, `cylindrical`, `pin_slot`; the rack) | `distance(js) = ρ · angle(jr)`, the angle in radians | `ρ` a positive length; `aligned` (default) or `opposed`, which uses `−ρ` |
+| `screw(j) lead=λ` | one `cylindrical` joint | `distance(j) = λ · angle(j) / 360 deg` | `λ` a length, not 0; negative for a left-hand thread |
+| `couple(c1, c2) ratio=k offset=c` | two joint coordinates; a joint with one coordinate may be named bare | `c1 = k · c2 + c` | `k` not 0, of the dimension of `c1` over that of `c2` (a number for like coordinates, `mm/deg` or `deg/mm` for mixed); `c` of the dimension of `c1`, default 0; no flags |
+
+- **Argument errors.** `E5001` for: a missing value, `radius=`, `lead=` or `ratio=`; a value or
+  argument the kind does not take (`drive`, `min` and `max` belong to joints); a ratio or lead of 0; a
+  radius that is not positive; both arguments the same coordinate. A value of the wrong dimension is
+  `E2202`. A joint named bare in `couple` that has several coordinates is `E6101` (the message lists
+  them).
+- **Unwrapped coordinates.** An angle coordinate that a coupling uses is **unwrapped**: its value
+  counts whole turns (two turns is `720 deg`, not `0 deg`), so gears and screws work through any number
+  of turns. The poses fix an unwrapped coordinate only up to whole turns; the turns are fixed by:
+  1. its drive, which is not taken modulo 360 deg (`drive=720 deg` is two turns);
+  2. the couplings, which hold for the unwrapped values exactly, so a drive fixes the turns of every
+     coordinate coupled to it, through any chain of couplings;
+  3. where no coordinate of a coupled set is driven, the start: each coordinate starts at its value
+     at the start poses, in its window (§ Joints, Angle range), and the solution counts turns
+     continuously from there (§ Solving, 3). A sweep step starts from the unwrapped values of the
+     step before.
+  Its limits are not taken modulo 360 deg either and may be more than 360 deg apart, and it is
+  reported unwrapped. Nothing else about a joint changes: a coordinate that no coupling uses keeps its
+  window.
+- **Consistency.** Couplings and drives that cannot all hold (a loop of gears whose ratios do not
+  multiply to 1 with a driven member, two drives of coupled coordinates that disagree) are `E6102`
+  with a minimal set (§ Solving); a coupling that the mates before it already imply is `W6103`.
+- **Suppression.** A coupling whose joint is suppressed is suppressed with it (`I6202`).
+
+### Surface mates
+
+Status: **normative** (format 0.2, #37). This section makes the rows `tangent`, `path` and `cam` of
+the table above precise; where the two differ, this section holds.
+
+```
+mate ball_on  tangent(ball.surface, table.top)
+mate ball_in  tangent(ball.surface, block.bore) inside
+mate pin_run  path(pin.centre, plate.slot_path) drive=travel tangent
+mate follow   cam(follower.roller, cam.lobe)
+```
+
+These mates take **published geometry** (spec/features.md § Published geometry): an argument
+`<instance>.<published name>` names the faces or the edge chain that the instance's part publishes,
+placed with the instance. In the equations below, published entities are the analytic surfaces and
+curves of that section in the assembly frame: a plane by a point `p` and its outward unit normal `n`, a
+cylinder by its axis (a point `c` and a unit direction `d`) and radius `r`, a sphere by its centre `c`
+and radius `r`. The equations use the whole surface (an unbounded plane or cylinder), not the bounded
+face: a contact point outside the face is not an error. A published name whose entities are of a type
+a kind does not take (`cone`, `torus`, a free-form surface; an `ellipse` or free-form curve in a
+chain), or a set of faces where a kind takes one, is `E6101`, and the message lists the types the
+argument has.
+
+**Tangent.** `tangent(a, b)` keeps two surfaces touching. `a` is a published face; `b` is a published
+face or a plane (a frame: its `.xy`). A plane's side is its outward normal (a frame plane's: its
+normal): the other surface lies on the side the normal points to.
+
+| `a` / `b` | Equations | Removes |
+| --- | --- | --- |
+| sphere / plane, plane / sphere | `(c − p) · n = r` | 1 |
+| cylinder / plane, plane / cylinder | `d · n = 0`, `(c − p) · n = r` | 2 |
+| sphere / sphere | `\|c_a − c_b\| = r_a + r_b` (`outside`) or `\|r_a − r_b\|` (`inside`) | 1 |
+| sphere / cylinder, cylinder / sphere | the distance from the sphere's centre to the cylinder's axis is `r_a + r_b` (`outside`) or `\|r_a − r_b\|` (`inside`) | 1 |
+| cylinder / cylinder | the axes are parallel (`d_a = ±d_b`) and their distance is `r_a + r_b` (`outside`) or `\|r_a − r_b\|` (`inside`) | 3 |
+
+- **Branch.** `outside` (default) and `inside` choose between the two contacts of two curved surfaces:
+  outside each other, or one inside the other (a ball in a bore, a shaft in a ring). Plane and plane
+  is `coincident` (§ Classic mates), not `tangent` (`E6101`). A flag on a pair with a plane is
+  `E5001`.
+
+**Path.** `path(a, b)` keeps a point on a curve. `a` is a point (a frame: its `.origin`); `b` is a
+published edge chain of lines and circular arcs. The chain runs from its **start**: for a chain of
+several edges, the end of the first edge (in the order written in `publish`) that it does not share
+with the second; for one line, the end that comes first ordering by x, then y, then z in the part frame
+(within 1e-9 mm); for one arc or circle, it runs right-handed about its axis (spec/features.md, sign
+rule), from the end that starts that turn (a full circle: from its point in the direction of the part
+frame's x axis projected onto its plane, or of the y axis where x is parallel to the axis). A chain
+whose last edge ends where its first starts is **closed**.
+
+- **Coordinate.** `path` is a joint with one coordinate, `s`, a length (`pin_run.s`): the arc length
+  along the chain from its start to the point. It takes `drive=`, `min=` and `max=` as a joint with one
+  coordinate does (§ Joints), and couplings may use it (§ Couplings). On an open chain, `s` is limited
+  to `[0, L]`, `L` the chain's length, besides any `min` and `max`; on a closed chain it is taken into
+  the window `[0, L)` as an angle is into its window, and a drive is taken modulo `L`.
+- **Equations.** The point is on the chain: 2 equations (the point's offset from the curve, normal to
+  it), so `path` removes 2, or 3 when `s` is driven. Beyond the ends of an open chain the first and last
+  edges continue as their line or circle, and the limits of `s` keep the point on the chain.
+- **`tangent`.** With the flag `tangent`, `a` is a frame and its x axis also points along the chain at
+  the point, in the direction of increasing `s` (2 more equations: `path` removes 4).
+
+**Cam.** `cam(a, b)` keeps a follower on a cam profile. `a`, the follower, is one published face, a
+cylinder (a roller) or a sphere (a ball). `b`, the cam, is a set of published faces that are all
+parallel to one direction `w`: planes whose normals are normal to `w` and cylinders whose axes are
+along `w` (an extrusion of a profile of lines and arcs); their section by a plane normal to `w` must
+form one closed loop, the **profile** (`E6101` otherwise; the message names the face that does not
+fit).
+
+- **Equation.** Let `q` be the follower's **centre** (a sphere's centre, a roller's axis point halfway
+  along its span) projected along `w` onto the plane of the profile. Then `q` lies on the offset of the
+  profile by the follower's radius: its distance from the profile is `r`, with `q` outside the loop
+  (`outside`, default) or inside it (`inside`: a follower in a groove or inside a ring cam). `cam`
+  removes 1; it does not keep a roller's axis along `w` (the follower's joints do that).
+- **Accuracy.** The profile is exact for lines and arcs, so `cam` holds within the tolerances of
+  § Solving like any other mate.
+- **Branch.** `outside` and `inside` choose the side of the profile; where a follower can touch the
+  profile at several places (a follower on a line through the cam), the joints' limits choose, not the
+  start alone (the conformance cases do so).
+
+**Argument errors.** `E5001` for: `drive`, `min` or `max` on `tangent` or `cam`; `inside` or
+`outside` on `path`; `tangent` on `path` when `a` is not a frame. A reference to a published name on a
+classic mate or a joint stays `E6101`.
 
 ### Solving
 
-Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35). What a solution is (how a solver finds it is up to the implementation):
+Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35; couplings #36; surface mates #37). What a solution is (how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
    it is a fixed frame of that body. A grounded instance is fixed where it is placed. An instance that
    no mate refers to stays exactly where `at=` and `rotate=` place it.
 2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above), and
-   each driven joint coordinate one more (§ Joints). The
+   each driven joint coordinate one more (§ Joints), and each coupling one (§ Couplings). The
    assembly is solved when every equation holds within 1e-6 mm for positions and 1e-9 rad for
    directions and angles. Mates that share bodies, other than grounded ones, form a **cluster**;
    clusters are independent of each other.
@@ -500,7 +632,7 @@ Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35
    at it within the tolerances of (2); a tool reports the active limits (`I6203`). Limits do not
    change the degrees of freedom. Equations that can be satisfied, but not within the limits, are
    `E6102`, and the set names the joints whose limits take part. Joint coordinates are part of the
-   result, in the windows of § Joints.
+   result, in the windows of § Joints, or unwrapped (§ Couplings).
 
 #### Degrees of freedom and diagnostics
 

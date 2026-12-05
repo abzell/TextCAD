@@ -1,0 +1,12 @@
+tcad 0.2
+
+part gear "Gear blank" {
+  param r = 20 mm
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=r
+  }
+  extrude body from s.c distance=5 mm
+
+  connector hub origin=(0 mm, 0 mm, 0 mm) z=+Z
+}

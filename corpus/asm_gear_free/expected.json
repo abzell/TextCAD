@@ -1,0 +1,103 @@
+{
+  "note": "Two gears on revolutes (r 20 and 40 mm); nothing is driven. `mesh` turns `b` by -0.5 times `a`, so the pair keeps one rotation, shared by both gears (I6201: each has 1 rotation). The start already holds the coupling (a at 10 deg, b at -5 deg), so the gears stay where they start, and the unwrapped angles start in their windows. `again` says the same as `mesh` (a = -2 b): W6103.",
+  "codes": [
+    "W6103"
+  ],
+  "info": [
+    "I6201"
+  ],
+  "fails": false,
+  "dof": 1,
+  "free": {
+    "a": {
+      "translations": 0,
+      "rotations": 1
+    },
+    "b": {
+      "translations": 0,
+      "rotations": 1
+    }
+  },
+  "instances": {
+    "plate": {
+      "file": "parts/plate.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "a": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.984807753012208,
+        0.17364817766693,
+        0.0
+      ],
+      "y": [
+        -0.17364817766693,
+        0.984807753012208,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "parts/gear.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.996194698091746,
+        -0.087155742747658,
+        0.0
+      ],
+      "y": [
+        0.087155742747658,
+        0.996194698091746,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "a_rev": {
+      "angle": 10.0
+    },
+    "b_rev": {
+      "angle": -5.0
+    }
+  }
+}

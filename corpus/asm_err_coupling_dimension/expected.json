@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2202"
+  ],
+  "fails": true,
+  "note": "A distance coupled to an angle needs a ratio in length per angle (`2 mm/deg`), not a number."
+}

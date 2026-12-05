@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "`tangent` takes a published face first; `ball.centre` is a connector frame."
+}

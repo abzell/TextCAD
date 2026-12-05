@@ -69,7 +69,7 @@ instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_
 source_call     = ( "part" | "assembly" ) , "(" , STRING , ")" ;  (* a path, spec/assembly.md *)
 override_block  = "{" , { IDENT , "=" , expr , ( ";" | NEWLINE ) } , "}" ;
 ground_decl     = "ground" , IDENT ;
-(* the classic mates and joints of spec/assembly.md § Classic mates and § Joints; the kind and its arguments are checked there *)
+(* the classic mates, joints and couplings of spec/assembly.md § Classic mates, § Joints and § Couplings; the kind and its arguments are checked there; a coupling refers to mates by name *)
 mate_decl       = "mate" , IDENT , IDENT , "(" , reference , { "," , reference } , ")" ,
                   [ "=" , expr ] , { arg } , [ suppress_clause ] ;
 
