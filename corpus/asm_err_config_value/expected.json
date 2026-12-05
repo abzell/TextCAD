@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`<instance>.config` takes the name of a configuration, not a value."
+}

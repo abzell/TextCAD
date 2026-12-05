@@ -1,0 +1,11 @@
+tcad 0.2
+
+part base "Base" {
+  sketch s on plane.XY {
+    rect r corner=(-40 mm, -100 mm) w=330 mm h=80 mm
+  }
+  extrude body from s.r distance=-20 mm
+
+  connector boom_pin origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector cyl_pin origin=(250 mm, -60 mm, 0 mm) z=+Z
+}

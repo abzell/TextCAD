@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2601"
+  ],
+  "fails": true,
+  "note": "A `suppress if` condition must be boolean."
+}

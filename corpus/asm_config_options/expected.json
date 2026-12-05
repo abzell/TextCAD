@@ -1,0 +1,500 @@
+{
+  "note": "A rod slides in a grounded barrel, an eye is fastened on the rod's tip and a guard on the barrel. `long` builds the rod in its configuration `long` (`rod.config = long`, 350 mm instead of 250 mm), so the eye moves with its tip, and drives the rod further. `bare` makes the guard's `suppress if` hold, and `no_eye` suppresses the eye by name: each suppresses the instance's mate with it (I6202). Every configuration is fully constrained; `info` under each configuration lists its notes.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "barrel": {
+      "file": "parts/barrel.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "rod": {
+      "file": "parts/rod.tcad",
+      "config": "short",
+      "origin_mm": [
+        0.0,
+        0.0,
+        100.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "eye": {
+      "file": "parts/eye.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        350.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "guard": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "rod_in": {
+      "distance": 100.0
+    }
+  },
+  "active": [],
+  "info": [],
+  "poses": [
+    "standard"
+  ],
+  "configs": {
+    "standard": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": "short",
+          "origin_mm": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            350.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "guard": {
+          "file": "parts/slab.tcad",
+          "config": null,
+          "origin_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 100.0
+        }
+      },
+      "active": [],
+      "info": []
+    },
+    "long": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": "long",
+          "origin_mm": [
+            0.0,
+            0.0,
+            200.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            550.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "guard": {
+          "file": "parts/slab.tcad",
+          "config": null,
+          "origin_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 200.0
+        }
+      },
+      "active": [],
+      "info": []
+    },
+    "bare": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": "short",
+          "origin_mm": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            350.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 100.0
+        }
+      },
+      "active": [],
+      "info": [
+        "I6202"
+      ]
+    },
+    "no_eye": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": "short",
+          "origin_mm": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "guard": {
+          "file": "parts/slab.tcad",
+          "config": null,
+          "origin_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 100.0
+        }
+      },
+      "active": [],
+      "info": [
+        "I6202"
+      ]
+    }
+  }
+}

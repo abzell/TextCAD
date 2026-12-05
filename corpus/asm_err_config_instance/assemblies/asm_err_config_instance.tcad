@@ -1,0 +1,28 @@
+tcad 0.2
+
+assembly asm_err_config_instance "Invalid" {
+  param extension = 100 mm
+  param with_guard = true
+
+  instance barrel = part("../parts/barrel.tcad")
+  instance rod = part("../parts/rod.tcad") config=short at=(0 mm, 0 mm, 50 mm)
+  instance eye = part("../parts/eye.tcad") at=(0 mm, 0 mm, 360 mm)
+  instance guard = part("../parts/slab.tcad") at=(40 mm, 0 mm, 0 mm) suppress if not with_guard
+
+  ground barrel
+
+  mate rod_in slider(rod.foot, barrel.bore) drive=extension min=0 mm max=300 mm
+  mate eye_on fastened(eye.thread, rod.tip)
+  mate guard_on fastened(guard.origin, barrel.bore) offset=(40 mm, 0 mm, 0 mm)
+
+  config standard { }
+  config default odd {
+    rod.config = longer
+  }
+  config long {
+    rod.config = long
+    extension = 200 mm
+  }
+  config bare { with_guard = false }
+  config no_eye { suppress eye }
+}

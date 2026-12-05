@@ -1,0 +1,10 @@
+tcad 0.2
+
+part eye "Rod eye" {
+  sketch s on plane.XY {
+    rect r corner=(-15 mm, -10 mm) w=30 mm h=20 mm
+  }
+  extrude body from s.r distance=40 mm
+
+  connector thread origin=(0 mm, 0 mm, 0 mm) z=+Z
+}

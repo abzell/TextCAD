@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`flexible` belongs to sub-assemblies; a part is always one body."
+}

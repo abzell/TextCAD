@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6001"
+  ],
+  "fails": true,
+  "note": "There is no instance `rdo` (the message suggests `rod`)."
+}

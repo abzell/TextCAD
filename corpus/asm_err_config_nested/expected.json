@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "A configuration chooses configurations of this file's own instances; a nested one is chosen in the sub-assembly's file."
+}
