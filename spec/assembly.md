@@ -5,7 +5,7 @@ Sections become *normative* one by one as they are reviewed and covered by confo
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
-the row `mate` with § Classic mates and § Solving (#33), and the part side (§ `meta`, § `connector`,
+the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), and the part side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
@@ -184,7 +184,7 @@ kernel-independent parameters.
 
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance`, `ground`, `config`
 (parameter overrides and `suppress`, as in parts), `tag` and `mate` (the classic kinds, § Classic
-mates). The other statements, the mate kinds that are not classic mates, the `instance`
+mates, and the joints, § Joints). The other statements, the mate kinds that are neither, the `instance`
 arguments `rev=`, `flexible` and `bom=`, `@hint(...)`, `skeleton(...)` and configuration overrides of
 instances are drafts; a tool that does not support one yet reports `E0001`.
 
@@ -206,7 +206,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
   ground barrel
 
   mate gland_seat fastened(gland.seat, barrel.head_end)
-  mate rod_slide  slider(barrel.bore_axis, rod.axis) drive=extension min=0 mm max=stroke
+  mate rod_slide  slider(rod.axis, barrel.bore_axis) drive=extension min=0 mm max=stroke
   mate piston_on  fastened(piston.rod_seat, rod.piston_end)
   mate eye_thread fastened(eye.thread_seat, rod.thread_end) rotate=0 deg
 
@@ -328,9 +328,9 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 | `screw(j)` | one `cylindrical` mate, `lead=<length per turn>` | 1 | distance = lead * angle / 360 deg |
 | `couple(j1, j2)` | two joint coordinates, `ratio=<number or quantity>`, `offset=` | 1 | `coord(j1) = ratio * coord(j2) + offset` (linear-to-rotary uses a length per angle ratio) |
 
-Arguments common to all mates: `= <value>` for kinds that take one; `drive=<parameter>` sets a joint's
-coordinate from a parameter (it then removes that DOF too); `min=` and `max=` limit a joint
-coordinate; `suppress if <expr>`.
+Arguments common to all mates: `= <value>` for kinds that take one; `suppress if <expr>`. Joints also
+take `drive=` (a coordinate set from a value; it then removes that degree of freedom too) and `min=`
+and `max=` (limits), per coordinate where a joint has several (§ Joints).
 
 The kinds `revolute` ... `pin_slot` are **joints**: they leave named coordinates that a `drive=`,
 `couple` or `gear` can use, that a pose can set, and that the viewer animates. Their coordinate is
@@ -394,7 +394,7 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
 - **Arguments.** `aligned` and `opposed` are flags, allowed only where the table lists an orientation
   choice, and not both (`E5001`). `about=` belongs to `angle` and must be a line (a frame: its `.z`;
   anything else is `E6101`). `rotate=` and `offset=` belong to `fastened`. `drive=`, `min=` and
-  `max=` belong to joints (#34). Any other argument, or one on the wrong kind, is `E5001`; an unknown
+  `max=` and their per-coordinate forms belong to joints (§ Joints). Any other argument, or one on the wrong kind, is `E5001`; an unknown
   kind is `E5001` with the nearest kind names.
 - **Bodies.** A mate whose two arguments lie on the same rigid body (§ Solving) is `E5001`. A mate on
   a suppressed instance is suppressed with it (`I6202` lists such mates); `suppress if <expr>` on a
@@ -403,16 +403,87 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
 - **Wrong kinds.** A pair the table does not list for the kind is `E6101`; the message names, for
   each argument, the primitive it resolved to and the primitives its frame offers.
 
+### Joints
+
+Status: **normative** (format 0.2, #34, #35). This section makes the rows `revolute` ... `pin_slot` of
+the table above precise; where the two differ, this section holds.
+
+```
+mate hinge  revolute(eye.bearing, clevis.pin) min=-30 deg max=60 deg
+mate rod_in slider(rod.axis, barrel.bore_axis) drive=extension min=0 mm max=stroke
+mate piston cylindrical(piston.axis, barrel.bore_axis) drive_distance=extension
+mate table  planar(block.bottom, base.top) drive_x=40 mm drive_y=10 mm drive_angle=0 deg
+mate socket ball(arm.socket, frame.ball)
+mate cross  universal(shaft_b.yoke, shaft_a.yoke)
+mate guide  pin_slot(pin.axis, plate.slot) max_distance=80 mm
+```
+
+**Frames.** Both arguments of a joint are frames: connector frames of instances, or the implicit
+`origin` (§ References). A derived primitive (`.z`, `.xy`, `.origin`) is `E6101`. In the table, `F_a`
+and `F_b` are the two frames in the assembly frame (origin `o`, axes `x`, `y`, `z`), and
+`p = o_a − o_b`. With the flag `opposed`, every equation and every coordinate uses `a`'s frame turned
+a half turn about its own x axis (its y and z reversed) in place of `a`'s frame; `aligned` uses the
+frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a = F_b · J(coordinates)`
+(with `opposed`, `F_a · Rx(180 deg) = F_b · J`), where `J` is the motion in the last column, `Rx`, `Ry`,
+`Rz` are right-handed turns about `b`'s axes and `T(u, v, w)` a translation in `b`'s frame.
+
+| Kind | Holds | Removes | Coordinates | `J` | Orientation |
+| --- | --- | --- | --- | --- | --- |
+| `revolute(a, b)` | `o_a = o_b`, `z_a = z_b` | 5 | `angle = atan2(x_a · y_b, x_a · x_b)` | `Rz(angle)` | `aligned` (default) or `opposed` |
+| `slider(a, b)` | `o_a` on `b`'s z axis, `z_a = z_b`, `x_a = x_b` | 5 | `distance = p · z_b` | `T(0, 0, distance)` | `aligned` (default) or `opposed` |
+| `cylindrical(a, b)` | `o_a` on `b`'s z axis, `z_a = z_b` | 4 | `distance = p · z_b`, `angle` as for `revolute` | `T(0, 0, distance) · Rz(angle)` | `aligned` (default) or `opposed` |
+| `planar(a, b)` | `p · z_b = 0`, `z_a = z_b` | 3 | `x = p · x_b`, `y = p · y_b`, `angle` as for `revolute` | `T(x, y, 0) · Rz(angle)` | `opposed` (default: faces touching) or `aligned` |
+| `ball(a, b)` | `o_a = o_b` | 3 | `rz`, `ry`, `rx` with `Rz(rz) · Ry(ry) · Rx(rx)` the rotation of `a` relative to `b`: `ry = asin(−x_a · z_b)`, `rz = atan2(x_a · y_b, x_a · x_b)`, `rx = atan2(y_a · z_b, z_a · z_b)` | `Rz(rz) · Ry(ry) · Rx(rx)` | none |
+| `universal(a, b)` | `o_a = o_b`, `y_a · x_b = 0` | 4 | `angle1 = atan2(y_a · z_b, y_a · y_b)` (about `b.x`), `angle2 = atan2(z_a · x_b, x_a · x_b)` (about `a.y`) | `Rx(angle1) · Ry(angle2)` | none |
+| `pin_slot(a, b)` | `o_a` on `b`'s x axis, `z_a = z_b` | 4 | `distance = p · x_b`, `angle` as for `revolute` | `T(distance, 0, 0) · Rz(angle)` | `aligned` (default) or `opposed` |
+
+- **Coordinates.** A joint's coordinates are named `<mate>.<coordinate>` (`hinge.angle`,
+  `table.x`). A distance is a length; every other coordinate is an angle. A rotation coordinate
+  turns right-handed about its axis, so a positive `revolute` angle turns `a.x` from `b.x` towards
+  `b.y`. `ball`: `ry` is in `[−90 deg, 90 deg]`; where `|x_a · z_b| = 1` (within 1e-12) `rz` and `rx`
+  are not separate and `rx` is reported as 0. `universal`: the cross pins are `b`'s x axis and `a`'s y
+  axis, kept perpendicular.
+- **Angle range.** An angle coordinate is reported in a window 360 deg wide: without limits
+  `(−180 deg, 180 deg]`; with both limits `[m − 180 deg, m + 180 deg)`, where `m` is the midpoint of
+  `min` and `max`; with one limit `L`, `[L − 180 deg, L + 180 deg)`. A driving value or a limit is
+  taken modulo 360 deg into that window before it is compared or used, so `drive=270 deg` without
+  limits is the same as `drive=-90 deg`.
+- **Driving.** `drive=<value>` makes a coordinate equal to the value; the joint then removes one
+  more degree of freedom. On a joint with one coordinate (`revolute`, `slider`) `drive=` drives it;
+  on any joint `drive_<coordinate>=` drives the named one (`drive_distance=`, `drive_x=`,
+  `drive_rz=`). Several coordinates of one joint may be driven. The value is an expression in the
+  assembly's parameters: a length for a distance, `x` and `y`, an angle otherwise (`E2202`).
+- **Limits.** `min=` and `max=` (one coordinate) or `min_<coordinate>=` and `max_<coordinate>=` bound
+  a coordinate: the solution keeps `min <= coordinate <= max` (§ Solving). The values are as for
+  `drive`. `ball` takes no limits (a cone limit is future work).
+- **Argument errors.** `E5001` for: `drive=`, `min=` or `max=` on a joint with several coordinates;
+  a coordinate name the joint does not have (the message lists its coordinates); the same coordinate
+  driven or limited twice (`drive=` and `drive_angle=` on a `revolute`); `min` greater than `max`;
+  angle limits more than 360 deg apart (a coordinate that turns several times needs a `screw`, #36);
+  a limit on `ball`; `drive`, `min` or `max` on a mate that is not a joint. A driving value outside
+  the coordinate's limits is `E6302`, naming the value and the limits.
+- **Poses.** A configuration is a **pose** when every parameter it overrides is used only in `drive`
+  arguments (`drive=`, `drive_<coordinate>=`) of the assembly. Tools may offer the poses of an
+  assembly as presets. A pose is solved as any configuration (§ Solving).
+- **Sweeps.** A *sweep* of a driving parameter `p` from `v0` to `v1` in `n` steps (`n >= 1`) solves the
+  assembly at `p = v0 + k · (v1 − v0) / n` for `k = 0, 1, ..., n`, in that order: step 0 starts where
+  the assembly starts (§ Solving), and each later step starts from the solution of the step before,
+  so a mechanism stays on the branch it starts on. Every step is a solution as defined in § Solving;
+  a step whose driving value is outside the limits is `E6302` for that step. Clearance checks (§ Checks,
+  #51) and the conformance cases use this definition.
+- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38), and the couplings
+  `gear`, `rack_pinion`, `screw` and `couple` that relate joint coordinates (#36).
+
 ### Solving
 
-Status: **normative** (format 0.2, #33), except joint limits and `drive` (#34). What a solution is
-(how a solver finds it is up to the implementation):
+Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35). What a solution is (how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
    it is a fixed frame of that body. A grounded instance is fixed where it is placed. An instance that
    no mate refers to stays exactly where `at=` and `rotate=` place it.
-2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above). The
+2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above), and
+   each driven joint coordinate one more (§ Joints). The
    assembly is solved when every equation holds within 1e-6 mm for positions and 1e-9 rad for
    directions and angles. Mates that share bodies, other than grounded ones, form a **cluster**;
    clusters are independent of each other.
@@ -423,7 +494,13 @@ Status: **normative** (format 0.2, #33), except joint limits and `drive` (#34). 
    so that every such weighting agrees. The orientation flags choose between mirror solutions; the
    start chooses only within them.
 4. **Agreement.** Different solvers must agree within the T2 tolerances (spec/kernel.md): instance
-   origins to 1e-5 mm and axis components to 1e-9.
+   origins to 1e-5 mm and axis components to 1e-9; joint coordinates to 1e-5 mm and 1e-9 rad.
+5. **Limits.** A solution also keeps every limited joint coordinate within its limits (§ Joints), and
+   the nearest solution (3) is the nearest among those. A limit is **active** when its coordinate is
+   at it within the tolerances of (2); a tool reports the active limits (`I6203`). Limits do not
+   change the degrees of freedom. Equations that can be satisfied, but not within the limits, are
+   `E6102`, and the set names the joints whose limits take part. Joint coordinates are part of the
+   result, in the windows of § Joints.
 
 #### Degrees of freedom and diagnostics
 
@@ -433,7 +510,9 @@ to stays where it is placed, § Solving) gives the motions that remain; its dime
 assembly's degrees of freedom. An instance's degrees of freedom are the rank of the null space
 projected onto its six variables (the motions it can still make, the other bodies moving along as they
 must); its *rotations* are the rank of the projection onto its three angular variables, and its
-*translations* the rest. So a pin in a bore (`concentric`) has 2: 1 translation, 1 rotation.
+*translations* the rest. So a pin in a bore (`concentric`) has 2: 1 translation, 1 rotation. Where a
+remaining motion is a joint coordinate that is not driven, a tool should name the coordinate
+(`rod: 1 (1 translation: rod_in.distance)`).
 
 | Code | Severity | Meaning |
 | --- | --- | --- |
@@ -442,7 +521,8 @@ must); its *rotations* are the rank of the projection onto its three angular var
 | `E6102` | error | Mates that cannot all be satisfied. The report is a *minimal* set: removing any one of the named mates makes the rest satisfiable. The last of them in source order is the primary location, the others are related locations. |
 | `E6301` | error | The solver found no solution near the start, but no conflicting set; the message names the mates with the largest remaining residuals. Also for an `angle` whose directions are parallel to `about` at the solution, where the angle is undefined. |
 | `I6202` | info | Mates suppressed with a suppressed instance. |
-| `E6302` | error | A driving value is outside the joint's limits (#34). |
+| `I6203` | info | Joint coordinates at a limit (`hinge.angle at max 60 deg`), per configuration. |
+| `E6302` | error | A driving value is outside the joint's limits, after it is taken into the coordinate's window (§ Joints); for a sweep, the step. |
 
 Configurations are solved separately, as sketches are; a problem that exists in the default
 configuration is reported once.
@@ -491,7 +571,7 @@ As in parts (spec/parameters.md), plus `<instance>.config = <name>` and suppress
 pattern copies and mates. A suppressed instance is absent from the solve, the BOM, mass properties and
 checks; mates that reference it are suppressed with it (`I6202` lists them). `suppress if <expr>` on
 `instance` and `mate` works as on features. A **pose** is a configuration that only changes driving
-parameters; tools use poses to show or check the assembly in a given state.
+parameters (§ Joints); tools use poses to show or check the assembly in a given state.
 
 ## Skeleton (top-down layout)
 
@@ -615,8 +695,8 @@ check eye_clear  clearance(eye, barrel) min=10 mm over=extension from=0 mm to=st
   that are meant to touch (fastened, coincident planes) are not interference. `ignore=` takes pairs and
   instances.
 - `clearance(a, b) min=` requires the minimum distance between the bodies to be at least `min`; with
-  `over=<parameter> from= to= steps=` it is evaluated at each step of a driving parameter (the solver
-  re-poses the assembly at each step).
+  `over=<parameter> from= to= steps=` it is evaluated at each step of a sweep of that driving
+  parameter (§ Joints).
 - Checks need the parts' regenerated geometry. A failing check is `E6403`, reported with the pair, the
   configuration, the step and the measured distance or volume.
 
@@ -653,7 +733,8 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | I6201 | remaining degrees of freedom, per instance (normative) |
 | I6202 | mates suppressed with a suppressed instance (normative) |
 | E6301 | the solver found no solution near the start (normative) |
-| E6302 | a driving value is outside the joint's limits |
+| I6203 | joint coordinates at a limit (normative) |
+| E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip |
 | E6402 | a route cannot keep its minimum bend radius |
 | E6403 | an interference or clearance check fails |

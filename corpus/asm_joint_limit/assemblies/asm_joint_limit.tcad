@@ -1,0 +1,16 @@
+tcad 0.2
+
+assembly asm_joint_limit "Joints that start beyond their limits" {
+  instance base = part("../parts/slab.tcad")
+  instance hinge = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 80 deg)]
+  instance slide = part("../parts/slab.tcad") at=(20 mm, 0 mm, 5 mm) rotate=[(+Y, 90 deg), (+X, 90 deg)]
+  instance turn = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, -170 deg)]
+  instance inner = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 20 deg)]
+
+  ground base
+
+  mate hinge_j revolute(hinge.origin, base.top) min=-30 deg max=60 deg
+  mate slide_j slider(slide.origin, base.east) min=5 mm max=40 mm
+  mate turn_j revolute(turn.origin, base.top) min=90 deg max=270 deg
+  mate inner_j revolute(inner.origin, base.top) min=-30 deg max=60 deg
+}

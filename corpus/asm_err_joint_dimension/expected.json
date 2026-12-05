@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2202"
+  ],
+  "fails": true,
+  "note": "A slider's coordinate is a length."
+}

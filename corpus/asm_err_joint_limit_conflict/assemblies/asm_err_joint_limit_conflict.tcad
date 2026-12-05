@@ -1,0 +1,11 @@
+tcad 0.2
+
+assembly asm_err_joint_limit_conflict "Invalid" {
+  instance base = part("../parts/slab.tcad")
+  instance a = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate slide slider(a.origin, base.top) max=50 mm
+  mate gap distance(a.bottom, base.top) = 80 mm
+}

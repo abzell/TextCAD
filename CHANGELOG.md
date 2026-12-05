@@ -6,6 +6,16 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for joints (#34, #35): `spec/assembly.md` § Joints defines `revolute`, `slider`,
+  `cylindrical`, `planar`, `ball`, `universal` and `pin_slot` by the motion `J` that places `a` on `b`,
+  their equations and named coordinates, the angle window (`(−180, 180]`, or centred on the limits),
+  drives (`drive=`, `drive_<coordinate>=`), limits (`min=`, `max=` and per coordinate; solved as
+  inequalities, `I6203` at a limit, `E6302` for a drive outside them, `E6102` when the equations hold
+  only beyond a limit), poses and sweeps. ADR 0017 records the choices. The canonical argument order of
+  `mate` places drives, then minimums, then maximums, each in coordinate order. Conformance cases
+  `asm_joint_kinds`, `asm_cylinder_basic`, `asm_four_bar`, `asm_joint_limit` and eleven
+  `asm_err_joint_*`, with new keys `joints`, `active`, `poses`, `configs` and `sweep`, from
+  `tools/gen_joints.py`.
 - Conformance cases for part metadata (#9): `meta_config` and `meta_none` list the resolved metadata
   (new `meta` key, also under `configs`), and ten `meta_err_*` cases cover E2303, E5001, E2202,
   E2301, E2501 and E2401. For keyword gating (#13), `ver_name_01`, `ver_err_name` (E1104) and
@@ -88,6 +98,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Joints are normative (#34, #35): `spec/assembly.md` § Joints, with their drives, limits, poses and
+  sweeps, and the joint kinds of the statement `mate`; `I6203` and `E6302` are in
+  `spec/diagnostics.md`. ADR 0017 is accepted.
 - The classic mates and solving are normative (#33): `spec/assembly.md` § Classic mates and § Solving
   (except joint limits and `drive`, #34), the statement `mate`; `mate_decl` is in `grammar.ebnf`;
   `E6101`, `E6102`, `W6103`, `I6201`, `I6202` and `E6301` are in `spec/diagnostics.md`.

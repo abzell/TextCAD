@@ -1,0 +1,10 @@
+tcad 0.2
+
+assembly asm_err_joint_min_max "Invalid" {
+  instance base = part("../parts/slab.tcad")
+  instance a = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate j slider(a.origin, base.top) min=40 mm max=10 mm
+}

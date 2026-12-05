@@ -1,0 +1,168 @@
+{
+  "note": "Free joints with limits. `hinge` starts at 80 deg, beyond max 60: the nearest solution within the limits turns it back to 60 deg. `slide` starts at distance 0, below min 5 mm: it moves 5 mm. `turn` starts at -170 deg, which is 190 deg in the window of its limits 90..270 deg ([0, 360)), so within them. `inner` is within its limits. Limits do not change the degrees of freedom (I6201); the two at a limit are I6203 (`active`).",
+  "codes": [],
+  "info": [
+    "I6201",
+    "I6203"
+  ],
+  "fails": false,
+  "dof": 4,
+  "free": {
+    "hinge": {
+      "translations": 0,
+      "rotations": 1
+    },
+    "slide": {
+      "translations": 1,
+      "rotations": 0
+    },
+    "turn": {
+      "translations": 0,
+      "rotations": 1
+    },
+    "inner": {
+      "translations": 0,
+      "rotations": 1
+    }
+  },
+  "instances": {
+    "base": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "hinge": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "x": [
+        0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "y": [
+        -0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "slide": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        25.0,
+        0.0,
+        5.0
+      ],
+      "x": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "z": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "turn": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "x": [
+        -0.984807753012208,
+        -0.17364817766693,
+        0.0
+      ],
+      "y": [
+        0.17364817766693,
+        -0.984807753012208,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "inner": {
+      "file": "parts/slab.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "x": [
+        0.939692620785908,
+        0.342020143325669,
+        0.0
+      ],
+      "y": [
+        -0.342020143325669,
+        0.939692620785908,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "hinge_j": {
+      "angle": 60.0
+    },
+    "slide_j": {
+      "distance": 5.0
+    },
+    "turn_j": {
+      "angle": 190.0
+    },
+    "inner_j": {
+      "angle": 20.0
+    }
+  },
+  "active": [
+    "hinge_j.angle.max",
+    "slide_j.distance.min"
+  ]
+}

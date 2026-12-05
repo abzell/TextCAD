@@ -1,0 +1,13 @@
+tcad 0.2
+
+part link "Link" {
+  param len = 100 mm
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, -5 mm) w=len h=10 mm
+  }
+  extrude body from s.r distance=5 mm
+
+  connector p origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector q origin=(len, 0 mm, 0 mm) z=+Z
+}

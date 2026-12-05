@@ -1,0 +1,10 @@
+tcad 0.2
+
+assembly asm_err_joint_drive_limit "Invalid" {
+  instance base = part("../parts/slab.tcad")
+  instance a = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate j revolute(a.origin, base.top) drive=75 deg min=-30 deg max=60 deg
+}

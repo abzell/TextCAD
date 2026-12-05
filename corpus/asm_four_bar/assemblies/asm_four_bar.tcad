@@ -1,0 +1,26 @@
+tcad 0.2
+
+assembly asm_four_bar "Four-bar linkage" {
+  param crank_angle = 0 deg
+
+  instance frame = part("../parts/link.tcad") { len = 100 mm }
+  instance crank = part("../parts/link.tcad") at=(0 mm, 0 mm, 0 mm) rotate=[(+Z, 5 deg)] {
+    len = 40 mm
+  }
+  instance coupler = part("../parts/link.tcad") at=(42 mm, 3 mm, 0 mm) rotate=[(+Z, 60 deg)] {
+    len = 120 mm
+  }
+  instance rocker = part("../parts/link.tcad") at=(100 mm, 0 mm, 0 mm) rotate=[(+Z, 95 deg)] {
+    len = 80 mm
+  }
+
+  ground frame
+
+  mate input revolute(crank.p, frame.p) drive=crank_angle
+  mate elbow revolute(coupler.p, crank.q)
+  mate output revolute(rocker.p, frame.q)
+  mate closure revolute(coupler.q, rocker.q)
+
+  config default start { }
+  config quarter { crank_angle = 90 deg }
+}

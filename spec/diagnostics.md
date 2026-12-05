@@ -116,6 +116,8 @@ Every diagnostic has:
 | I6201 | the assembly is under-constrained: total degrees of freedom and, per mated instance, its translations and rotations (information) |
 | I6202 | mates suppressed with a suppressed instance (information) |
 | E6301 | no solution near the start and no conflicting set, or an `angle` whose directions are parallel to `about=` at the solution |
+| I6203 | joint coordinates at a limit (information) |
+| E6302 | a driving value is outside its joint coordinate's limits, after it is taken into the coordinate's window |
 
 ## Recovery (recommended)
 

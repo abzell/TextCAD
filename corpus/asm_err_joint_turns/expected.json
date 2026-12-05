@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "Angle limits more than 360 deg apart: several turns need a `screw` (#36)."
+}

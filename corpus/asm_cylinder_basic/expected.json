@@ -1,0 +1,887 @@
+{
+  "note": "A rod slides in a grounded barrel (slider, driven by `extension`, limited to 0..stroke) and an eye turns on the rod's tip (revolute, driven by `eye_turn`). The rod's position is linear in the driving value. `retracted` (the default), `extended` and `side` are poses: they override only parameters used in drives. `long` changes `stroke`, which is a limit, so it is not a pose (and it solves as the base part does). `sweep` steps `extension` from 0 to 300 mm in 4 steps (spec/assembly.md \u00a7 Joints, Sweeps).",
+  "codes": [],
+  "info": [
+    "I6203"
+  ],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "barrel": {
+      "file": "parts/barrel.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "rod": {
+      "file": "parts/rod.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "eye": {
+      "file": "parts/eye.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        250.0
+      ],
+      "x": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "y": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {
+    "rod_in": {
+      "distance": 0.0
+    },
+    "eye_rot": {
+      "angle": 90.0
+    }
+  },
+  "active": [
+    "rod_in.distance.min"
+  ],
+  "poses": [
+    "retracted",
+    "extended",
+    "side"
+  ],
+  "configs": {
+    "retracted": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            250.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 0.0
+        },
+        "eye_rot": {
+          "angle": 90.0
+        }
+      },
+      "active": [
+        "rod_in.distance.min"
+      ]
+    },
+    "extended": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            300.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            550.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 300.0
+        },
+        "eye_rot": {
+          "angle": 90.0
+        }
+      },
+      "active": [
+        "rod_in.distance.max"
+      ]
+    },
+    "side": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            120.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            370.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 120.0
+        },
+        "eye_rot": {
+          "angle": 0.0
+        }
+      },
+      "active": []
+    },
+    "long": {
+      "instances": {
+        "barrel": {
+          "file": "parts/barrel.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rod": {
+          "file": "parts/rod.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            120.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "eye": {
+          "file": "parts/eye.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            370.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "rod_in": {
+          "distance": 120.0
+        },
+        "eye_rot": {
+          "angle": 90.0
+        }
+      },
+      "active": []
+    }
+  },
+  "sweep": {
+    "param": "extension",
+    "from": 0.0,
+    "to": 300.0,
+    "steps": 4,
+    "results": [
+      {
+        "value": 0.0,
+        "instances": {
+          "barrel": {
+            "file": "parts/barrel.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "rod": {
+            "file": "parts/rod.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "eye": {
+            "file": "parts/eye.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              250.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "rod_in": {
+            "distance": 0.0
+          },
+          "eye_rot": {
+            "angle": 90.0
+          }
+        },
+        "active": [
+          "rod_in.distance.min"
+        ]
+      },
+      {
+        "value": 75.0,
+        "instances": {
+          "barrel": {
+            "file": "parts/barrel.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "rod": {
+            "file": "parts/rod.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              75.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "eye": {
+            "file": "parts/eye.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              325.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "rod_in": {
+            "distance": 75.0
+          },
+          "eye_rot": {
+            "angle": 90.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 150.0,
+        "instances": {
+          "barrel": {
+            "file": "parts/barrel.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "rod": {
+            "file": "parts/rod.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              150.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "eye": {
+            "file": "parts/eye.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              400.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "rod_in": {
+            "distance": 150.0
+          },
+          "eye_rot": {
+            "angle": 90.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 225.0,
+        "instances": {
+          "barrel": {
+            "file": "parts/barrel.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "rod": {
+            "file": "parts/rod.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              225.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "eye": {
+            "file": "parts/eye.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              475.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "rod_in": {
+            "distance": 225.0
+          },
+          "eye_rot": {
+            "angle": 90.0
+          }
+        },
+        "active": []
+      },
+      {
+        "value": 300.0,
+        "instances": {
+          "barrel": {
+            "file": "parts/barrel.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "rod": {
+            "file": "parts/rod.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              300.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "eye": {
+            "file": "parts/eye.tcad",
+            "config": null,
+            "origin_mm": [
+              0.0,
+              0.0,
+              550.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "joints": {
+          "rod_in": {
+            "distance": 300.0
+          },
+          "eye_rot": {
+            "angle": 90.0
+          }
+        },
+        "active": [
+          "rod_in.distance.max"
+        ]
+      }
+    ]
+  }
+}
