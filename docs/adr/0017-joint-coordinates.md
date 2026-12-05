@@ -1,6 +1,6 @@
 # 0017. Joint coordinates: definitions, angle windows and per-coordinate drives
 
-- Status: proposed (Phase 2 draft, #34 and #35; accepted with their first implementation)
+- Status: accepted
 - Date: 2026-12-05
 
 ## Context

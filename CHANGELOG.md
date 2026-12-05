@@ -6,7 +6,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
-- Draft rules for joints (#34, #35): `spec/assembly.md` § Joints defines `revolute`, `slider`,
+- Rules for joints (#34, #35): `spec/assembly.md` § Joints defines `revolute`, `slider`,
   `cylindrical`, `planar`, `ball`, `universal` and `pin_slot` by the motion `J` that places `a` on `b`,
   their equations and named coordinates, the angle window (`(−180, 180]`, or centred on the limits),
   drives (`drive=`, `drive_<coordinate>=`), limits (`min=`, `max=` and per coordinate; solved as
@@ -98,6 +98,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Joints are normative (#34, #35): `spec/assembly.md` § Joints, with their drives, limits, poses and
+  sweeps, and the joint kinds of the statement `mate`; `I6203` and `E6302` are in
+  `spec/diagnostics.md`. ADR 0017 is accepted.
 - The classic mates and solving are normative (#33): `spec/assembly.md` § Classic mates and § Solving
   (except joint limits and `drive`, #34), the statement `mate`; `mate_decl` is in `grammar.ebnf`;
   `E6101`, `E6102`, `W6103`, `I6201`, `I6202` and `E6301` are in `spec/diagnostics.md`.

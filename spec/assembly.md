@@ -5,7 +5,7 @@ Sections become *normative* one by one as they are reviewed and covered by confo
 to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
-the row `mate` with § Classic mates and § Solving (#33), and the part side (§ `meta`, § `connector`,
+the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), and the part side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
@@ -184,7 +184,7 @@ kernel-independent parameters.
 
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance`, `ground`, `config`
 (parameter overrides and `suppress`, as in parts), `tag` and `mate` (the classic kinds, § Classic
-mates). The other statements, the mate kinds that are not classic mates, the `instance`
+mates, and the joints, § Joints). The other statements, the mate kinds that are neither, the `instance`
 arguments `rev=`, `flexible` and `bom=`, `@hint(...)`, `skeleton(...)` and configuration overrides of
 instances are drafts; a tool that does not support one yet reports `E0001`.
 
@@ -405,9 +405,8 @@ the order written, `p` a primitive's point, `d` its direction, and `F` a frame (
 
 ### Joints
 
-Status: **draft** (format 0.2, #34, #35). This section makes the rows `revolute` ... `pin_slot` of the
-table above precise; where the two differ, this section holds. A tool that does not support joints yet
-reports `E0001`.
+Status: **normative** (format 0.2, #34, #35). This section makes the rows `revolute` ... `pin_slot` of
+the table above precise; where the two differ, this section holds.
 
 ```
 mate hinge  revolute(eye.bearing, clevis.pin) min=-30 deg max=60 deg
@@ -477,8 +476,7 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
 
 ### Solving
 
-Status: **normative** (format 0.2, #33), except what concerns joints, their drives and limits
-(draft, #34, #35). What a solution is (how a solver finds it is up to the implementation):
+Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35). What a solution is (how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
@@ -735,8 +733,8 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | I6201 | remaining degrees of freedom, per instance (normative) |
 | I6202 | mates suppressed with a suppressed instance (normative) |
 | E6301 | the solver found no solution near the start (normative) |
-| I6203 | joint coordinates at a limit |
-| E6302 | a driving value is outside the joint's limits |
+| I6203 | joint coordinates at a limit (normative) |
+| E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip |
 | E6402 | a route cannot keep its minimum bend radius |
 | E6403 | an interference or clearance check fails |
