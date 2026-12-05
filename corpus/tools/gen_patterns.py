@@ -38,6 +38,10 @@ def target(fb, rotate=0.0, offset=(0, 0, 0)):
 class PAsm(JAsm):
     """Mates whose connector names contain dots (`seat.i3`, `side.m2`)."""
 
+    def body_of(self, text):
+        # the longest instance name that starts the path (`arm.plate` before `arm`)
+        return max((n for n in self.inst if text.startswith(n + ".")), key=len)
+
     def ref(self, poses, text, kind):
         # the longest instance name that starts the path (`clamp.base` before `clamp`)
         name = max((n for n in self.inst if text.startswith(n + ".")), key=len)
@@ -593,6 +597,109 @@ def mirror():
 
 # --- 4. invalid assemblies -----------------------------------------------------------------------
 
+# --- 4. asm_flexible_pattern ---------------------------------------------------------------------
+
+ARM = """tcad 0.2
+
+assembly arm "A plate with pins in its holes and a mirrored knob" {
+  instance plate = part("../parts/flange.tcad")
+  instance pin = part("../parts/pin.tcad")
+  instance knob = part("../parts/knob.tcad")
+
+  ground plate
+
+  mate pin_in fastened(pin.end, plate.seat.i1)
+  mate knob_on fastened(knob.origin, plate.seat.i2) rotate=30 deg
+
+  pattern pins of=[pin] follow=plate.seat
+  mirror_instance knob_rh of=knob plane=plate.origin.yz
+}
+"""
+
+FLEXIBLE = """tcad 0.2
+
+assembly asm_flexible_pattern "Copies inside a flexible sub-assembly follow the parent's solve" {
+  instance hub = part("../parts/hub.tcad") at=(100 mm, 50 mm, 0 mm) rotate=[(+Y, 20 deg)]
+  instance arm = assembly("arm.tcad") flexible
+
+  ground hub
+
+  mate arm_on fastened(arm.plate.origin, hub.bore) rotate=40 deg
+
+  tag third_pin = arm.pins.i3.pin.end
+}
+"""
+
+
+def flexible_pattern():
+    case = "asm_flexible_pattern"
+    a = PAsm()
+    hub = placement([((0, 1, 0), 20)], (100, 50, 0))
+    a.add("hub", HUB_FRAMES, hub, grounded=True)
+    poses = {"hub": hub}
+    # the flexible arm's bodies join the parent's solve; its own `ground` is released
+    poses["arm.plate"] = pose_for(FLANGE_FRAMES["origin"], target(place(hub, HUB_FRAMES["bore"]), rotate=40))
+    plate = poses["arm.plate"]
+    poses["arm.pin"] = pose_for(PIN_FRAMES["end"], place(plate, FLANGE_FRAMES["seat.i1"]))
+    poses["arm.knob"] = pose_for(KNOB_FRAMES["origin"], target(place(plate, FLANGE_FRAMES["seat.i2"]), rotate=30))
+    a.add("arm.plate", FLANGE_FRAMES, plate)
+    a.add("arm.pin", PIN_FRAMES, poses["arm.pin"])
+    a.add("arm.knob", KNOB_FRAMES, poses["arm.knob"])
+    a.mate("arm_on", "fastened", "arm.plate.origin", "hub.bore", rotate=40)
+    a.mate("pin_in", "fastened", "arm.pin.end", "arm.plate.seat.i1")
+    a.mate("knob_on", "fastened", "arm.knob.origin", "arm.plate.seat.i2", rotate=30)
+    a.check(case, poses)
+    dof, per = a.freedom(poses)
+    assert dof == 0 and not per and not a.redundant(poses), (dof, per)
+
+    files = {"hub": "parts/hub.tcad", "arm.plate": "parts/flange.tcad", "arm.pin": "parts/pin.tcad",
+             "arm.knob": "parts/knob.tcad"}
+    inst = {n: entry(files[n], poses[n]) for n in files}
+    # a flexible sub-assembly's own frame stays where its instance places it
+    inst["arm"] = entry("assemblies/arm.tcad", placement(()))
+    # the pins follow the plate's holes where the parent's solve put the plate
+    f1 = place(plate, FLANGE_FRAMES["seat.i1"])
+    copies = {}
+    for k in range(2, 7):
+        fk = place(plate, FLANGE_FRAMES[f"seat.i{k}"])
+        copies[k] = follow(poses["arm.pin"], f1, fk)
+        # independent check: the seed's mate, re-bound to hole k, holds for the copy
+        check = PAsm()
+        check.inst = dict(a.inst)
+        check.inst["arm.pin"] = [PIN_FRAMES, copies[k], False]
+        check.mate("pin_in", "fastened", "arm.pin.end", f"arm.plate.seat.i{k}")
+        check.check(f"{case} pins.i{k}", {**poses, "arm.pin": copies[k]})
+        inst[f"arm.pins.i{k}.pin"] = entry(files["arm.pin"], copies[k])
+    # the knob reflected in the plate's yz plane, where the parent's solve put the plate
+    o = place(plate, FLANGE_FRAMES["origin"])
+    m = reflect(o[0], o[1])
+    knob_rh = compose(m, poses["arm.knob"])
+    for f in KNOB_FRAMES.values():
+        p = place(poses["arm.knob"], f)[0]
+        q = p - 2 * np.dot(p - o[0], o[1]) * o[1]
+        if np.linalg.norm(place(knob_rh, f)[0] - q) > 1e-9:
+            sys.exit(f"{case}: a reflected point is off")
+    assert np.linalg.det(knob_rh[0]) < 0
+    inst["arm.knob_rh"] = entry(files["arm.knob"], knob_rh, mirrored=True)
+    third = place(copies[3], PIN_FRAMES["end"])
+    expected = {
+        "note": "A flexible sub-assembly patterns a pin over the six holes of its plate and mirrors a knob "
+                "in the plate's yz plane. The parent turns and tilts the plate; the copies are placed from "
+                "the seeds where the parent's solve puts them, not where the sub-assembly's own solve "
+                "did, and a tag names a copy through the sub-assembly.",
+        "codes": [],
+        "fails": False,
+        "dof": 0,
+        "free": {},
+        "info": [],
+        "instances": inst,
+        "references": {"third_pin": as_json(frame_pose(third))},
+    }
+    bundle(case, {"parts/hub.tcad": HUB, "parts/flange.tcad": FLANGE, "parts/pin.tcad": PIN,
+                  "parts/knob.tcad": KNOB, "assemblies/arm.tcad": ARM, f"assemblies/{case}.tcad": FLEXIBLE},
+           f"assemblies/{case}.tcad", expected)
+
+
 def bolted_variant(name, old, new):
     text = BOLTED.replace("asm_bolted_flange \"Bolts following the holes of a flange and of a block\"",
                           f"{name} \"Invalid\"")
@@ -676,6 +783,7 @@ def main():
     bolted_flange()
     instance_patterns()
     mirror()
+    flexible_pattern()
     diagnostics()
 
 

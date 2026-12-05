@@ -1,0 +1,12 @@
+tcad 0.2
+
+part hub "Hub" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude disc from s.c distance=10 mm
+
+  connector bore origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector rim origin=(20 mm, 0 mm, 5 mm) z=+X
+  connector rim_low origin=(20 mm, 0 mm, 2 mm) z=+X
+}

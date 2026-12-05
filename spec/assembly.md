@@ -729,7 +729,9 @@ Patterns and mirrors repeat **solved** instances. The assembly is solved first (
 them; then, in source order, each `pattern` and `mirror_instance` places its copies from the seed's
 solved pose and the solved frames it names. Copies are not bodies of the solve: they add no degrees
 of freedom, the mates of the seed are not copied, and a copy keeps the seed's solved relation to
-everything it is placed from. A mate may not name a copy (`E5001`); tags may.
+everything it is placed from. A mate may not name a copy (`E5001`); tags may. In a `flexible`
+sub-assembly (§ Sub-assemblies) the seeds are bodies of the solve that uses it, so its copies are
+placed from where that solve puts them, after it.
 
 **`pattern <name> of=[<instance>, ...]`** with exactly one of `follow=`, `dir=` and `axis=`, which
 chooses how the copies are placed (`E5001` for none or several):
