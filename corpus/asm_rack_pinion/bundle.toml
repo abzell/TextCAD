@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_rack_pinion"
+entry = "assemblies/asm_rack_pinion.tcad"
+units = "mm"
+license = "Apache-2.0"

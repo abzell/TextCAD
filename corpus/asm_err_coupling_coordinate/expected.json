@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "A revolute has no coordinate `distance`."
+}

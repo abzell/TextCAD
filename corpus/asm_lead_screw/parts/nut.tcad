@@ -1,0 +1,10 @@
+tcad 0.2
+
+part nut "Nut" {
+  sketch s on plane.XY {
+    rect r corner=(-12 mm, -12 mm) w=24 mm h=24 mm
+  }
+  extrude body from s.r distance=8 mm
+
+  connector thread origin=(0 mm, 0 mm, 0 mm) z=+Z
+}

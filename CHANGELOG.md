@@ -6,6 +6,14 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Draft rules for couplings (#36): `spec/assembly.md` § Couplings defines `gear`, `rack_pinion`,
+  `screw` and `couple` as one linear equation over joint coordinates, named by mate name or
+  `<mate>.<coordinate>`, with their values, flags, argument errors and dimensions. An angle that a
+  coupling uses is unwrapped: it counts whole turns, its drive and limits are not taken modulo 360 deg,
+  and its turns are fixed by the drives through the couplings (ADR 0018). The canonical argument order
+  of `mate` adds `ratio`, `offset`, `radius` and `lead`. Conformance cases `asm_gear_train`,
+  `asm_rack_pinion`, `asm_lead_screw`, `asm_gear_free` and fourteen `asm_err_coupling_*`, from
+  `tools/gen_couplings.py`.
 - Rules for joints (#34, #35): `spec/assembly.md` § Joints defines `revolute`, `slider`,
   `cylindrical`, `planar`, `ball`, `universal` and `pin_slot` by the motion `J` that places `a` on `b`,
   their equations and named coordinates, the angle window (`(−180, 180]`, or centred on the limits),

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6101"
+  ],
+  "fails": true,
+  "note": "A slider has no angle, so it cannot be geared; the message lists its coordinate `distance`."
+}

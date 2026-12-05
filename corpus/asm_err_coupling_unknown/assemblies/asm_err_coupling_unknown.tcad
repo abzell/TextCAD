@@ -1,0 +1,12 @@
+tcad 0.2
+
+assembly asm_err_coupling_unknown "Invalid" {
+  instance base = part("../parts/slab.tcad")
+  instance a = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+  instance b = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate ja revolute(a.origin, base.top)
+  mate g gear(ja, nope) = 2
+}

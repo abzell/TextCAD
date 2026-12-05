@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`drive=` belongs to joints; a coupling has no coordinate."
+}

@@ -323,10 +323,10 @@ when a bare frame is passed, the degrees of freedom removed and the orientation 
 | `pin_slot(a, b)` | frame (pin), frame (slot, x along the slot) | 4 | origins on `b`'s x axis, z axes aligned; coordinates: distance along `b.x`, angle |
 | `path(a, b)` | point primitive, published edge chain | 2 | coordinate: arc length from the chain's start; `tangent` flag aligns `a.x` with the chain |
 | `cam(a, b)` | published face (follower), published face (cam) | 1 | contact maintained; `outside` (default) or `inside` |
-| `gear(j1, j2) = ratio` | two `revolute` or `cylindrical` mates | 1 | `coord(j1) = ratio * coord(j2)`; flag `opposed` negates |
-| `rack_pinion(jr, js)` | `revolute` (pinion) and `slider` (rack), `radius=<length>` | 1 | `coord(js) = radius * coord(jr)` |
-| `screw(j)` | one `cylindrical` mate, `lead=<length per turn>` | 1 | distance = lead * angle / 360 deg |
-| `couple(j1, j2)` | two joint coordinates, `ratio=<number or quantity>`, `offset=` | 1 | `coord(j1) = ratio * coord(j2) + offset` (linear-to-rotary uses a length per angle ratio) |
+| `gear(j1, j2) = ratio` | two joints with an `angle` coordinate | 1 | `angle(j1) = ratio * angle(j2)`; flag `opposed` negates (§ Couplings) |
+| `rack_pinion(jr, js)` | a joint with an angle (pinion) and one with a distance (rack), `radius=<length>` | 1 | `distance(js) = radius * angle(jr)`, the angle in radians; flag `opposed` negates |
+| `screw(j)` | one `cylindrical` mate, `lead=<length per turn>` | 1 | `distance = lead * angle / 360 deg` |
+| `couple(c1, c2)` | two joint coordinates, `ratio=<number or quantity>`, `offset=` | 1 | `c1 = ratio * c2 + offset` (linear-to-rotary uses a length per angle ratio) |
 
 Arguments common to all mates: `= <value>` for kinds that take one; `suppress if <expr>`. Joints also
 take `drive=` (a coordinate set from a value; it then removes that degree of freedom too) and `min=`
@@ -459,7 +459,7 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
 - **Argument errors.** `E5001` for: `drive=`, `min=` or `max=` on a joint with several coordinates;
   a coordinate name the joint does not have (the message lists its coordinates); the same coordinate
   driven or limited twice (`drive=` and `drive_angle=` on a `revolute`); `min` greater than `max`;
-  angle limits more than 360 deg apart (a coordinate that turns several times needs a `screw`, #36);
+  angle limits more than 360 deg apart on a coordinate that is not unwrapped (§ Couplings);
   a limit on `ball`; `drive`, `min` or `max` on a mate that is not a joint. A driving value outside
   the coordinate's limits is `E6302`, naming the value and the limits.
 - **Poses.** A configuration is a **pose** when every parameter it overrides is used only in `drive`
@@ -471,8 +471,59 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
   so a mechanism stays on the branch it starts on. Every step is a solution as defined in § Solving;
   a step whose driving value is outside the limits is `E6302` for that step. Clearance checks (§ Checks,
   #51) and the conformance cases use this definition.
-- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38), and the couplings
-  `gear`, `rack_pinion`, `screw` and `couple` that relate joint coordinates (#36).
+- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38).
+
+### Couplings
+
+Status: **draft** (format 0.2, #36). This section makes the rows `gear`, `rack_pinion`, `screw` and
+`couple` of the table above precise; where the two differ, this section holds. A tool that does not
+support couplings yet reports `E0001`.
+
+```
+mate g1 gear(pinion_rev, wheel_rev) = 3 opposed
+mate rp rack_pinion(pinion_rev, rack_slide) radius=20 mm
+mate ls screw(nut_cyl) lead=5 mm
+mate c1 couple(boom_rev.angle, bucket_rev.angle) ratio=-0.5 offset=10 deg
+```
+
+A **coupling** relates coordinates of joints (§ Joints) by one linear equation, so it removes one
+degree of freedom. It refers to joints, not to instances, and has no coordinates of its own.
+
+**Arguments.** An argument of a coupling names a joint by its mate name (`pinion_rev`), or one
+coordinate of a joint as `<mate>.<coordinate>` (`boom_rev.angle`). Mates may be referred to before
+they are declared. A name that is no mate of the assembly is `E6001`; a mate that is not a joint (a
+classic mate, another coupling), a joint without the coordinate the kind needs, or a coordinate the
+joint does not have is `E6101`, and the message lists what the argument offers.
+
+| Kind | Arguments | Equation | Values and flags |
+| --- | --- | --- | --- |
+| `gear(j1, j2) = r` | two joints with an `angle` coordinate (`revolute`, `cylindrical`, `planar`, `pin_slot`) | `angle(j1) = r · angle(j2)` | `r` a dimensionless number, not 0; `aligned` (default) or `opposed`, which uses `−r` |
+| `rack_pinion(jr, js) radius=ρ` | a joint with an `angle` (the pinion) and a joint with a `distance` (`slider`, `cylindrical`, `pin_slot`; the rack) | `distance(js) = ρ · angle(jr)`, the angle in radians | `ρ` a positive length; `aligned` (default) or `opposed`, which uses `−ρ` |
+| `screw(j) lead=λ` | one `cylindrical` joint | `distance(j) = λ · angle(j) / 360 deg` | `λ` a length, not 0; negative for a left-hand thread |
+| `couple(c1, c2) ratio=k offset=c` | two joint coordinates; a joint with one coordinate may be named bare | `c1 = k · c2 + c` | `k` not 0, of the dimension of `c1` over that of `c2` (a number for like coordinates, `mm/deg` or `deg/mm` for mixed); `c` of the dimension of `c1`, default 0; no flags |
+
+- **Argument errors.** `E5001` for: a missing value, `radius=`, `lead=` or `ratio=`; a value or
+  argument the kind does not take (`drive`, `min` and `max` belong to joints); a ratio or lead of 0; a
+  radius that is not positive; both arguments the same coordinate. A value of the wrong dimension is
+  `E2202`. A joint named bare in `couple` that has several coordinates is `E6101` (the message lists
+  them).
+- **Unwrapped coordinates.** An angle coordinate that a coupling uses is **unwrapped**: its value
+  counts whole turns (two turns is `720 deg`, not `0 deg`), so gears and screws work through any number
+  of turns. The poses fix an unwrapped coordinate only up to whole turns; the turns are fixed by:
+  1. its drive, which is not taken modulo 360 deg (`drive=720 deg` is two turns);
+  2. the couplings, which hold for the unwrapped values exactly, so a drive fixes the turns of every
+     coordinate coupled to it, through any chain of couplings;
+  3. where no coordinate of a coupled set is driven, the start: each coordinate starts at its value
+     at the start poses, in its window (§ Joints, Angle range), and the solution counts turns
+     continuously from there (§ Solving, 3). A sweep step starts from the unwrapped values of the
+     step before.
+  Its limits are not taken modulo 360 deg either and may be more than 360 deg apart, and it is
+  reported unwrapped. Nothing else about a joint changes: a coordinate that no coupling uses keeps its
+  window.
+- **Consistency.** Couplings and drives that cannot all hold (a loop of gears whose ratios do not
+  multiply to 1 with a driven member, two drives of coupled coordinates that disagree) are `E6102`
+  with a minimal set (§ Solving); a coupling that the mates before it already imply is `W6103`.
+- **Suppression.** A coupling whose joint is suppressed is suppressed with it (`I6202`).
 
 ### Solving
 
@@ -483,7 +534,7 @@ Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35
    it is a fixed frame of that body. A grounded instance is fixed where it is placed. An instance that
    no mate refers to stays exactly where `at=` and `rotate=` place it.
 2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above), and
-   each driven joint coordinate one more (§ Joints). The
+   each driven joint coordinate one more (§ Joints), and each coupling one (§ Couplings). The
    assembly is solved when every equation holds within 1e-6 mm for positions and 1e-9 rad for
    directions and angles. Mates that share bodies, other than grounded ones, form a **cluster**;
    clusters are independent of each other.
@@ -500,7 +551,7 @@ Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35
    at it within the tolerances of (2); a tool reports the active limits (`I6203`). Limits do not
    change the degrees of freedom. Equations that can be satisfied, but not within the limits, are
    `E6102`, and the set names the joints whose limits take part. Joint coordinates are part of the
-   result, in the windows of § Joints.
+   result, in the windows of § Joints, or unwrapped (§ Couplings).
 
 #### Degrees of freedom and diagnostics
 

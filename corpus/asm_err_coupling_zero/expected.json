@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "A ratio of 0 would hold the first joint still: drive it instead."
+}

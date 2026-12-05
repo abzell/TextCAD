@@ -1,0 +1,12 @@
+{
+  "codes": [
+    "E6102"
+  ],
+  "fails": true,
+  "note": "Both gears are driven to 10 deg, but `g` needs `jb` at twice `ja`: the minimal set is all three (`g` the primary location).",
+  "conflict": [
+    "ja",
+    "jb",
+    "g"
+  ]
+}
