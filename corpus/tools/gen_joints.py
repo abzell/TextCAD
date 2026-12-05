@@ -209,6 +209,20 @@ class JAsm(Asm):
                     if (lo is not None and q[c] < lo - 1e-9) or (hi is not None and q[c] > hi + 1e-9):
                         sys.exit(f"{case}: {name}.{c} = {q[c]} is outside its limits")
 
+    def active(self, poses):
+        """The limits the coordinates are at (I6203), as `mate.coordinate.min` or `.max`, sorted."""
+        out = []
+        for name, kind, a, b, kw in self.mates:
+            if kind not in JOINTS:
+                continue
+            q = self.coords(poses, name)
+            for c, (lo, hi) in kw.get("limits", {}).items():
+                if lo is not None and abs(q[c] - lo) <= 1e-9:
+                    out.append(f"{name}.{c}.min")
+                if hi is not None and abs(q[c] - hi) <= 1e-9:
+                    out.append(f"{name}.{c}.max")
+        return sorted(out)
+
     def redundant(self, poses):
         """Mates that add no rank to the mates before them (W6103), by a numerical Jacobian."""
         free = [n for n, v in self.inst.items() if not v[2]]
@@ -513,7 +527,8 @@ def cylinder_basic():
 
     def result(ext, turn, stroke=300.0):
         a, poses = cylinder_assembly(ext, turn, stroke)
-        return {"instances": instances_json(a, poses, files), "joints": joints_json(a, poses)}
+        return {"instances": instances_json(a, poses, files), "joints": joints_json(a, poses),
+                "active": a.active(poses)}
 
     base = result(0.0, 90.0)        # the default configuration is `retracted`
     configs = {"retracted": result(0.0, 90.0), "extended": result(300.0, 90.0),
@@ -528,6 +543,7 @@ def cylinder_basic():
                 "so it is not a pose (and it solves as the base part does). `sweep` steps `extension` "
                 "from 0 to 300 mm in 4 steps (spec/assembly.md § Joints, Sweeps).",
         "codes": [],
+        "info": ["I6203"] if base["active"] else [],
         "fails": False,
         "dof": 0,
         **base,
@@ -614,6 +630,7 @@ assembly asm_four_bar "Four-bar linkage" {{
   mate output revolute(rocker.p, frame.q)
   mate closure revolute(coupler.q, rocker.q)
 
+  config default start {{ }}
   config quarter {{ crank_angle = 90 deg }}
 }}
 """
@@ -646,7 +663,7 @@ def four_bar():
         j = joints_json(a, poses)
         if abs(wrap(j["output"]["angle"] - freudenstein(theta2))) > 1e-9:
             sys.exit(f"{case}: rocker angle {j['output']['angle']} is not Freudenstein's")
-        return {"instances": instances_json(a, poses, files), "joints": j}
+        return {"instances": instances_json(a, poses, files), "joints": j, "active": a.active(poses)}
 
     base = result(0.0)
     steps = 12
@@ -657,13 +674,14 @@ def four_bar():
                 "fully) of four revolutes about +Z, driven by the crank's angle. The start chooses the open "
                 "branch (the rocker up); the rocker's angle is Freudenstein's. `sweep` turns the crank once "
                 "in 12 steps and stays on that branch; the last step is the first again. The closing hinge "
-                "repeats three equations of the plane loop, but no mate is redundant as a whole (no W6103).",
+                "repeats three equations of the plane loop, but no mate is redundant as a whole (no W6103). "
+                "Both configurations are poses: `start` overrides nothing, `quarter` only the crank's drive.",
         "codes": [],
         "fails": False,
         "dof": 0,
         **base,
-        "poses": ["quarter"],
-        "configs": {"quarter": result(90.0)},
+        "poses": ["start", "quarter"],
+        "configs": {"start": base, "quarter": result(90.0)},
         "sweep": sweep,
     }
     bundle(case, {"parts/link.tcad": LINK, f"assemblies/{case}.tcad": FOUR_BAR}, f"assemblies/{case}.tcad",
@@ -730,6 +748,8 @@ def joint_limit():
     if abs(joints["slide_j"]["distance"] - 5.0) > 1e-9:
         sys.exit(f"{case}: slide {joints['slide_j']}")
     dof, per = a.freedom(poses)
+    if a.active(poses) != ["hinge_j.angle.max", "slide_j.distance.min"]:
+        sys.exit(f"{case}: active limits {a.active(poses)}")
     expected = {
         "note": "Free joints with limits. `hinge` starts at 80 deg, beyond max 60: the nearest solution within "
                 "the limits turns it back to 60 deg. `slide` starts at distance 0, below min 5 mm: it moves 5 mm. "
@@ -743,7 +763,7 @@ def joint_limit():
         "free": per,
         "instances": instances_json(a, poses, {n: SLAB_FILE for n in a.inst}),
         "joints": joints,
-        "active": ["hinge_j.angle.max", "slide_j.distance.min"],
+        "active": a.active(poses),
     }
     bundle(case, {SLAB_FILE: SLAB, f"assemblies/{case}.tcad": LIMIT}, f"assemblies/{case}.tcad", expected)
 

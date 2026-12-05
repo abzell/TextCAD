@@ -1,6 +1,9 @@
 {
   "note": "A rod slides in a grounded barrel (slider, driven by `extension`, limited to 0..stroke) and an eye turns on the rod's tip (revolute, driven by `eye_turn`). The rod's position is linear in the driving value. `retracted` (the default), `extended` and `side` are poses: they override only parameters used in drives. `long` changes `stroke`, which is a limit, so it is not a pose (and it solves as the base part does). `sweep` steps `extension` from 0 to 300 mm in 4 steps (spec/assembly.md \u00a7 Joints, Sweeps).",
   "codes": [],
+  "info": [
+    "I6203"
+  ],
   "fails": false,
   "dof": 0,
   "instances": {
@@ -85,6 +88,9 @@
       "angle": 90.0
     }
   },
+  "active": [
+    "rod_in.distance.min"
+  ],
   "poses": [
     "retracted",
     "extended",
@@ -173,7 +179,10 @@
         "eye_rot": {
           "angle": 90.0
         }
-      }
+      },
+      "active": [
+        "rod_in.distance.min"
+      ]
     },
     "extended": {
       "instances": {
@@ -257,7 +266,10 @@
         "eye_rot": {
           "angle": 90.0
         }
-      }
+      },
+      "active": [
+        "rod_in.distance.max"
+      ]
     },
     "side": {
       "instances": {
@@ -341,7 +353,8 @@
         "eye_rot": {
           "angle": 0.0
         }
-      }
+      },
+      "active": []
     },
     "long": {
       "instances": {
@@ -425,7 +438,8 @@
         "eye_rot": {
           "angle": 90.0
         }
-      }
+      },
+      "active": []
     }
   },
   "sweep": {
@@ -517,7 +531,10 @@
           "eye_rot": {
             "angle": 90.0
           }
-        }
+        },
+        "active": [
+          "rod_in.distance.min"
+        ]
       },
       {
         "value": 75.0,
@@ -602,7 +619,8 @@
           "eye_rot": {
             "angle": 90.0
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 150.0,
@@ -687,7 +705,8 @@
           "eye_rot": {
             "angle": 90.0
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 225.0,
@@ -772,7 +791,8 @@
           "eye_rot": {
             "angle": 90.0
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 300.0,
@@ -857,7 +877,10 @@
           "eye_rot": {
             "angle": 90.0
           }
-        }
+        },
+        "active": [
+          "rod_in.distance.max"
+        ]
       }
     ]
   }

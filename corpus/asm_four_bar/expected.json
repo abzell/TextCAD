@@ -1,5 +1,5 @@
 {
-  "note": "A crank-rocker (frame 100, crank 40, coupler 120, rocker 80 mm; Grashof, so the crank turns fully) of four revolutes about +Z, driven by the crank's angle. The start chooses the open branch (the rocker up); the rocker's angle is Freudenstein's. `sweep` turns the crank once in 12 steps and stays on that branch; the last step is the first again. The closing hinge repeats three equations of the plane loop, but no mate is redundant as a whole (no W6103).",
+  "note": "A crank-rocker (frame 100, crank 40, coupler 120, rocker 80 mm; Grashof, so the crank turns fully) of four revolutes about +Z, driven by the crank's angle. The start chooses the open branch (the rocker up); the rocker's angle is Freudenstein's. `sweep` turns the crank once in 12 steps and stays on that branch; the last step is the first again. The closing hinge repeats three equations of the plane loop, but no mate is redundant as a whole (no W6103). Both configurations are poses: `start` overrides nothing, `quarter` only the crank's drive.",
   "codes": [],
   "fails": false,
   "dof": 0,
@@ -115,10 +115,127 @@
       "angle": -26.384329749407982
     }
   },
+  "active": [],
   "poses": [
+    "start",
     "quarter"
   ],
   "configs": {
+    "start": {
+      "instances": {
+        "frame": {
+          "file": "parts/link.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "crank": {
+          "file": "parts/link.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "coupler": {
+          "file": "parts/link.tcad",
+          "config": null,
+          "origin_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.805555555555555,
+            0.592520250213932,
+            0.0
+          ],
+          "y": [
+            -0.592520250213932,
+            0.805555555555555,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rocker": {
+          "file": "parts/link.tcad",
+          "config": null,
+          "origin_mm": [
+            100.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.458333333333333,
+            0.888780375320898,
+            0.0
+          ],
+          "y": [
+            -0.888780375320898,
+            0.458333333333333,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {
+        "input": {
+          "angle": 0.0
+        },
+        "elbow": {
+          "angle": 36.33605751461397
+        },
+        "output": {
+          "angle": 62.72038726402192
+        },
+        "closure": {
+          "angle": -26.384329749407982
+        }
+      },
+      "active": []
+    },
     "quarter": {
       "instances": {
         "frame": {
@@ -231,7 +348,8 @@
         "closure": {
           "angle": -61.36901016307567
         }
-      }
+      },
+      "active": []
     }
   },
   "sweep": {
@@ -353,7 +471,8 @@
           "closure": {
             "angle": -26.384329749407982
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 30.0,
@@ -468,7 +587,8 @@
           "closure": {
             "angle": -32.858762621717176
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 60.0,
@@ -583,7 +703,8 @@
           "closure": {
             "angle": -46.567463442210226
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 90.0,
@@ -698,7 +819,8 @@
           "closure": {
             "angle": -61.36901016307567
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 120.0,
@@ -813,7 +935,8 @@
           "closure": {
             "angle": -74.28613895199177
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 150.0,
@@ -928,7 +1051,8 @@
           "closure": {
             "angle": -83.20468650099293
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 180.0,
@@ -1043,7 +1167,8 @@
           "closure": {
             "angle": -86.41667830152805
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 210.0,
@@ -1158,7 +1283,8 @@
           "closure": {
             "angle": -83.20468650099295
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 240.0,
@@ -1273,7 +1399,8 @@
           "closure": {
             "angle": -74.28613895199182
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 270.0,
@@ -1388,7 +1515,8 @@
           "closure": {
             "angle": -61.36901016307567
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 300.0,
@@ -1503,7 +1631,8 @@
           "closure": {
             "angle": -46.567463442210226
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 330.0,
@@ -1618,7 +1747,8 @@
           "closure": {
             "angle": -32.85876262171723
           }
-        }
+        },
+        "active": []
       },
       {
         "value": 360.0,
@@ -1733,7 +1863,8 @@
           "closure": {
             "angle": -26.384329749407954
           }
-        }
+        },
+        "active": []
       }
     ]
   }

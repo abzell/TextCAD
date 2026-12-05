@@ -120,10 +120,10 @@ edited by hand, and use the keys of the mate cases, plus:
 | Key | Meaning |
 | --- | --- |
 | `joints` | `{ mate: { coordinate: value } }`: every joint's coordinates at the solution, lengths in mm and angles in degrees, angles in the window of spec/assembly.md § Joints, Angle range. |
-| `active` | The limits that hold with equality at the solution, as `mate.coordinate.min` or `.max`, sorted; they are what `I6203` reports. |
+| `active` | The limits the coordinates are at (within the tolerances of spec/assembly.md § Solving), whether a drive or the solve put them there, as `mate.coordinate.min` or `.max`, sorted; they are what `I6203` reports. |
 | `poses` | The configurations that are poses (they override only parameters used in drives), in source order. |
-| `configs` | `{ config: { "instances", "joints" } }`: the solution under each configuration listed. |
-| `sweep` | `{ "param", "from", "to", "steps", "results": [ { "value", "instances", "joints" } ] }`: the solution at each of the `steps + 1` values from `from` to `to`, each solved from the one before (spec/assembly.md § Joints, Sweeps). |
+| `configs` | `{ config: { "instances", "joints", "active" } }`: the solution under each configuration listed. |
+| `sweep` | `{ "param", "from", "to", "steps", "results": [ { "value", "instances", "joints", "active" } ] }`: the solution at each of the `steps + 1` values from `from` to `to`, each solved from the one before (spec/assembly.md § Joints, Sweeps). |
 
 Coordinates are compared at T2 for lengths and 1e-6 deg for angles; an angle of 180 deg and −180 deg are
 not the same value (the window is half-open). The generator places every block in closed form with

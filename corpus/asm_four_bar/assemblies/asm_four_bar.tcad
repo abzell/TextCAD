@@ -21,5 +21,6 @@ assembly asm_four_bar "Four-bar linkage" {
   mate output revolute(rocker.p, frame.q)
   mate closure revolute(coupler.q, rocker.q)
 
+  config default start { }
   config quarter { crank_angle = 90 deg }
 }
