@@ -1,0 +1,12 @@
+tcad 0.2
+
+part bracket_lh "Bracket, left hand" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm
+  }
+  extrude plate from s.r distance=5 mm
+  hole fix on=plate.cap_end at=(30 mm, 10 mm) d=6 mm end=through_all
+
+  connector mount origin=(0 mm, 0 mm, 0 mm) z=-Z
+  connector fix_c from=fix
+}

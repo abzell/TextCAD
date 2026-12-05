@@ -1,0 +1,14 @@
+tcad 0.2
+
+part bolt "Bolt M10 x 30" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=5 mm
+  }
+  extrude shank from s.c distance=30 mm
+  sketch h on shank.cap_end {
+    circle c center=(0 mm, 0 mm) r=8 mm
+  }
+  extrude head from h.c distance=6 mm
+
+  connector under_head origin=(0 mm, 0 mm, 30 mm) z=+Z
+}

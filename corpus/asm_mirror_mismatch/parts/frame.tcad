@@ -1,0 +1,12 @@
+tcad 0.2
+
+part frame "Frame" {
+  sketch s on plane.XY {
+    rect r corner=(-100 mm, -20 mm) w=200 mm h=40 mm
+  }
+  extrude bar from s.r distance=10 mm
+
+  connector mid origin=(0 mm, 0 mm, 10 mm) z=+Z
+  connector left_pad origin=(-60 mm, 0 mm, 10 mm) z=+Z
+  connector left_arm_seat origin=(-80 mm, 0 mm, 10 mm) z=+Z
+}

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`bolts.i1` is the seed: suppress `bolt` and `washer`, or skip a copy."
+}

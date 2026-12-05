@@ -5,7 +5,7 @@ assembly asm_boom_mini "Boom raised by a flexible cylinder" {
 
   instance base = part("../parts/base.tcad")
   instance boom = part("../parts/boom.tcad") rotate=[(+Z, 50 deg)]
-  instance cyl = assembly("cylinder.tcad") flexible at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] {
+  instance cyl = assembly("cylinder.tcad") at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {
     extension = lift
   }
   instance spare = assembly("cylinder.tcad") at=(0 mm, -200 mm, 0 mm) rotate=[(+Y, 90 deg)] {

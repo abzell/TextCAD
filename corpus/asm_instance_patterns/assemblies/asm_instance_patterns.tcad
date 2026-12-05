@@ -1,0 +1,21 @@
+tcad 0.2
+
+assembly asm_instance_patterns "Linear and circular instance patterns" {
+  instance hub = part("../parts/hub.tcad") at=(0 mm, 0 mm, 50 mm) rotate=[(+X, 30 deg)]
+  instance spoke = part("../parts/knob.tcad")
+  instance arm = part("../parts/knob.tcad")
+  instance rail = part("../parts/slab.tcad") at=(0 mm, -100 mm, 0 mm)
+  instance clamp = assembly("clamp.tcad")
+
+  ground hub
+  ground rail
+
+  mate spoke_on fastened(spoke.origin, hub.rim)
+  mate arm_on fastened(arm.origin, hub.rim_low) rotate=90 deg
+  mate clamp_on fastened(clamp.base.bottom, rail.top) offset=(0 mm, 0 mm, 5 mm)
+
+  pattern spokes of=[spoke] axis=hub.bore count=6
+  pattern arms of=[arm] axis=hub.bore count=3 angle=90 deg
+  pattern rails of=[rail] dir=+Y count=4 spacing=50 mm skip=[3]
+  pattern clamps of=[clamp] dir=hub.bore.x count=3 spacing=60 mm
+}

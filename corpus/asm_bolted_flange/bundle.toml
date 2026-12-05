@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_bolted_flange"
+entry = "assemblies/asm_bolted_flange.tcad"
+units = "mm"
+license = "Apache-2.0"

@@ -70,6 +70,8 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
 | instance | config, rev, at, rotate, bom, then the flag `flexible`; then the override block; then `@hint(...)` |
+| pattern | of, follow, dir, axis, count, spacing, angle, skip |
+| mirror_instance | of, plane, part |
 | mate | the value (`= ...`), then about, rotate, ratio, offset, radius, lead; then `drive` and the `drive_<coordinate>` arguments, `min` and the `min_<coordinate>` arguments, `max` and the `max_<coordinate>` arguments, each group in the joint's coordinate order ([assembly.md § Joints](assembly.md#joints)); then the flags `aligned`, `opposed`, `outside`, `inside`, `tangent` |
 | fillet | edges, r |
 | chamfer | edges, d, d2, angle |
