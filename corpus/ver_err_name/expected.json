@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E1104"
+  ],
+  "fails": true,
+  "note": "Under a 0.2 header meta is a keyword and cannot be declared as a name (spec/versioning.md \u00a7 Keywords added in a minor version)."
+}

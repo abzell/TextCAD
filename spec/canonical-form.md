@@ -4,7 +4,14 @@ Status: **normative** (format 0.1). Source requirements: 4.6.
 
 A syntactically valid file has exactly one canonical text form up to the author's choice of blank
 lines and comments. A conforming formatter produces it; the examples and the conformance corpus are
-in canonical form. A file with syntax errors has no canonical form.
+in canonical form (except the cases that must fail to parse).
+
+A file with **syntax errors** has no canonical form. A syntax error is one where the file does not
+match the grammar of the version its header declares. These are the `E1xxx` codes; `E0101`, an
+unsupported major version; `E0103`, a statement that starts with a keyword of a newer version; and
+`E0001` for a statement that starts with a reserved word (spec/diagnostics.md). Any other error
+(names, types, units, references, sketches, features, assemblies) does not affect the canonical form:
+a formatter formats such a file like a valid one.
 
 ## Rules
 

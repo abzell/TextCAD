@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2301"
+  ],
+  "fails": true,
+  "note": "mass must be positive."
+}

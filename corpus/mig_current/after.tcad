@@ -1,0 +1,9 @@
+tcad 0.2
+
+part mig_current "Already at format 0.2" {
+  meta number="HC-1"
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

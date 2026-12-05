@@ -121,4 +121,5 @@ Every diagnostic has:
 
 A parser should report several errors per file: after a syntax error, skip to the end of the
 statement (a line break outside nested braces) and continue, so later statements are still checked.
-A file with any error has no canonical form.
+A file with a syntax error has no canonical form; other errors do not affect it
+([canonical-form.md](canonical-form.md)).

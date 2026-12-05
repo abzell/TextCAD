@@ -1,0 +1,9 @@
+tcad 0.2
+
+part ver_err_name "A 0.2 part with a parameter named meta" {
+  param meta = 40 mm
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=meta h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

@@ -1,0 +1,9 @@
+tcad 0.1
+
+part ver_err_statement "meta under a format 0.1 header" {
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  meta number="HC-1"
+}

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "fails": true,
+  "note": "kind is made, purchased or phantom."
+}

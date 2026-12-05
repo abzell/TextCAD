@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "Metadata keys take values; `kind=purchased` is meant."
+}

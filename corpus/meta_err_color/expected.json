@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2301"
+  ],
+  "fails": true,
+  "note": "Colour components are sRGB values from 0 to 1."
+}
