@@ -1,6 +1,6 @@
 # 0021. Instance patterns and mirrored instances
 
-- Status: proposed (Phase 2 draft, #40; accepted with its first implementation)
+- Status: accepted
 - Date: 2026-12-05
 
 ## Context

@@ -6,7 +6,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
-§ Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), and the part
+§ Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
+`pattern` and `mirror_instance` with § Repetition and variation (#40), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -187,7 +188,8 @@ kernel-independent parameters.
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance` (with `rev=`,
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
-`mate` (every kind in the table, § Classic mates to § Surface mates). The other statements, the
+`mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
+(§ Repetition and variation). The other statements, the
 `instance` argument `bom=` and `skeleton(...)` are drafts; a tool that does not support one yet
 reports `E0001`.
 
@@ -714,8 +716,7 @@ path (`cyl.rod`) and its transform in the top assembly's frame.
 
 ## Repetition and variation
 
-Status: **draft** (format 0.2, #40). A tool that does not support `pattern` or `mirror_instance` yet
-reports `E0001`.
+Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM, a draft (#42).
 
 ```
 pattern bolts of=[bolt, washer] follow=flange.seat                 # one copy per instance of the connector
@@ -793,8 +794,7 @@ a pattern by name (`suppress bolts.i4`), which suppresses every instance of that
 
 ### Configurations and suppression
 
-Status: **normative** (format 0.2, #39), except what it says of pattern copies, which follows
-patterns (§ Repetition and variation, a draft, #40).
+Status: **normative** (format 0.2, #39, and #40 for pattern copies).
 
 ```
 config default long {
@@ -996,16 +996,14 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `mate`, `param`, `tag`, `config` and `meta` (normative). The rules below add
+with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`
+(normative). The rules below add
 the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) pattern_decl | mirror_inst_decl
-                | bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
+asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
 source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
-pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
-mirror_inst_decl= "mirror_instance" , IDENT , { arg } , [ suppress_clause ] ;
 bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;

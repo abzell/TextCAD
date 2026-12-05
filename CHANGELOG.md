@@ -6,7 +6,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
-- Draft rules for instance patterns and mirrored instances (#40): `spec/assembly.md` § Repetition and
+- Rules for instance patterns and mirrored instances (#40): `spec/assembly.md` § Repetition and
   variation places copies after the solve, in source order, from the solved seeds: `pattern` with
   `follow=` (copy `k` at `F_k · F_1⁻¹ · P` over the connector's instances in connector order), with
   `dir= count= spacing=` or with `axis= count= [angle=]`, and `skip=`; `mirror_instance` as a mirror
