@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6302"
+  ],
+  "fails": true,
+  "note": "A driving value outside the limits; the message gives the value and the limits."
+}

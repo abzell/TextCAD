@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "`drive=` on a joint with two coordinates: use `drive_distance=` or `drive_angle=`."
+}

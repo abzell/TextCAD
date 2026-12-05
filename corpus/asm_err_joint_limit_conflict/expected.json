@@ -1,0 +1,11 @@
+{
+  "codes": [
+    "E6102"
+  ],
+  "fails": true,
+  "note": "The distance puts the block 80 mm up the slider, beyond its limit of 50 mm: the equations hold, but not within the limits, so E6102 names both (`gap` the primary location).",
+  "conflict": [
+    "slide",
+    "gap"
+  ]
+}

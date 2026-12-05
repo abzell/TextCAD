@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_err_joint_ball_limit"
+entry = "assemblies/asm_err_joint_ball_limit.tcad"
+units = "mm"
+license = "Apache-2.0"

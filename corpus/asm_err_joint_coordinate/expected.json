@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "A revolute has no coordinate `distance`; the message lists `angle`."
+}

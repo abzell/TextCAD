@@ -1,0 +1,21 @@
+tcad 0.2
+
+assembly asm_cylinder_basic "Barrel, rod and eye" {
+  param stroke = 300 mm
+  param extension = 120 mm doc "Rod extension, the driving value"
+  param eye_turn = 90 deg
+
+  instance barrel = part("../parts/barrel.tcad")
+  instance rod = part("../parts/rod.tcad") at=(2 mm, -1 mm, 100 mm) rotate=[(+Z, 10 deg)]
+  instance eye = part("../parts/eye.tcad") at=(0 mm, 3 mm, 380 mm) rotate=[(+Z, 80 deg)]
+
+  ground barrel
+
+  mate rod_in slider(rod.foot, barrel.bore) drive=extension min=0 mm max=stroke
+  mate eye_rot revolute(eye.thread, rod.tip) drive=eye_turn
+
+  config default retracted { extension = 0 mm }
+  config extended { extension = stroke }
+  config side { eye_turn = 0 deg }
+  config long { stroke = 400 mm }
+}

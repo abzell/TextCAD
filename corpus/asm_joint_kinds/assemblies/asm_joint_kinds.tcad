@@ -1,0 +1,38 @@
+tcad 0.2
+
+assembly asm_joint_kinds "Every joint, driven and free" {
+  instance base = part("../parts/slab.tcad")
+  instance rev_d = part("../parts/slab.tcad") at=(23 mm, -2 mm, 9 mm) rotate=[((0.66, 0.35, 0.66), 146 deg)]
+  instance rev_d_op = part("../parts/slab.tcad") at=(23 mm, -2 mm, 9 mm) rotate=[((0.65, -0.38, -0.65), 143 deg)]
+  instance sld_d = part("../parts/slab.tcad") at=(35.5 mm, -2 mm, 9 mm) rotate=[((0.58, 0.58, 0.58), 124 deg)]
+  instance cyl_d = part("../parts/slab.tcad") at=(15 mm, -2 mm, 9 mm) rotate=[((-0.69, 0.19, -0.69), 163 deg)]
+  instance pln_d = part("../parts/slab.tcad") at=(23 mm, 12 mm, 3 mm) rotate=[((-0.47, -0.74, 0.47), 111 deg)]
+  instance bal_d = part("../parts/slab.tcad") at=(23 mm, -2 mm, 9 mm) rotate=[((-0.84, -0.44, -0.31), 176 deg)]
+  instance uni_d = part("../parts/slab.tcad") at=(23 mm, -2 mm, 9 mm) rotate=[((0.85, 0.52, 0.11), 116 deg)]
+  instance pin_d = part("../parts/slab.tcad") at=(23 mm, 20 mm, 9 mm) rotate=[((0.17, 0.97, 0.17), 96 deg)]
+  instance rev_f = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 50 deg)]
+  instance sld_f_op = part("../parts/slab.tcad") at=(0 mm, 0 mm, 27 mm) rotate=[(+X, 180 deg)]
+  instance cyl_f = part("../parts/slab.tcad") at=(0 mm, 0 mm, 16 mm) rotate=[(+Z, -30 deg)]
+  instance pln_f = part("../parts/slab.tcad") at=(9 mm, 4 mm, 10 mm) rotate=[(+X, 180 deg), (+Z, 160 deg)]
+  instance bal_f = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+X, 10 deg), (+Y, 20 deg), (+Z, 30 deg)]
+  instance uni_f = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Y, 35 deg), (+X, -20 deg)]
+  instance pin_f = part("../parts/slab.tcad") at=(-11 mm, 0 mm, 10 mm) rotate=[(+Z, 15 deg)]
+
+  ground base
+
+  mate rev_d_j revolute(rev_d.origin, base.east) drive=35 deg
+  mate rev_d_op_j revolute(rev_d_op.origin, base.east) drive=-150 deg opposed
+  mate sld_d_j slider(sld_d.origin, base.east) drive=12.5 mm
+  mate cyl_d_j cylindrical(cyl_d.origin, base.east) drive_distance=-8 mm drive_angle=120 deg
+  mate pln_d_j planar(pln_d.origin, base.east) drive_x=14 mm drive_y=-6 mm drive_angle=25 deg
+  mate bal_d_j ball(bal_d.origin, base.east) drive_rz=40 deg drive_ry=-25 deg drive_rx=60 deg
+  mate uni_d_j universal(uni_d.origin, base.east) drive_angle1=30 deg drive_angle2=-45 deg
+  mate pin_d_j pin_slot(pin_d.origin, base.east) drive_distance=22 mm drive_angle=-70 deg
+  mate rev_f_j revolute(rev_f.origin, base.top)
+  mate sld_f_op_j slider(sld_f_op.origin, base.top) opposed
+  mate cyl_f_j cylindrical(cyl_f.origin, base.top)
+  mate pln_f_j planar(pln_f.origin, base.top)
+  mate bal_f_j ball(bal_f.origin, base.top)
+  mate uni_f_j universal(uni_f.origin, base.top)
+  mate pin_f_j pin_slot(pin_f.origin, base.top)
+}

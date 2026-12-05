@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_four_bar"
+entry = "assemblies/asm_four_bar.tcad"
+units = "mm"
+license = "Apache-2.0"
