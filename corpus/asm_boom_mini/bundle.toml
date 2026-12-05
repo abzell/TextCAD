@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_boom_mini"
+entry = "assemblies/asm_boom_mini.tcad"
+units = "mm"
+license = "Apache-2.0"

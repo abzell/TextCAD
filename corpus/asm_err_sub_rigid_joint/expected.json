@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6001"
+  ],
+  "fails": true,
+  "note": "`cyl` is rigid: its joint `stroke_j` is not a joint of the parent, so a coupling cannot name it (the message suggests `flexible`)."
+}

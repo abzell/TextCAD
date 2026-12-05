@@ -1,0 +1,13 @@
+tcad 0.2
+
+assembly cylinder "Hydraulic cylinder" {
+  param stroke = 300 mm
+  param extension = 100 mm doc "Rod extension, the driving value"
+
+  instance barrel = part("../parts/barrel.tcad")
+  instance rod = part("../parts/rod.tcad")
+
+  ground barrel
+
+  mate stroke_j slider(rod.foot, barrel.bore) drive=extension min=0 mm max=stroke
+}

@@ -6,6 +6,16 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Draft rules for sub-assemblies and assembly configurations (#38, #39): `spec/assembly.md`
+  § Sub-assemblies defines rigid sub-assemblies (solved alone, one body) and `flexible` ones, whose
+  instances and mates join the parent's solve, named by path (`cyl.barrel`, `cyl.stroke_j`), with
+  their own `ground` released and their pose solved alone as the start; a parent drives their joints
+  through the override block and may couple them by path (`E6001` with a hint for a joint of a rigid
+  one). § Configurations and suppression adds `<instance>.config = <name>` for the file's own
+  instances (`E6001`, `E5001`, `E6006`) and requires a boolean `suppress if` (`E2601`). A parameter
+  passed to a flexible instance may make a configuration a pose; one that chooses an instance
+  configuration is not. ADR 0020 records the choices. Conformance cases `asm_boom_mini`,
+  `asm_config_options` and eight error cases, from `tools/gen_subassemblies.py`.
 - Draft rules for surface mates (#37): `spec/assembly.md` § Surface mates defines `tangent` (the
   analytic pairs of planes, cylinders and spheres, `outside`/`inside`), `path` (a point on a published
   chain of lines and arcs, a joint with the arc-length coordinate `s`, limited to the chain, and the
@@ -114,6 +124,10 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   (`I6014`); connectors may not refer to other connectors (`E5002`; share a frame through a `csys`).
 
 ### Changed
+- Sub-assemblies and assembly configurations are normative (#38, #39): `spec/assembly.md`
+  § Sub-assemblies (rigid and `flexible`) and § Configurations and suppression (`<instance>.config`,
+  boolean `suppress if`); ADR 0020 is accepted. The status of § Statements now also lists `rev=` and
+  `@hint(...)`, normative since #30 and #33, and every mate kind.
 - Couplings and surface mates are normative (#36, #37): `spec/assembly.md` § Couplings and § Surface
   mates, with unwrapped angles and the surface mates in § Solving; ADR 0018 and ADR 0019 are accepted.
   Every mate kind in the table of the statement `mate` is now normative.

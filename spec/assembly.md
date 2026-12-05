@@ -6,7 +6,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
-§ Surface mates (#37), and the part side (§ `meta`, § `connector`,
+§ Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), and the part
+side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
@@ -183,11 +184,12 @@ kernel-independent parameters.
 
 ## Assembly file
 
-Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance`, `ground`, `config`
-(parameter overrides and `suppress`, as in parts), `tag` and `mate` (the classic kinds, § Classic
-mates, and the joints, § Joints). The other statements, the mate kinds that are neither, the `instance`
-arguments `rev=`, `flexible` and `bom=`, `@hint(...)`, `skeleton(...)` and configuration overrides of
-instances are drafts; a tool that does not support one yet reports `E0001`.
+Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance` (with `rev=`,
+§ Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
+(parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
+`mate` (every kind in the table, § Classic mates to § Surface mates). The other statements, the
+`instance` argument `bom=` and `skeleton(...)` are drafts; a tool that does not support one yet
+reports `E0001`.
 
 ```
 tcad 0.2
@@ -211,7 +213,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
   mate piston_on  fastened(piston.rod_seat, rod.piston_end)
   mate eye_thread fastened(eye.thread_seat, rod.thread_end) rotate=0 deg
 
-  config retracted default { extension = 0 mm }
+  config default retracted { extension = 0 mm }
   config extended          { extension = stroke }
 }
 ```
@@ -463,7 +465,10 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
   a limit on `ball`; `drive`, `min` or `max` on a mate that is not a joint. A driving value outside
   the coordinate's limits is `E6302`, naming the value and the limits.
 - **Poses.** A configuration is a **pose** when every parameter it overrides is used only in `drive`
-  arguments (`drive=`, `drive_<coordinate>=`) of the assembly. Tools may offer the poses of an
+  arguments (`drive=`, `drive_<coordinate>=`) of the assembly and in the override blocks of its
+  `flexible` instances (whose joints the value may drive, § Sub-assemblies), at least once in a
+  `drive` argument or such a block, and it suppresses nothing, chooses no instance configuration
+  (§ Configurations and suppression) and changes no metadata. Tools may offer the poses of an
   assembly as presets. A pose is solved as any configuration (§ Solving).
 - **Sweeps.** A *sweep* of a driving parameter `p` from `v0` to `v1` in `n` steps (`n >= 1`) solves the
   assembly at `p = v0 + k · (v1 − v0) / n` for `k = 0, 1, ..., n`, in that order: step 0 starts where
@@ -471,7 +476,6 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
   so a mechanism stays on the branch it starts on. Every step is a solution as defined in § Solving;
   a step whose driving value is outside the limits is `E6302` for that step. Clearance checks (§ Checks,
   #51) and the conformance cases use this definition.
-- **Not yet.** Driving the joints of a `flexible` sub-assembly from its parent (#38).
 
 ### Couplings
 
@@ -489,7 +493,8 @@ A **coupling** relates coordinates of joints (§ Joints) by one linear equation,
 degree of freedom. It refers to joints, not to instances, and has no coordinates of its own.
 
 **Arguments.** An argument of a coupling names a joint by its mate name (`pinion_rev`), or one
-coordinate of a joint as `<mate>.<coordinate>` (`boom_rev.angle`). Mates may be referred to before
+coordinate of a joint as `<mate>.<coordinate>` (`boom_rev.angle`); a joint of a `flexible`
+sub-assembly is named by its path (`cyl.stroke_j`, § Sub-assemblies). Mates may be referred to before
 they are declared. A name that is no mate of the assembly is `E6001`; a mate that is not a joint (a
 classic mate, another coupling), a joint without the coordinate the kind needs, or a coordinate the
 joint does not have is `E6101`, and the message lists what the argument offers.
@@ -608,11 +613,12 @@ classic mate or a joint stays `E6101`.
 
 ### Solving
 
-Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35; couplings #36; surface mates #37). What a solution is (how a solver finds it is up to the implementation):
+Status: **normative** (format 0.2, #33; joints, their drives and limits #34, #35; couplings #36; surface mates #37; flexible sub-assemblies #38). What a solution is (how a solver finds it is up to the implementation):
 
 1. **Bodies.** Every top-level instance is a rigid body. A rigid sub-assembly is one body: it is solved
    on its own first, in its own frame, and then moves as a whole (§ Sub-assemblies); a reference into
-   it is a fixed frame of that body. A grounded instance is fixed where it is placed. An instance that
+   it is a fixed frame of that body. The instances of a `flexible` sub-assembly are bodies of the
+   parent (§ Sub-assemblies). A grounded instance is fixed where it is placed. An instance that
    no mate refers to stays exactly where `at=` and `rotate=` place it.
 2. **Equations.** Each mate is a set of scalar equations on the poses of its two bodies (above), and
    each driven joint coordinate one more (§ Joints), and each coupling one (§ Couplings). The
@@ -661,12 +667,50 @@ configuration is reported once.
 
 ## Sub-assemblies
 
-`instance arm = assembly("assemblies/arm.tcad")` is **rigid** by default: its internal pose is the one
-its own default configuration (or `config=`) solves to, and it moves as one body. With the flag
-`flexible` its instances and mates join the parent's solve, so its joints keep their freedom and the
-parent may mate to its nested instances (`arm.stick.bucket_pin`) and drive its parameters through the
-override block. Instance overrides of a sub-assembly may set its parameters, including the ones that
-drive its joints.
+Status: **normative** (format 0.2, #38).
+
+```
+instance cyl   = assembly("cylinder.tcad") flexible { extension = lift }
+instance spare = assembly("cylinder.tcad") at=(0 mm, -200 mm, 0 mm) { extension = 40 mm }
+mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)
+```
+
+An `assembly(...)` instance is a **sub-assembly**. Its file is solved with its configuration
+(`config=`, or its default) and the parameter values of the override block, which may use the
+parent's parameters (§ Instances), including parameters that drive its joints. Every instance of the
+file is then placed by composing the sub-assembly's placement with its own (§ Placement before
+solving).
+
+**Rigid** (the default). The sub-assembly is solved alone, in its own frame, and its internal pose is
+then fixed: it is one rigid body of the parent (§ Solving), placed by its `at=` and `rotate=` and moved
+by the parent's mates as a whole. A reference into it (`spare.rod.eye`) is a fixed frame of that body.
+Its joints are not joints of the parent: a coupling of the parent that names one (`spare.stroke_j`) is
+`E6001`, and the message suggests `flexible`.
+
+**Flexible** (the flag `flexible`). The sub-assembly's instances and mates join the parent's solve:
+
+- **Bodies.** Every instance of the sub-assembly is a body of the parent (a rigid sub-assembly
+  nested in it stays one body; a flexible one nested in it joins too, recursively).
+- **Ground.** The sub-assembly's `ground` statements are released: its instances are positioned by
+  its own mates and by the parent's. Only the parent's `ground` statements fix bodies.
+- **Start.** Each nested instance starts where the sub-assembly solved alone (as if rigid) puts it,
+  carried by the sub-assembly's placement; the parent's `@hint` and `at=` apply to the sub-assembly
+  instance as a whole. The sub-assembly's own frame stays where its placement puts it (the results
+  list it there); only its instances move.
+- **Mates.** Its mates keep their drives, limits and couplings, with the parameter values the
+  override block sets; the parent's mates may refer to its nested instances (`cyl.barrel.pin`).
+- **Names.** Its mates, joints and bodies are named by path in the parent: the joint `stroke_j` of `cyl`
+  is `cyl.stroke_j`, its coordinate `cyl.stroke_j.distance`. A coupling of the parent may name a joint
+  of a flexible sub-assembly by that path. Diagnostics, degrees of freedom (`I6201`), active limits
+  (`I6203`) and joint coordinates use these paths.
+- **Errors.** `flexible` on a `part(...)` or `skeleton(...)` instance, or with a value, is `E5001`.
+
+Diagnostics of a sub-assembly's own solve (a rigid one's, or a flexible one's solved alone for its
+start) that are not errors (`I6201`, `I6202`, `I6203`, `W6103`) belong to its file and are not
+repeated by the parent; a flexible sub-assembly's mates are diagnosed again, by path, in the parent's
+solve; an error of its solve makes the
+instance fail with the error's code, at the instance. Results list every leaf instance with its full
+path (`cyl.rod`) and its transform in the top assembly's frame.
 
 ## Repetition and variation
 
@@ -691,19 +735,35 @@ mirror_instance right_bracket of=left_bracket plane=frame.mid_plane.xy part=part
 
 ### Configurations and suppression
 
+Status: **normative** (format 0.2, #39), except what it says of pattern copies, which follows
+patterns (§ Repetition and variation, a draft, #40).
+
 ```
-config long default {
+config default long {
   stroke = 1200 mm
   rod.config = long
-  suppress guard, bolts.i4
+  suppress guard, bolts.i4, guard_mate
 }
+instance guard = part("parts/guard.tcad") suppress if not with_guard
 ```
 
-As in parts (spec/parameters.md), plus `<instance>.config = <name>` and suppression of instances,
-pattern copies and mates. A suppressed instance is absent from the solve, the BOM, mass properties and
-checks; mates that reference it are suppressed with it (`I6202` lists them). `suppress if <expr>` on
-`instance` and `mate` works as on features. A **pose** is a configuration that only changes driving
-parameters (§ Joints); tools use poses to show or check the assembly in a given state.
+Configurations work as in parts (spec/parameters.md): at most one is `default` (`E2404`), `W2405`
+without one, every configuration is checked, and `suppress if` conditions are evaluated under each
+configuration and must be boolean (`E2601`). In an assembly they also take:
+
+- **`<instance>.config = <name>`** builds that instance's file in the configuration `<name>`, in place of
+  its `config=`. `<instance>` is an instance of this file (`E6001` with the nearest names otherwise; a
+  path into a sub-assembly is `E5001`: choose the nested configuration in a configuration of the
+  sub-assembly's file, and that one with `<instance>.config`). A name the file does not declare is
+  `E6006` with the nearest names; a value that is not a name is `E5001`.
+- **`suppress <name>, ...`** suppresses instances, pattern copies (`bolts.i4`) and mates of this
+  file. `suppress if <expr>` on an `instance` or a `mate` suppresses it where the condition holds.
+
+A suppressed instance is absent from the solve, the results, the BOM, mass properties and checks;
+mates that refer to it are suppressed with it, and `I6202` lists them; suppressing a pattern's seed
+suppresses the pattern. A suppressed mate is absent from the solve. A **pose** is a configuration that
+only changes driving parameters (§ Joints); tools use poses to show or check the assembly in a given
+state.
 
 ## Skeleton (top-down layout)
 

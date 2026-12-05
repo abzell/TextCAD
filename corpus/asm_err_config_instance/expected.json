@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6006"
+  ],
+  "fails": true,
+  "note": "The rod's file declares `short` and `long`, not `longer` (the message suggests `long`)."
+}

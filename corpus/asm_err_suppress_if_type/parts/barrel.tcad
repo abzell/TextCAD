@@ -1,0 +1,10 @@
+tcad 0.2
+
+part barrel "Barrel" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude body from s.c distance=200 mm
+
+  connector bore origin=(0 mm, 0 mm, 0 mm) z=+Z
+}
