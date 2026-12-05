@@ -147,10 +147,10 @@ part gear "Gear blank" {
   }
   extrude body from s.c distance=5 mm
 
-  connector axis origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector hub origin=(0 mm, 0 mm, 0 mm) z=+Z
 }
 """
-GEAR_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "axis": frame([0, 0, 0], [0, 0, 1])}
+GEAR_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "hub": frame([0, 0, 0], [0, 0, 1])}
 
 P1, P2, P3 = (0.0, 0.0, 5.0), (60.0, 0.0, 5.0), (125.0, 0.0, 5.0)
 PLATE = """tcad 0.2
@@ -180,20 +180,25 @@ assembly asm_gear_train "Three gears on a plate" {{
   param turn = 30 deg doc "The input gear's angle"
 
   instance plate = part("../parts/plate.tcad")
-  instance input = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 5 deg)] {{ r = {fmt(R_IN)} mm }}
-  instance mid = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -3 deg)] {{ r = {fmt(R_MID)} mm }}
+  instance input = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 5 deg)] {{
+    r = {fmt(R_IN)} mm
+  }}
+  instance mid = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -3 deg)] {{
+    r = {fmt(R_MID)} mm
+  }}
   instance output = part("../parts/gear.tcad") at=(125 mm, 0 mm, 5 mm) rotate=[(+Z, 12 deg)] {{
     r = {fmt(R_OUT)} mm
   }}
 
   ground plate
 
-  mate input_rev revolute(input.axis, plate.p1) drive=turn
-  mate mid_rev revolute(mid.axis, plate.p2)
-  mate out_rev revolute(output.axis, plate.p3)
+  mate input_rev revolute(input.hub, plate.p1) drive=turn
+  mate mid_rev revolute(mid.hub, plate.p2)
+  mate out_rev revolute(output.hub, plate.p3)
   mate g1 gear(mid_rev, input_rev) = {fmt(G1)} opposed
   mate g2 gear(out_rev, mid_rev) = {fmt(G2)} opposed
 
+  config default start {{ }}
   config two_turns {{ turn = 720 deg }}
   config back {{ turn = -450 deg }}
 }}
@@ -206,9 +211,9 @@ def gear_train_assembly(turn):
     a.add("input", GEAR_FRAMES, placement([((0, 0, 1), 5)], P1))
     a.add("mid", GEAR_FRAMES, placement([((0, 0, 1), -3)], P2))
     a.add("output", GEAR_FRAMES, placement([((0, 0, 1), 12)], P3))
-    a.mate("input_rev", "revolute", "input.axis", "plate.p1", drive={"angle": turn})
-    a.mate("mid_rev", "revolute", "mid.axis", "plate.p2")
-    a.mate("out_rev", "revolute", "output.axis", "plate.p3")
+    a.mate("input_rev", "revolute", "input.hub", "plate.p1", drive={"angle": turn})
+    a.mate("mid_rev", "revolute", "mid.hub", "plate.p2")
+    a.mate("out_rev", "revolute", "output.hub", "plate.p3")
     a.mate("g1", "gear", ("mid_rev", "angle"), ("input_rev", "angle"), k=-G1, c=0.0)
     a.mate("g2", "gear", ("out_rev", "angle"), ("mid_rev", "angle"), k=-G2, c=0.0)
     mid, out = -G1 * turn, G1 * G2 * turn
@@ -217,9 +222,9 @@ def gear_train_assembly(turn):
     a.unwrapped = {("input_rev", "angle"): turn, ("mid_rev", "angle"): mid, ("out_rev", "angle"): out}
     plate = placement()
     poses = {"plate": plate,
-             "input": revolute_pose(GEAR_FRAMES, "axis", place(plate, PLATE_FRAMES["p1"]), turn),
-             "mid": revolute_pose(GEAR_FRAMES, "axis", place(plate, PLATE_FRAMES["p2"]), mid),
-             "output": revolute_pose(GEAR_FRAMES, "axis", place(plate, PLATE_FRAMES["p3"]), out)}
+             "input": revolute_pose(GEAR_FRAMES, "hub", place(plate, PLATE_FRAMES["p1"]), turn),
+             "mid": revolute_pose(GEAR_FRAMES, "hub", place(plate, PLATE_FRAMES["p2"]), mid),
+             "output": revolute_pose(GEAR_FRAMES, "hub", place(plate, PLATE_FRAMES["p3"]), out)}
     a.check("asm_gear_train", poses)
     dof, per = a.freedom(poses)
     red = a.redundant(poses)
@@ -249,8 +254,8 @@ def gear_train():
         "fails": False,
         "dof": 0,
         **base,
-        "poses": ["two_turns", "back"],
-        "configs": {"two_turns": result(720.0), "back": result(-450.0)},
+        "poses": ["start", "two_turns", "back"],
+        "configs": {"start": result(30.0), "two_turns": result(720.0), "back": result(-450.0)},
         "sweep": {"param": "turn", "from": 0.0, "to": 720.0, "steps": 8,
                   "results": [{"value": 90.0 * k, **result(90.0 * k)} for k in range(9)]},
     }
@@ -296,18 +301,23 @@ assembly asm_rack_pinion "Rack, pinion and dial" {{
   param turn = 90 deg doc "The pinion's angle"
 
   instance frame = part("../parts/frame.tcad")
-  instance pinion = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 4 deg)] {{ r = {fmt(RADIUS)} mm }}
+  instance pinion = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 4 deg)] {{
+    r = {fmt(RADIUS)} mm
+  }}
   instance rack = part("../parts/rack.tcad") at=(-90 mm, -20 mm, 5 mm)
-  instance dial = part("../parts/gear.tcad") at=(0 mm, 80 mm, 5 mm) rotate=[(+Z, 20 deg)] {{ r = 15 mm }}
+  instance dial = part("../parts/gear.tcad") at=(0 mm, 80 mm, 5 mm) rotate=[(+Z, 20 deg)] {{
+    r = 15 mm
+  }}
 
   ground frame
 
-  mate spin revolute(pinion.axis, frame.pivot) drive=turn
+  mate spin revolute(pinion.hub, frame.pivot) drive=turn
   mate slide slider(rack.guide, frame.track) min=-100 mm max=400 mm
   mate rp rack_pinion(spin, slide) radius={fmt(RADIUS)} mm
-  mate dial_rev revolute(dial.axis, frame.dial_pivot)
+  mate dial_rev revolute(dial.hub, frame.dial_pivot)
   mate link couple(dial_rev.angle, slide.distance) ratio={fmt(DIAL_RATIO)} deg/mm offset={fmt(DIAL_OFFSET)} deg
 
+  config default start {{ }}
   config three_turns {{ turn = 1080 deg }}
   config reverse {{ turn = -45 deg }}
 }}
@@ -320,10 +330,10 @@ def rack_pinion_assembly(turn):
     a.add("pinion", GEAR_FRAMES, placement([((0, 0, 1), 4)], PIVOT))
     a.add("rack", RACK_FRAMES, placement((), (-90, -20, 5)))
     a.add("dial", GEAR_FRAMES, placement([((0, 0, 1), 20)], DIAL_PIVOT))
-    a.mate("spin", "revolute", "pinion.axis", "frame.pivot", drive={"angle": turn})
+    a.mate("spin", "revolute", "pinion.hub", "frame.pivot", drive={"angle": turn})
     a.mate("slide", "slider", "rack.guide", "frame.track", limits={"distance": (-100.0, 400.0)})
     a.mate("rp", "rack_pinion", ("slide", "distance"), ("spin", "angle"), k=RADIUS, c=0.0)
-    a.mate("dial_rev", "revolute", "dial.axis", "frame.dial_pivot")
+    a.mate("dial_rev", "revolute", "dial.hub", "frame.dial_pivot")
     # 2 deg/mm is (2π/180) rad/mm; the offset 10 deg in radians
     a.mate("link", "couple", ("dial_rev", "angle"), ("slide", "distance"), k=math.radians(DIAL_RATIO),
            c=math.radians(DIAL_OFFSET))
@@ -332,10 +342,10 @@ def rack_pinion_assembly(turn):
     a.unwrapped = {("spin", "angle"): turn, ("dial_rev", "angle"): dial}
     fr = placement()
     poses = {"frame": fr,
-             "pinion": revolute_pose(GEAR_FRAMES, "axis", place(fr, FRAME_FRAMES["pivot"]), turn),
+             "pinion": revolute_pose(GEAR_FRAMES, "hub", place(fr, FRAME_FRAMES["pivot"]), turn),
              "rack": pose_for(RACK_FRAMES["guide"], joint_frame("slider", place(fr, FRAME_FRAMES["track"]),
                                                                   {"distance": travel})),
-             "dial": revolute_pose(GEAR_FRAMES, "axis", place(fr, FRAME_FRAMES["dial_pivot"]), dial)}
+             "dial": revolute_pose(GEAR_FRAMES, "hub", place(fr, FRAME_FRAMES["dial_pivot"]), dial)}
     # the contact point of the pinion (its bottom, on the rack's pitch line) moves with the rack: r · θ
     if abs(poses["rack"][1][0] - (TRACK[0] + RADIUS * math.radians(turn))) > 1e-9:
         sys.exit("rack and pinion: the rack does not move by r · θ")
@@ -369,8 +379,8 @@ def rack_pinion():
         "fails": False,
         "dof": 0,
         **base,
-        "poses": ["three_turns", "reverse"],
-        "configs": {"three_turns": result(1080.0), "reverse": result(-45.0)},
+        "poses": ["start", "three_turns", "reverse"],
+        "configs": {"start": result(90.0), "three_turns": result(1080.0), "reverse": result(-45.0)},
     }
     bundle(case, {"parts/frame.tcad": FRAME, "parts/gear.tcad": GEAR, "parts/rack.tcad": RACK,
                   f"assemblies/{case}.tcad": RACK_PINION}, f"assemblies/{case}.tcad", expected)
@@ -417,6 +427,7 @@ assembly asm_lead_screw "Nut on a lead screw" {
   mate lift cylindrical(nut.thread, base.bore) drive_angle=spin min_angle=0 deg max_angle=7200 deg
   mate pitch screw(lift) lead=lead
 
+  config default start { }
   config ten { spin = 3600 deg }
   config left { lead = -5 mm }
 }
@@ -466,8 +477,8 @@ def lead_screw():
         "fails": False,
         "dof": 0,
         **base,
-        "poses": ["ten"],
-        "configs": {"ten": result(3600.0), "left": result(1800.0, -5.0)},
+        "poses": ["start", "ten"],
+        "configs": {"start": result(1800.0), "ten": result(3600.0), "left": result(1800.0, -5.0)},
         "sweep": {"param": "spin", "from": 0.0, "to": 3600.0, "steps": 4,
                   "results": [{"value": 900.0 * k, **result(900.0 * k)} for k in range(5)]},
     }
@@ -486,8 +497,8 @@ assembly asm_gear_free "A free gear pair" {{
 
   ground plate
 
-  mate a_rev revolute(a.axis, plate.p1)
-  mate b_rev revolute(b.axis, plate.p2)
+  mate a_rev revolute(a.hub, plate.p1)
+  mate b_rev revolute(b.hub, plate.p2)
   mate mesh gear(b_rev, a_rev) = 0.5 opposed
   mate again couple(a_rev, b_rev) ratio=-2
 }}
@@ -500,8 +511,8 @@ def gear_free():
     a.add("plate", PLATE_FRAMES, placement(), grounded=True)
     a.add("a", GEAR_FRAMES, placement([((0, 0, 1), 10)], P1))
     a.add("b", GEAR_FRAMES, placement([((0, 0, 1), -5)], P2))
-    a.mate("a_rev", "revolute", "a.axis", "plate.p1")
-    a.mate("b_rev", "revolute", "b.axis", "plate.p2")
+    a.mate("a_rev", "revolute", "a.hub", "plate.p1")
+    a.mate("b_rev", "revolute", "b.hub", "plate.p2")
     a.mate("mesh", "gear", ("b_rev", "angle"), ("a_rev", "angle"), k=-0.5, c=0.0)
     a.mate("again", "couple", ("a_rev", "angle"), ("b_rev", "angle"), k=-2.0, c=0.0)
     a.unwrapped = {("a_rev", "angle"): 10.0, ("b_rev", "angle"): -5.0}

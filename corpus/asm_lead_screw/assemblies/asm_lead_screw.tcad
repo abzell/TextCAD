@@ -12,6 +12,7 @@ assembly asm_lead_screw "Nut on a lead screw" {
   mate lift cylindrical(nut.thread, base.bore) drive_angle=spin min_angle=0 deg max_angle=7200 deg
   mate pitch screw(lift) lead=lead
 
+  config default start { }
   config ten { spin = 3600 deg }
   config left { lead = -5 mm }
 }

@@ -8,5 +8,5 @@ part gear "Gear blank" {
   }
   extrude body from s.c distance=5 mm
 
-  connector axis origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector hub origin=(0 mm, 0 mm, 0 mm) z=+Z
 }

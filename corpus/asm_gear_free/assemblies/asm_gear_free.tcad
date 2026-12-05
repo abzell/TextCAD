@@ -7,8 +7,8 @@ assembly asm_gear_free "A free gear pair" {
 
   ground plate
 
-  mate a_rev revolute(a.axis, plate.p1)
-  mate b_rev revolute(b.axis, plate.p2)
+  mate a_rev revolute(a.hub, plate.p1)
+  mate b_rev revolute(b.hub, plate.p2)
   mate mesh gear(b_rev, a_rev) = 0.5 opposed
   mate again couple(a_rev, b_rev) ratio=-2
 }
