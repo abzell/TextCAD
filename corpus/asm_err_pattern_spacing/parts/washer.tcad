@@ -1,0 +1,12 @@
+tcad 0.2
+
+part washer "Washer 10.5 x 18 x 2" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=9 mm
+  }
+  extrude ring from s.c distance=2 mm
+  hole bore on=ring.cap_end at=(0 mm, 0 mm) d=10.5 mm end=through_all
+
+  connector bottom origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector top origin=ring.cap_end z=ring.cap_end
+}

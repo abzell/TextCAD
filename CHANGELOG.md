@@ -6,6 +6,18 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for instance patterns and mirrored instances (#40): `spec/assembly.md` § Repetition and
+  variation places copies after the solve, in source order, from the solved seeds: `pattern` with
+  `follow=` (copy `k` at `F_k · F_1⁻¹ · P` over the connector's instances in connector order), with
+  `dir= count= spacing=` or with `axis= count= [angle=]`, and `skip=`; `mirror_instance` as a mirror
+  copy (a reflected transform, `mirrored: true`) or with `part=` as an opposite-hand part posed by
+  its first connector (`E6013`, new `W6015`). Copies are named `<pattern>.i<k>.<seed>`, add no
+  degrees of freedom, may be named by tags but not by mates, and a configuration may suppress one.
+  ADR 0021 records the choices; the canonical argument orders of `pattern` and `mirror_instance` are
+  added. Conformance cases `asm_bolted_flange`, `asm_instance_patterns`, `asm_mirror`,
+  `asm_mirror_mismatch`, `asm_flexible_pattern` (copies inside a `flexible` sub-assembly are placed
+  after the parent's solve), fifteen `asm_err_pattern_*` and three `asm_err_mirror_*`, from
+  `tools/gen_patterns.py`.
 - Draft rules for sub-assemblies and assembly configurations (#38, #39): `spec/assembly.md`
   § Sub-assemblies defines rigid sub-assemblies (solved alone, one body) and `flexible` ones, whose
   instances and mates join the parent's solve, named by path (`cyl.barrel`, `cyl.stroke_j`), with
@@ -86,6 +98,9 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   whose frames are listed for every swept parameter set (#28).
 
 ### Fixed
+- Nine assembly cases of #38 and #39 were not in canonical form (spec/canonical-form.md): the flag
+  `flexible` came before `at=`, and some `config` blocks spanned several lines. Their generator now
+  writes them canonically; their expected results are unchanged.
 - `spec/diagnostics.md` said that a file with *any* error has no canonical form. That contradicted
   `spec/canonical-form.md` (syntax errors only) and the corpus, whose invalid cases are in canonical
   form. Both now say syntax errors only, and `canonical-form.md` defines them: the `E1xxx` codes,

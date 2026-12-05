@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6001"
+  ],
+  "fails": true,
+  "note": "The plate has no connector `sat` (the message suggests `seat`)."
+}

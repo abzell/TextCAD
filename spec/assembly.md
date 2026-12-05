@@ -6,7 +6,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 § Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
-§ Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), and the part
+§ Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
+`pattern` and `mirror_instance` with § Repetition and variation (#40), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -187,7 +188,8 @@ kernel-independent parameters.
 Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance` (with `rev=`,
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
-`mate` (every kind in the table, § Classic mates to § Surface mates). The other statements, the
+`mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
+(§ Repetition and variation). The other statements, the
 `instance` argument `bom=` and `skeleton(...)` are drafts; a tool that does not support one yet
 reports `E0001`.
 
@@ -714,29 +716,85 @@ path (`cyl.rod`) and its transform in the top assembly's frame.
 
 ## Repetition and variation
 
+Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM, a draft (#42).
+
 ```
-pattern bolts of=[bolt, washer] follow=plate.bolt_seat           # one copy per connector instance
-pattern rails of=[rail] linear dir=+X count=4 spacing=250 mm skip=[3]
-pattern spokes of=[spoke] circular axis=hub.bore.z count=6 angle=360 deg
-mirror_instance right_arm of=left_arm plane=frame.mid_plane.xy
-mirror_instance right_bracket of=left_bracket plane=frame.mid_plane.xy part=part("parts/bracket_rh.tcad")
+pattern bolts of=[bolt, washer] follow=flange.seat                 # one copy per instance of the connector
+pattern rails of=[rail] dir=+X count=4 spacing=250 mm skip=[3]
+pattern spokes of=[spoke] axis=hub.bore count=6
+mirror_instance right_arm of=left_arm plane=frame.mid.yz
+mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("parts/bracket_rh.tcad")
 ```
 
-- `pattern` copies instances and the mates **among** them (mates to instances outside the set are
-  re-bound per copy only through `follow`). `follow=<connector>` takes a connector created `from=` a
-  patterned hole or hole set and places copy `k` so that the seed's relation to instance 1 of the
-  connector holds for instance `k`. `linear` and `circular` work as the part patterns
-  (spec/features.md). Copies are named `<pattern>.i<k>.<instance>`; `i1` is the seed and keeps its name.
-- `mirror_instance` without `part=` makes a **mirror copy** (the same part, a reflected transform;
-  STEP and BOM record it as the same part, mirrored, and the BOM requires `meta mirrored_number` or
-  reports `W6503`). With `part=` it places a **true opposite-hand part**, whose connectors must have the
-  same names (`E6013` lists the missing ones); its pose is the reflection of the seed's pose made
-  right-handed again by flipping each connector's x axis.
+Patterns and mirrors repeat **solved** instances. The assembly is solved first (§ Solving) without
+them; then, in source order, each `pattern` and `mirror_instance` places its copies from the seed's
+solved pose and the solved frames it names. Copies are not bodies of the solve: they add no degrees
+of freedom, the mates of the seed are not copied, and a copy keeps the seed's solved relation to
+everything it is placed from. A mate may not name a copy (`E5001`); tags may. In a `flexible`
+sub-assembly (§ Sub-assemblies) the seeds are bodies of the solve that uses it, so its copies are
+placed from where that solve puts them, after it.
+
+**`pattern <name> of=[<instance>, ...]`** with exactly one of `follow=`, `dir=` and `axis=`, which
+chooses how the copies are placed (`E5001` for none or several):
+
+- **Following, `follow=<instance>.<connector>`**, names a connector that has several instances in its part
+  (spec/features.md § Connectors: `<connector>.p<k>`, `.i<k>`, `.m<k>` and nested suffixes such as
+  `.m2.i3.p1`). The instances are taken in **connector order**: their suffixes compared level by level,
+  outermost first, by number. Copy `k` is placed so that the seed's relation to the first instance holds
+  for the `k`-th: an instance of the seed set at pose `P` gets the pose `F_k · F_1⁻¹ · P` in copy `k`,
+  where `F_j` is the `j`-th connector frame in the assembly frame after solving. This is what copying
+  every mate between the seed set and the connector, with the argument re-bound to instance `k`, would
+  give, without solving again. A connector with one frame is `E5001` (nothing to follow); an unknown
+  one is `E6001`.
+- **Linear, `dir=<direction> count=<n> spacing=<length>`**: copy `k` (`k = 1 ... n`) is the seed moved by
+  `(k − 1) · spacing` along `dir`. `dir` is a direction in the assembly frame (`+X`, `(1, 1, 0)`) or a
+  connector axis (`rail_bed.track.x`; a bare connector is its z axis), taken after solving.
+- **Circular, `axis=<axis> count=<n> [angle=<angle>]`**: copy `k` is the seed turned about `axis` by
+  `(k − 1) · step` (right-hand rule): `step = angle / n` for the default `angle=360 deg`, otherwise
+  `angle / (n − 1)`, so that the last copy is at `angle`, as for part patterns (spec/features.md
+  § Patterns). `axis` is a connector axis (`hub.bore` is its z axis through its origin; `hub.bore.x` its
+  x axis), taken after solving.
+- **`skip=[k, ...]`** leaves copies out, numbered as above (`follow` copies by connector order). Copy 1
+  is the seed and cannot be skipped; an index outside `1 ... count` is `E5001`.
+- **Seed set.** `of=` lists one or more instances of this file, each once: parts or sub-assemblies, not
+  paths into them (`E5001`), not copies (`E5001`); an unknown name is `E6001`. An instance is the seed
+  of at most one pattern or mirror (`E5001`).
+- **Names.** Copy `k` of an instance `bolt` is `<pattern>.i<k>.bolt`, and a path through a copied
+  sub-assembly continues as for the instance: `clamps.i3.clamp.jaw`. `<pattern>.i1.<instance>` is
+  another name for the seed itself; results list the seed under its own name only. A copy builds the
+  same file, configuration and overrides as its seed.
+- **Errors.** `count` must be a whole number of at least 1 and `spacing` a length, `angle` an angle
+  (`E2202`); a missing argument, or one the chosen kind does not take (`count=` with `follow=`,
+  `spacing=` with `axis=`), is `E5001`; a zero `dir` is `E6011`. A connector primitive of the wrong
+  kind (a plane for `axis=`, a line for `plane=`) is `E6101`, as for mates.
+
+**`mirror_instance <name> of=<instance> plane=<plane>`** reflects one instance of this file (a part or
+a sub-assembly; `E5001` for a path or a copy, `E6001` for an unknown name) in a plane, taken after
+solving: a connector's plane (`frame.mid.yz`; a bare connector is its xy plane).
+
+- **Mirror copy** (no `part=`): the same file in the same configuration, at the pose `M · P`, where
+  `M` is the reflection in the plane and `P` the seed's pose: a reflected (left-handed) transform.
+  Results list it under `<name>` (and its nested instances under `<name>.<path>`) with that transform
+  and `mirrored: true`. Its connectors, for tags, are the seed's reflected frames made right-handed by
+  reversing x. How a BOM lists it (the same part, mirrored, with `meta mirrored_number` or `W6503`) is
+  § BOM (#42).
+- **Opposite-hand part** (`part=part("<path>")`, an ordinary right-handed part, built in its default
+  configuration): the seed must be a part (`E5001`), and every connector of the seed's part must
+  exist by name in it (`E6013` lists the missing ones). Its pose `Q` is fixed by the seed's first
+  connector `c` in declaration order (the implicit `origin` when the part declares none): `Q` puts
+  its connector `c` on the seed's frame of `c` reflected in the plane with x reversed. Every other
+  connector of the seed's part, carried the same way, should land on the opposite-hand part's
+  connector of that name; where one is farther than 1e-6 mm or 1e-9 rad from it, `W6015` names the
+  worst one and its distance.
+
+A pattern or mirror that is suppressed (`suppress if`, or a configuration's `suppress`) places no
+copies; a suppressed seed instance takes its copies with it. A configuration may suppress one copy of
+a pattern by name (`suppress bolts.i4`), which suppresses every instance of that copy; suppressing
+`<pattern>.i1` is `E5001` (suppress the seed, or use `skip=`).
 
 ### Configurations and suppression
 
-Status: **normative** (format 0.2, #39), except what it says of pattern copies, which follows
-patterns (§ Repetition and variation, a draft, #40).
+Status: **normative** (format 0.2, #39, and #40 for pattern copies).
 
 ```
 config default long {
@@ -918,6 +976,7 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6011 | connector axes are parallel or degenerate (normative, spec/diagnostics.md) |
 | E6012 | no grounded instance |
 | E6013 | opposite-hand part lacks connectors of the seed |
+| W6015 | an opposite-hand part's connector does not land on the seed's mirrored connector |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (normative) |
 | E6101 | mate arguments have the wrong primitive kinds (normative) |
 | E6102 | mates conflict (names a minimal conflicting set) (normative) |
@@ -937,16 +996,14 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `mate`, `param`, `tag`, `config` and `meta` (normative). The rules below add
+with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`
+(normative). The rules below add
 the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) pattern_decl | mirror_inst_decl
-                | bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
+asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
 source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
-pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
-mirror_inst_decl= "mirror_instance" , IDENT , { arg } , [ suppress_clause ] ;
 bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;

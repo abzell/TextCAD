@@ -1,0 +1,24 @@
+tcad 0.2
+
+assembly asm_err_pattern_axis_kind "Invalid" {
+  instance plate = part("../parts/flange.tcad") at=(0 mm, 0 mm, 100 mm) rotate=[(+X, 20 deg)]
+  instance washer = part("../parts/washer.tcad")
+  instance bolt = part("../parts/bolt.tcad")
+  instance block = part("../parts/block.tcad") at=(200 mm, 0 mm, 0 mm) rotate=[(+Z, 30 deg)]
+  instance stud = part("../parts/pin.tcad")
+  instance side_pin = part("../parts/pin.tcad")
+
+  ground plate
+  ground block
+
+  mate washer_on fastened(washer.bottom, plate.seat.i1)
+  mate bolt_in fastened(bolt.under_head, washer.top) rotate=30 deg
+  mate stud_in fastened(stud.end, block.v4.m1.m1)
+  mate side_in fastened(side_pin.end, block.side.m1) rotate=90 deg
+
+  pattern bolts of=[washer, bolt] axis=plate.seat.i1.xy count=3
+  pattern studs of=[stud] follow=block.v4
+  pattern side_pins of=[side_pin] follow=block.side
+
+  tag third_bolt = bolts.i3.bolt.under_head
+}

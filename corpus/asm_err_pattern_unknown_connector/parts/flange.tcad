@@ -1,0 +1,13 @@
+tcad 0.2
+
+part bolt_flange "Flange with six bolt holes" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=60 mm
+  }
+  extrude disc from s.c distance=10 mm
+  hole bore on=disc.cap_end at=(0 mm, 0 mm) d=30 mm end=through_all
+  hole bolt on=disc.cap_end at=(45 mm, 0 mm) d=10 mm end=through_all
+  circular_pattern bolts of=bolt axis=axis.Z count=6
+
+  connector seat from=bolts
+}

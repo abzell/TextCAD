@@ -1,0 +1,131 @@
+{
+  "note": "A frame turned 10 deg carries a left bracket and a left arm. `right_arm` is a mirror copy of the arm in the frame's mid plane (a reflected transform, `mirrored`); `right_bracket` is the right-hand part, posed so that its `mount` lands on the left bracket's reflected `mount` with x reversed, and its other connector lands too (no W6015).",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "free": {},
+  "info": [],
+  "instances": {
+    "frame": {
+      "file": "parts/frame.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.984807753012208,
+        0.17364817766693,
+        0.0
+      ],
+      "y": [
+        -0.17364817766693,
+        0.984807753012208,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "left_bracket": {
+      "file": "parts/bracket_lh.tcad",
+      "config": null,
+      "origin_mm": [
+        -59.088465180732484,
+        -10.418890660015819,
+        10.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "left_arm": {
+      "file": "parts/knob.tcad",
+      "config": null,
+      "origin_mm": [
+        -78.78462024097664,
+        -13.891854213354426,
+        10.0
+      ],
+      "x": [
+        0.573576436351046,
+        0.819152044288992,
+        0.0
+      ],
+      "y": [
+        -0.819152044288992,
+        0.573576436351046,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "right_arm": {
+      "file": "parts/knob.tcad",
+      "config": null,
+      "origin_mm": [
+        78.78462024097665,
+        13.89185421335443,
+        10.0
+      ],
+      "x": [
+        -0.819152044288992,
+        0.573576436351046,
+        0.0
+      ],
+      "y": [
+        0.573576436351046,
+        0.819152044288992,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mirrored": true
+    },
+    "right_bracket": {
+      "file": "parts/bracket_rh.tcad",
+      "config": null,
+      "origin_mm": [
+        59.0884651807325,
+        10.418890660015824,
+        10.0
+      ],
+      "x": [
+        0.984807753012208,
+        -0.17364817766693,
+        0.0
+      ],
+      "y": [
+        0.17364817766693,
+        0.984807753012208,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  }
+}

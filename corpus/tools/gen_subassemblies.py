@@ -134,7 +134,7 @@ assembly asm_boom_mini "Boom raised by a flexible cylinder" {{
 
   instance base = part("../parts/base.tcad")
   instance boom = part("../parts/boom.tcad") rotate=[(+Z, 50 deg)]
-  instance cyl = assembly("cylinder.tcad") flexible at=({fmt(PIN_A[0])} mm, {fmt(PIN_A[1])} mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] {{
+  instance cyl = assembly("cylinder.tcad") at=({fmt(PIN_A[0])} mm, {fmt(PIN_A[1])} mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {{
     extension = lift
   }}
   instance spare = assembly("cylinder.tcad") at=(0 mm, -200 mm, 0 mm) rotate=[(+Y, 90 deg)] {{
@@ -287,10 +287,7 @@ assembly asm_config_options "A cylinder in four variants" {
   mate guard_on fastened(guard.origin, barrel.bore) offset=(40 mm, 0 mm, 0 mm)
 
   config default standard { }
-  config long {
-    rod.config = long
-    extension = 200 mm
-  }
+  config long { rod.config = long; extension = 200 mm }
   config bare { with_guard = false }
   config no_eye { suppress eye }
 }
@@ -366,8 +363,8 @@ def boom_variant(name, instances, mates, configs=""):
             "  mate hinge revolute(boom.p, base.boom_pin) min=0 deg max=110 deg\n" + mates + configs + "}\n")
 
 
-FLEX = ("  instance cyl = assembly(\"cylinder.tcad\") flexible at=(250 mm, -60 mm, 0 mm) "
-        "rotate=[(+Y, -90 deg), (+Z, -90 deg)] {\n    extension = lift\n  }\n")
+FLEX = ("  instance cyl = assembly(\"cylinder.tcad\") at=(250 mm, -60 mm, 0 mm) "
+        "rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {\n    extension = lift\n  }\n")
 RIGID = "  instance cyl = assembly(\"cylinder.tcad\") at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)]\n"
 LOOP = "  mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)\n  mate cyl_top revolute(cyl.rod.eye, boom.cyl_pin)\n"
 
@@ -400,16 +397,16 @@ def diagnostics():
          boom_variant("asm_err_sub_flexible_value", FLEX.replace("flexible", "flexible=true"), LOOP),
          "`flexible` is a flag and takes no value."),
         ("asm_err_config_instance", ["E6006"], cfg_files,
-         config_variant("asm_err_config_instance", configs="  config default odd {\n    rod.config = longer\n  }\n"),
+         config_variant("asm_err_config_instance", configs="  config default odd { rod.config = longer }\n"),
          "The rod's file declares `short` and `long`, not `longer` (the message suggests `long`)."),
         ("asm_err_config_unknown_instance", ["E6001"], cfg_files,
-         config_variant("asm_err_config_unknown_instance", configs="  config default odd {\n    rdo.config = long\n  }\n"),
+         config_variant("asm_err_config_unknown_instance", configs="  config default odd { rdo.config = long }\n"),
          "There is no instance `rdo` (the message suggests `rod`)."),
         ("asm_err_config_value", ["E5001"], cfg_files,
-         config_variant("asm_err_config_value", configs="  config default odd {\n    rod.config = 3 mm\n  }\n"),
+         config_variant("asm_err_config_value", configs="  config default odd { rod.config = 3 mm }\n"),
          "`<instance>.config` takes the name of a configuration, not a value."),
         ("asm_err_config_nested", ["E5001"], boom_files,
-         boom_variant("asm_err_config_nested", FLEX, LOOP, "  config default odd {\n    cyl.rod.config = long\n  }\n"),
+         boom_variant("asm_err_config_nested", FLEX, LOOP, "  config default odd { cyl.rod.config = long }\n"),
          "A configuration chooses configurations of this file's own instances; a nested one is chosen in "
          "the sub-assembly's file."),
         ("asm_err_suppress_if_type", ["E2601"], cfg_files,

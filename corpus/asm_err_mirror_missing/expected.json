@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6013"
+  ],
+  "fails": true,
+  "note": "The right-hand part has no connector `fix_c`, which the left-hand part has."
+}

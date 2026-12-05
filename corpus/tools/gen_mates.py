@@ -279,6 +279,10 @@ class Asm:
     def mate(self, name, kind, a, b, **kw):
         self.mates.append((name, kind, a, b, kw))
 
+    def body_of(self, text):
+        """The instance a reference path starts at."""
+        return text.split(".")[0]
+
     def residuals(self, poses, only=None):
         out = []
         for name, kind, a, b, kw in self.mates:
@@ -299,7 +303,7 @@ class Asm:
         """Degrees of freedom by § Degrees of freedom: the null space of the Jacobian of all mate
         equations with respect to (translation of the origin, rotation) of every mated body that is not
         grounded."""
-        mated = {m[2].split(".")[0] for m in self.mates} | {m[3].split(".")[0] for m in self.mates}
+        mated = {self.body_of(m[2]) for m in self.mates} | {self.body_of(m[3]) for m in self.mates}
         # a body that no mate refers to stays where it is placed, like a grounded one
         free = [n for n, v in self.inst.items() if not v[2] and n in mated]
 

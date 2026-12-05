@@ -1,0 +1,12 @@
+tcad 0.2
+
+assembly asm_flexible_pattern "Copies inside a flexible sub-assembly follow the parent's solve" {
+  instance hub = part("../parts/hub.tcad") at=(100 mm, 50 mm, 0 mm) rotate=[(+Y, 20 deg)]
+  instance arm = assembly("arm.tcad") flexible
+
+  ground hub
+
+  mate arm_on fastened(arm.plate.origin, hub.bore) rotate=40 deg
+
+  tag third_pin = arm.pins.i3.pin.end
+}

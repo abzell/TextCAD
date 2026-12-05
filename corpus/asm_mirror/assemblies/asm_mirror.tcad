@@ -1,0 +1,15 @@
+tcad 0.2
+
+assembly asm_mirror "Mirrored arm and bracket" {
+  instance frame = part("../parts/frame.tcad") rotate=[(+Z, 10 deg)]
+  instance left_bracket = part("../parts/bracket_lh.tcad")
+  instance left_arm = part("../parts/knob.tcad")
+
+  ground frame
+
+  mate bracket_on fastened(left_bracket.mount, frame.left_pad) rotate=20 deg opposed
+  mate arm_on fastened(left_arm.origin, frame.left_arm_seat) rotate=45 deg
+
+  mirror_instance right_arm of=left_arm plane=frame.mid.yz
+  mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("../parts/bracket_rh.tcad")
+}

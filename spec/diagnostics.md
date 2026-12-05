@@ -109,7 +109,9 @@ Every diagnostic has:
 | E6006 | `config=` names a configuration the referenced file does not declare |
 | E6011 | connector axes are parallel or degenerate (x parallel to z, or a zero direction), or a zero rotation axis |
 | E6012 | an assembly has no grounded instance |
+| E6013 | an opposite-hand part (`mirror_instance ... part=`) lacks connectors of the seed's part (the message lists them) |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (information) |
+| W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
 | E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
 | E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |
 | W6103 | a mate removes no degree of freedom beyond the mates before it and is consistent with them |

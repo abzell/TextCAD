@@ -5,7 +5,7 @@ assembly asm_err_config_nested "Invalid" {
 
   instance base = part("../parts/base.tcad")
   instance boom = part("../parts/boom.tcad") rotate=[(+Z, 50 deg)]
-  instance cyl = assembly("cylinder.tcad") flexible at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] {
+  instance cyl = assembly("cylinder.tcad") at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {
     extension = lift
   }
 
@@ -14,7 +14,5 @@ assembly asm_err_config_nested "Invalid" {
   mate hinge revolute(boom.p, base.boom_pin) min=0 deg max=110 deg
   mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)
   mate cyl_top revolute(cyl.rod.eye, boom.cyl_pin)
-  config default odd {
-    cyl.rod.config = long
-  }
+  config default odd { cyl.rod.config = long }
 }

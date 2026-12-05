@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "A pattern takes exactly one of `follow=`, `dir=` and `axis=`."
+}

@@ -1,0 +1,8 @@
+tcad 0.2
+
+assembly clamp "Two slabs" {
+  instance base = part("../parts/slab.tcad")
+  instance jaw = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+}
