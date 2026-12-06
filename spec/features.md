@@ -24,6 +24,7 @@ The description of a part is the string after its name. `meta` adds:
 | Key | Value | Use |
 | --- | --- | --- |
 | `number` | string | part number: STEP product id, BOM (Phase 2), title blocks (Phase 4) |
+| `mirrored_number` | string | part number of the mirror image: the BOM line of a mirror copy (spec/assembly.md § BOM) |
 | `revision` | string | revision: STEP product version, BOM, `rev=` pins (spec/assembly.md) |
 | `kind` | `made` (default), `purchased`, `phantom` | BOM classification |
 | `vendor`, `vendor_number` | string | for purchased parts |

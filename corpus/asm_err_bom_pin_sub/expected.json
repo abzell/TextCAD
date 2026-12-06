@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6501"
+  ],
+  "fails": true,
+  "note": "Inside the post, the block's and the bolts' lines are both pinned to item 1."
+}

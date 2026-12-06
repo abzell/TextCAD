@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6501"
+  ],
+  "fails": true,
+  "note": "`spacer` pins the spacers' line to 2, and `extra`, another spacer on the same line, pins it to 3."
+}

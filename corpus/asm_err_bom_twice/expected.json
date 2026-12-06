@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2303"
+  ],
+  "fails": true,
+  "note": "An assembly has two `bom` statements."
+}

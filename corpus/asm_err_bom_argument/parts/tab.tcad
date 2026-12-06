@@ -1,0 +1,11 @@
+tcad 0.2
+
+part tab "Tab" {
+  material "S235" density=7.85 g/cm^3
+  meta number="TB-1"
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=10 mm h=10 mm
+  }
+  extrude body from s.r distance=2 mm
+}

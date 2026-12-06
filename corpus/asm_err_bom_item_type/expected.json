@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2202"
+  ],
+  "fails": true,
+  "note": "An item number is a number, not a length."
+}

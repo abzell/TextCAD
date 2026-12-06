@@ -1,0 +1,16 @@
+tcad 0.2
+
+assembly asm_bom_mirror "Mirrored bracket and tab" {
+  bom
+
+  instance base = part("../parts/plate.tcad")
+  instance left = part("../parts/bracket.tcad") at=(20 mm, 20 mm, 10 mm)
+  instance left_tab = part("../parts/tab.tcad") at=(40 mm, 60 mm, 10 mm)
+
+  ground base
+
+  mirror_instance right of=left plane=base.mid.yz
+  mirror_instance right_tab of=left_tab plane=base.mid.yz
+
+  config default std { }
+}

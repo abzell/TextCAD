@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "fails": true,
+  "note": "`numbering=` takes `first_appearance` or `sorted_by_number`."
+}

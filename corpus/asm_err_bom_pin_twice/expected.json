@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6501"
+  ],
+  "fails": true,
+  "note": "The motor's line and the spacers' line are both pinned to item 7."
+}

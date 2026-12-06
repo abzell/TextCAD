@@ -1,0 +1,457 @@
+{
+  "note": "A bracket and a tab are mirrored in the plate's mid plane. Each mirror copy is a line of its own, marked mirrored: the bracket's with its `meta mirrored_number`, the tab's, which has none, with its part number and W6503. The bare `bom` takes the defaults.",
+  "codes": [
+    "W6503"
+  ],
+  "fails": false,
+  "instances": {
+    "base": {
+      "file": "parts/plate.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "left": {
+      "file": "parts/bracket.tcad",
+      "config": null,
+      "origin_mm": [
+        20.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "left_tab": {
+      "file": "parts/tab.tcad",
+      "config": null,
+      "origin_mm": [
+        40.0,
+        60.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "right": {
+      "file": "parts/bracket.tcad",
+      "config": null,
+      "origin_mm": [
+        180.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mirrored": true
+    },
+    "right_tab": {
+      "file": "parts/tab.tcad",
+      "config": null,
+      "origin_mm": [
+        160.0,
+        60.0,
+        10.0
+      ],
+      "x": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mirrored": true
+    }
+  },
+  "joints": {},
+  "active": [],
+  "configs": {
+    "std": {
+      "instances": {
+        "base": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "left": {
+          "file": "parts/bracket.tcad",
+          "config": null,
+          "origin_mm": [
+            20.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "left_tab": {
+          "file": "parts/tab.tcad",
+          "config": null,
+          "origin_mm": [
+            40.0,
+            60.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "right": {
+          "file": "parts/bracket.tcad",
+          "config": null,
+          "origin_mm": [
+            180.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mirrored": true
+        },
+        "right_tab": {
+          "file": "parts/tab.tcad",
+          "config": null,
+          "origin_mm": [
+            160.0,
+            60.0,
+            10.0
+          ],
+          "x": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mirrored": true
+        }
+      },
+      "joints": {},
+      "active": []
+    }
+  },
+  "bom": {
+    "std": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_mirror.tcad",
+        "config": "std",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/bracket.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BK-1",
+            "revision": null,
+            "description": "Bracket",
+            "material": "6061",
+            "mass_kg": 0.010799999999999999,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tab.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "TB-1",
+            "revision": null,
+            "description": "Tab",
+            "material": "S235",
+            "mass_kg": 0.00157,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 4,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/bracket.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": true,
+            "number": "BK-1-R",
+            "revision": null,
+            "description": "Bracket",
+            "material": "6061",
+            "mass_kg": 0.010799999999999999,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tab.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": true,
+            "number": "TB-1",
+            "revision": null,
+            "description": "Tab",
+            "material": "S235",
+            "mass_kg": 0.00157,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_mirror.tcad",
+        "config": "std",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/bracket.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BK-1",
+            "revision": null,
+            "description": "Bracket",
+            "material": "6061",
+            "mass_kg": 0.010799999999999999,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tab.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "TB-1",
+            "revision": null,
+            "description": "Tab",
+            "material": "S235",
+            "mass_kg": 0.00157,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 4,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/bracket.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": true,
+            "number": "BK-1-R",
+            "revision": null,
+            "description": "Bracket",
+            "material": "6061",
+            "mass_kg": 0.010799999999999999,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tab.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": true,
+            "number": "TB-1",
+            "revision": null,
+            "description": "Tab",
+            "material": "S235",
+            "mass_kg": 0.00157,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

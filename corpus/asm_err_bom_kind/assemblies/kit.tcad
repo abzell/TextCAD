@@ -1,0 +1,11 @@
+tcad 0.2
+
+assembly kit "Spacer kit" {
+  meta kind=phantom
+
+  instance s1 = part("../parts/spacer.tcad")
+  instance s2 = part("../parts/spacer.tcad") at=(20 mm, 0 mm, 0 mm)
+  instance label = part("../parts/label.tcad") at=(0 mm, 15 mm, 0 mm)
+
+  ground s1
+}
