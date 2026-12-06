@@ -7,7 +7,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
-`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), and the part
+`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
+with § BOM (#42), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -191,9 +192,9 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
-(§ Repetition and variation), and `skeleton(...)` as an instance source (§ Skeleton). The other
-statements and the `instance` argument `bom=` are drafts; a tool that does not support one yet
-reports `E0001`.
+(§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM), and
+`skeleton(...)` as an instance source (§ Skeleton). The other statements are drafts; a tool that does
+not support one yet reports `E0001`.
 
 ```
 tcad 0.2
@@ -718,7 +719,7 @@ path (`cyl.rod`) and its transform in the top assembly's frame.
 
 ## Repetition and variation
 
-Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM, a draft (#42).
+Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM (#42).
 
 ```
 pattern bolts of=[bolt, washer] follow=flange.seat                 # one copy per instance of the connector
@@ -990,8 +991,7 @@ table and, from Phase 3, as PMI items of the assembly. The parts welded into one
 
 ## BOM
 
-Status: **draft** (format 0.2, #42). A tool that does not support the `bom` statement or the
-`instance` arguments `bom=` and `item=` yet reports `E0001`.
+Status: **normative** (format 0.2, #42).
 
 ```
 assembly frame "Frame with posts and a motor" {
@@ -1214,12 +1214,11 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)` and the part statement `uses` (normative). The rules below add the draft statements.
+`skeleton(...)`, `bom` and the part statement `uses` (normative). The rules below add the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
+asm_item        = (* the normative ones, plus *) check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
-bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;

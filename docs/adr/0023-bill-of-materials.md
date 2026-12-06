@@ -1,6 +1,6 @@
 # 0023. Bill of materials
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-06
 
 ## Context

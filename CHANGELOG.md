@@ -6,7 +6,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
-- Draft rules for bills of materials (#42): `spec/assembly.md` § BOM defines a BOM's content. Lines
+- Rules for bills of materials (#42): `spec/assembly.md` § BOM defines a BOM's content. Lines
   are members (instances and pattern and mirror copies, in source order, phantoms dissolved where
   they stand, suppressed and `bom=exclude` ones left out) with the same file, configuration,
   overrides, mirroring and kind; quantities count them. An indented BOM nests the lines of `made`
