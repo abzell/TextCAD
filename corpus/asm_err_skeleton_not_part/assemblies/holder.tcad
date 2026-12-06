@@ -1,0 +1,7 @@
+tcad 0.2
+
+assembly holder "Holder" {
+  instance bar = part("../parts/crossbar.tcad")
+
+  ground bar
+}

@@ -106,12 +106,13 @@ Every diagnostic has:
 | E6003 | the same as `W6003` in strict mode, and a missing or unreadable `bundle.lock` in strict mode |
 | E6004 | reference cycle between files (the message lists the cycle) |
 | E6005 | an instance's `rev=` differs from the referenced part's `meta revision` under the configuration it builds |
-| E6006 | `config=` names a configuration the referenced file does not declare |
+| E6006 | `config=` (or `<alias>.config` of a `uses`) names a configuration the referenced file does not declare |
 | E6011 | connector axes are parallel or degenerate (x parallel to z, or a zero direction), or a zero rotation axis |
 | E6012 | an assembly has no grounded instance |
 | E6013 | an opposite-hand part (`mirror_instance ... part=`) lacks connectors of the seed's part (the message lists them) |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (information) |
 | W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
+| W6016 | a part instance reads a skeleton through `uses` in another configuration than the one the same assembly places the skeleton in (the message names the part instance, the skeleton and both configurations) |
 | E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
 | E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |
 | W6103 | a mate removes no degree of freedom beyond the mates before it and is consistent with them |

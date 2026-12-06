@@ -35,7 +35,8 @@ the root of the archive. Paths in the archive are relative, use `/`, and never c
 A **source hash** identifies the exact source of a part under one configuration. It is the SHA-256 over
 length-prefixed pieces: a version label, the **canonical text** of the part (spec/canonical-form.md,
 so changes in formatting or comments that do not change the canonical form do not change the hash), the
-resolved configuration name, and the bytes of each imported file. It is used by `bundle.lock`
+resolved configuration name, the source hashes of the skeletons it uses (format 0.2) and the bytes
+of each imported file. It is used by `bundle.lock`
 (spec/assembly.md) and by tools that cache derived results.
 
 Exactly: each piece is a label and a byte string, fed to SHA-256 as the label's length in bytes (an
@@ -47,6 +48,7 @@ encoding) and the byte string. The pieces, in order:
 | `tcad-source-v1` | none (length 0) |
 | `text` | the canonical text of the file, UTF-8 |
 | `config` | the resolved configuration's name, UTF-8; empty for the base part |
+| `uses:<alias>` | format 0.2 (spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |
 | `import:<path>` | the bytes of each imported file, in the order of the `import` statements (`<path>` as written) |
 
 The hash is written as `sha256:` and 64 lowercase hexadecimal digits.

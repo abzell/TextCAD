@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2103"
+  ],
+  "fails": true,
+  "note": "The alias is used before the `uses` that declares it."
+}

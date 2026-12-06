@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6006"
+  ],
+  "fails": true,
+  "note": "The rail's configuration chooses a layout configuration that does not exist."
+}

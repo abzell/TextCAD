@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2102"
+  ],
+  "fails": true,
+  "note": "The layout has no parameter `spam` (the message suggests `span`)."
+}

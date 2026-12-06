@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6004"
+  ],
+  "fails": true,
+  "note": "The layout uses the rail, which uses the layout."
+}

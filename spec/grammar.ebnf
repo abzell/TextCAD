@@ -30,6 +30,7 @@ part_item       = tolerance_decl
                 | meta_decl                                     (* format 0.2 *)
                 | connector_decl                                (* format 0.2 *)
                 | publish_decl                                  (* format 0.2 *)
+                | uses_decl                                     (* format 0.2 *)
                 | param_decl
                 | import_decl
                 | sketch_decl
@@ -44,6 +45,8 @@ material_decl   = "material" , STRING , { named_arg } ;         (* density=7.85 
 meta_decl       = "meta" , { named_arg } ;                      (* number="HC-1" kind=made ... *)
 connector_decl  = "connector" , IDENT , { arg } , [ suppress_clause ] ;
 publish_decl    = "publish" , IDENT , "=" , reference , { "," , reference } ;
+(* reads a skeleton under an alias, spec/assembly.md § Skeleton; the arguments (config=) are checked there *)
+uses_decl       = "uses" , IDENT , "=" , "skeleton" , "(" , STRING , ")" , { arg } ;
 
 param_decl      = "param" , IDENT , "=" , ( expr | STRING ) ,
                   [ "range" , "(" , expr , "," , expr , ")" ] ,
@@ -56,7 +59,10 @@ tag_decl        = "tag" , IDENT , "=" , reference ;
 config_decl     = "config" , [ "default" ] , IDENT , "{" , { config_item , [ ";" ] } , "}" ;
 config_item     = IDENT , "=" , ( expr | STRING )               (* parameter override *)
                 | "meta" , "." , IDENT , "=" , ( expr | STRING ) (* metadata override, format 0.2 *)
-                | "suppress" , reference , { "," , reference } ;
+                | "suppress" , reference , { "," , reference }
+                | IDENT , { "." , IDENT } , "." , "config" , "=" , IDENT ;
+                  (* format 0.2: <alias>.config in parts (spec/assembly.md § Skeleton),
+                     <instance>.config in assemblies (§ Configurations and suppression) *)
 
 
 (* ---------- assembly (format 0.2, spec/assembly.md) ---------- *)
@@ -67,7 +73,7 @@ asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_de
                 | reserved_stmt ;                                             (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
                   [ override_block ] , [ hint ] ;
-source_call     = ( "part" | "assembly" ) , "(" , STRING , ")" ;  (* a path, spec/assembly.md *)
+source_call     = ( "part" | "assembly" | "skeleton" ) , "(" , STRING , ")" ;  (* a path, spec/assembly.md *)
 override_block  = "{" , { IDENT , "=" , expr , ( ";" | NEWLINE ) } , "}" ;
 ground_decl     = "ground" , IDENT ;
 (* the classic mates, joints and couplings of spec/assembly.md § Classic mates, § Joints and § Couplings; the kind and its arguments are checked there; a coupling refers to mates by name *)

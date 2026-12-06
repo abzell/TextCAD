@@ -1,0 +1,15 @@
+tcad 0.2
+
+part rail "Rail, as long as the layout's span" {
+  param layout = 3 mm
+  uses layout = skeleton("../skeletons/frame_layout.tcad")
+  param len = layout.span
+
+  extrude body from layout.rail_profile.r distance=len
+
+  connector seat origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector end origin=(len, 0 mm, 0 mm) z=+X
+
+  config default narrow { }
+  config wide { layout.config = wide }
+}

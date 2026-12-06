@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2101"
+  ],
+  "fails": true,
+  "note": "The alias clashes with a parameter."
+}

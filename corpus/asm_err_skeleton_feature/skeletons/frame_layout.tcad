@@ -1,0 +1,28 @@
+tcad 0.2
+
+part frame_layout "Frame layout" {
+  param span = 800 mm range(400 mm, 1600 mm)
+  param gap = 300 mm
+  param rail_w = 40 mm
+  param rail_h = 30 mm
+
+  point a_start at=(0 mm, gap / 2, 0 mm)
+  point b_start at=(0 mm, -gap / 2, 0 mm)
+  plane bar_plane from=plane.XZ offset=gap / 2
+
+  sketch rail_profile on plane.YZ {
+    rect r center=(0 mm, 0 mm) w=rail_w h=rail_h
+  }
+  extrude pad from rail_profile.r distance=5 mm
+
+  sketch spine on plane.XY {
+    line bar start=(span / 2, -gap / 2) end=(span / 2, gap / 2)
+  }
+
+  connector rail_a_seat origin=a_start z=+Z
+  connector rail_b_seat origin=b_start z=+Z
+  connector center origin=(span / 2, 0 mm, 0 mm) z=+Z x=+Y
+
+  config default narrow { }
+  config wide { span = 1200 mm }
+}

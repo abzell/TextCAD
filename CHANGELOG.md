@@ -6,6 +6,17 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for skeletons and `uses` (#41): `spec/assembly.md` § Skeleton lets a part read a
+  skeleton's parameters, datums, sketches (as profiles and paths) and connectors (as coordinate
+  systems) under an alias, in the skeleton's frame, from the skeleton file's own values in the
+  configuration that `config=` or the part's `<alias>.config` chooses (`E6006`); nothing else of the
+  skeleton is visible (`E2102`), and its parameters cannot be overridden from the part (`E2401`). A part
+  with no solid feature is valid (`E5006` only where a statement needs a body). A skeleton instance takes
+  no override block, `flexible` or `bom=` and cannot be patterned (`E5001`), and adds no geometry; new
+  `W6016` reports a part built for another configuration of a skeleton than the one the assembly
+  places. The source hash gains a `uses:<alias>` piece (spec/bundle.md); lock entries leave it out and
+  list the skeleton itself. ADR 0022 records the choices. Conformance cases `asm_skeleton_frame`,
+  `asm_skeleton_mismatch` and thirteen `asm_err_skeleton_*`, from `tools/gen_skeletons.py`.
 - Rules for instance patterns and mirrored instances (#40): `spec/assembly.md` § Repetition and
   variation places copies after the solve, in source order, from the solved seeds: `pattern` with
   `follow=` (copy `k` at `F_k · F_1⁻¹ · P` over the connector's instances in connector order), with

@@ -7,7 +7,7 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
-`pattern` and `mirror_instance` with § Repetition and variation (#40), and the part
+`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -91,12 +91,13 @@ format = "0.1"
 ```
 
 **Content.** `bundle.lock` lies next to `bundle.toml`. It lists every file reachable from the bundle's
-entry: the entry itself, every file named by `part(...)`, `assembly(...)` or `skeleton(...)`,
-recursively, and every file named by `import` in any of them. Files of the bundle that nothing reaches
+entry: the entry itself, every file named by `part(...)`, `assembly(...)` or `skeleton(...)`
+(in an instance or a `uses`), recursively, and every file named by `import` in any of them. Files of the bundle that nothing reaches
 are not listed. Each key is the file's path relative to the bundle root with `/` separators (a library
 file: `lib:<name>/<path>`); each value is
 
-- for a `.tcad` file: its source hash (spec/bundle.md) with no configuration and no imports. It
+- for a `.tcad` file: its source hash (spec/bundle.md) with no configuration (an empty `config`
+  piece), no imports and no skeletons (no `import:` and no `uses:` pieces). It
   covers the canonical text, so reformatting a file (spacing, line breaks, argument order) does not
   change it; comments are part of the canonical text, so editing one does;
 - for any other file (an imported STEP file): `sha256:` and the SHA-256 of its bytes.
@@ -189,8 +190,8 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
-(§ Repetition and variation). The other statements, the
-`instance` argument `bom=` and `skeleton(...)` are drafts; a tool that does not support one yet
+(§ Repetition and variation), and `skeleton(...)` as an instance source (§ Skeleton). The other
+statements and the `instance` argument `bom=` are drafts; a tool that does not support one yet
 reports `E0001`.
 
 ```
@@ -825,37 +826,111 @@ state.
 
 ## Skeleton (top-down layout)
 
+Status: **normative** (format 0.2, #41).
+
+A **skeleton** holds the layout that several parts share: driving parameters, datums, layout sketches
+and the frames where parts go. Parts read it with `uses` and build their geometry from it, so that
+changing the layout changes every part that reads it. In an assembly, the skeleton is an instance
+that other instances mate to.
+
 ```
 tcad 0.2
+
 part boom_layout "Boom layout" {
   param boom_len = 5600 mm
   param pivot_h  = 900 mm
-  point boom_foot at=(0 mm, 0 mm, 0 mm)
-  point boom_tip  at=(boom_len, 0 mm, pivot_h)
-  connector foot_pin origin=boom_foot z=+Y
+  point boom_tip at=(boom_len, 0 mm, pivot_h)
+  plane tip_plane from=plane.YZ offset=boom_len
   sketch side on plane.XZ { ... }                  # layout lines
+  connector foot_pin origin=(0 mm, 0 mm, 0 mm) z=+Y
+  connector tip origin=boom_tip z=+X
+  config long { boom_len = 6200 mm }
 }
 ```
 
-A skeleton is an ordinary part file that is used with `skeleton("...")`; it may contain solids but
-usually holds parameters, datums, sketches and connectors. In an assembly it is an instance, normally
-grounded, and other instances mate to its connectors. A **part** may read a skeleton:
-
 ```
-uses layout = skeleton("../skeletons/boom_layout.tcad")
-param pin_span = layout.boom_len - 2 * 80 mm
-plane tip_plane from=layout.boom_tip_plane
+tcad 0.2
+
+part boom_web "Boom web plate" {
+  uses layout = skeleton("../skeletons/boom_layout.tcad")
+  param pin_span = layout.boom_len - 2 * 80 mm
+  sketch outline on layout.tip_plane { ... }
+  extrude web from layout.side.web distance=12 mm symmetric
+  connector tip csys=layout.tip
+  config long { layout.config = long }
+}
 ```
 
-- `uses` makes the skeleton's parameters, datums, sketches (as profiles and paths) and connectors
-  available read-only under the alias, in the skeleton's own frame (the part is assumed to be placed
-  with its `origin` on the skeleton's `origin`; a different placement is expressed by datums).
-- A skeleton may not `use` anything that uses it, directly or indirectly (`E6004`). A part may not
-  reference another part's geometry except through a skeleton: in-context references between parts are
-  not part of the format.
-- The source hash of a part that uses a skeleton includes the skeleton's canonical text (spec/bundle.md).
+**The skeleton file.** A skeleton is an ordinary part file; nothing in it marks it as a skeleton, and
+the same file may also be used with `part("...")`. It usually holds parameters, datums, sketches and
+connectors, and may hold solids. A part with no solid feature is valid, as a skeleton and as any part:
+it has no body (no volume, no mass, no geometry to show). `E5006` applies as it does to every part,
+only where a statement needs a body: a detail feature, a hole, a `publish`, a connector or reference
+that names a face or edge, or a first solid feature that does not add. By convention skeletons lie in
+`skeletons/`; nothing requires it.
 
-## Assembly-level features
+**`uses`.** `uses <alias> = skeleton("<path>") [config=<name>]` in a part makes the skeleton readable
+under the alias:
+
+- **What it reads.** The skeleton is evaluated on its own, as a part, in the configuration that `config=`
+  names (the skeleton's default configuration without it). The part sees, read-only and only through the
+  alias:
+  - its parameters, as values: `layout.boom_len` (`E2104` where a value is not allowed, as for any
+    parameter);
+  - its datums, `plane`, `axis`, `point` and `csys`, where a datum of the part is accepted
+    (`layout.tip_plane`);
+  - its sketches and their entities, as profiles and paths and wherever a sketch point is accepted
+    (`from layout.side.web`, `path=layout.side.boom_line`, `origin=layout.side.web.start`);
+  - its connectors, as coordinate systems: wherever a `csys` is accepted, and in `connector ... csys=`
+    (`csys=layout.tip`), where the rule that a connector does not refer to another connector does not
+    apply. A skeleton's suppressed connector (`I6014`) is not there.
+
+  Nothing else of the skeleton is visible: its features, faces and edges, published entities, tags and
+  imports. A name after the alias that is none of these is `E2102`, with the nearest names that are.
+  The skeleton's built-in names (`layout.plane.XY`, `layout.origin`) are not visible either: they are
+  the part's own.
+- **One frame.** Everything is read in the skeleton's own frame, taken to be the part's frame: a skeleton
+  point at `(100 mm, 0 mm, 0 mm)` is at `(100 mm, 0 mm, 0 mm)` in the part. A part that builds its geometry
+  from the skeleton's datums and sketches therefore fits the layout when the assembly places the part's
+  `origin` on the skeleton's `origin`; a part that only reads values may be placed anywhere.
+- **Names.** The alias shares the part's name scope (`E2101` for a clash) and, like every name, may be used
+  only after its declaration (`E2103`). A part may have several `uses`, of different skeletons or of the
+  same one under different configurations.
+- **Configurations.** A configuration of the part may choose the skeleton's configuration:
+  `config long { layout.config = long }`. It replaces `config=` of that `uses` in that configuration. The
+  skeleton's parameters cannot be overridden from the part: `layout.boom_len = 6 m` in a configuration is
+  `E2401`, because the layout belongs to the skeleton; add a configuration to the skeleton instead.
+  A configuration name that the skeleton does not declare, in `config=` or in `<alias>.config`, is `E6006`.
+- **Files.** The path resolves as in § Files and bundles; a file that is missing, outside the bundle or not
+  a part is `E6002`. A skeleton may itself use skeletons. A part that uses itself, directly or through
+  skeletons, is `E6004`, and the message lists the cycle. Errors in the skeleton are reported against the
+  skeleton's file, and a part whose skeleton has errors does not build.
+- **No other references between parts.** A part may refer to another file's geometry only through `uses`;
+  in-context references between parts (a part reading a face of the part next to it in an assembly) are
+  not part of the format. Assemblies have no `uses`.
+- **Hash and lock.** The source hash of a part (spec/bundle.md) includes, for each `uses`, the source
+  hash of the skeleton under the configuration the part reads, so a cached result of the part is stale
+  when the skeleton changes. The skeleton is reachable from the bundle's entry through the part and is
+  listed in `bundle.lock` like any file (§ Version lock); the part's own lock entry does not include
+  the skeleton's hash.
+
+**Skeleton instances.** In an assembly, `instance <name> = skeleton("<path>")` places a skeleton:
+
+- It takes `config=`, `rev=`, `at=`, `rotate=` and `suppress if`. An override block, `flexible` or `bom=` on
+  a skeleton instance is `E5001`: like a part's `uses`, the assembly reads the layout and does not change it.
+- It is a body of the solve like any part instance, normally grounded, and mates may refer to its
+  connectors and datums (`fastened(rail.seat, layout.rail_seat)`). Patterns and mirrors may not copy it
+  (`E5001`).
+- It adds no geometry: an assembly's shape, its mass properties, its BOM and its interference checks
+  leave skeleton instances out, even when the skeleton has solids. Results list it, with its placement,
+  like any instance.
+- **Consistency (`W6016`).** When a part instance's file uses a skeleton (directly) that the same
+  assembly also places as an instance, the configuration the part reads should be the configuration of
+  one of those skeleton instances, in every configuration of the assembly. Otherwise the part is built for
+  another layout than the one it is mated to: the assembly is still solved and built, and `W6016` names the
+  part instance, the skeleton and both configurations.
+
+## Assembly-level features## Assembly-level features
 
 ```
 hole dowel on=plate.top_face at=[(40 mm, 20 mm), (160 mm, 20 mm)] d=8 mm depth=30 mm affects=[plate, bracket]
@@ -970,13 +1045,14 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6001 | reference to an unknown instance, connector, published entity or datum (with nearest names) |
 | E6002 | referenced file not found, or not a part / assembly as the call says |
 | W6003 / E6003 | a reachable file differs from `bundle.lock` or is not listed in it (`E6003` in strict mode, also for a missing lock) (normative) |
-| E6004 | reference cycle (an assembly or skeleton that refers back to itself) |
+| E6004 | reference cycle (an assembly, or a part through `uses`, that refers back to itself) |
 | E6005 | the referenced part's `meta revision` does not match `rev=` (normative) |
-| E6006 | `config=` names a configuration the referenced file does not declare |
+| E6006 | `config=` (or `<alias>.config` of a `uses`) names a configuration the referenced file does not declare |
 | E6011 | connector axes are parallel or degenerate (normative, spec/diagnostics.md) |
 | E6012 | no grounded instance |
 | E6013 | opposite-hand part lacks connectors of the seed |
 | W6015 | an opposite-hand part's connector does not land on the seed's mirrored connector |
+| W6016 | a part instance reads a skeleton in another configuration than the assembly places it in |
 | I6014 | a connector or published entity is suppressed with the feature it refers to (normative) |
 | E6101 | mate arguments have the wrong primitive kinds (normative) |
 | E6102 | mates conflict (names a minimal conflicting set) (normative) |
@@ -996,25 +1072,18 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`
-(normative). The rules below add
-the draft statements.
+with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
+`skeleton(...)` and the part statement `uses` (normative). The rules below add the draft statements.
 
 ```
 asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
-source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
 bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
 weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 explode_decl    = "explode" , IDENT , "{" , { "step" , { arg } , [ ";" ] } , "}" ;
-config_item     = (* as in parts, plus *) reference , "." , "config" , "=" , IDENT ;
-
-(* additions to parts *)
-part_item       = (* ... *) | uses_decl ;
-uses_decl       = "uses" , IDENT , "=" , "skeleton" , "(" , STRING , ")" ;
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format

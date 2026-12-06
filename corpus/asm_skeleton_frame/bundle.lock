@@ -1,0 +1,7 @@
+format = "0.1"
+
+[files]
+"assemblies/asm_skeleton_frame.tcad" = "sha256:94d821d34befc615ab34dfadb9c4030657d3f96908fb245c1b606adfb7205d89"
+"parts/crossbar.tcad" = "sha256:a518f2b00fbd56c82801666e75829fadb12ef8bc46bee321077ec576327870ce"
+"parts/rail.tcad" = "sha256:60880026a3cde4bfaf858f3c0dd1dfae9e2f17b67effcdfd7d35266978b87e7f"
+"skeletons/frame_layout.tcad" = "sha256:00e6162c62ad8d2cc166f3e7e0c5c36d96d06e91676ad67228c98de148973f67"

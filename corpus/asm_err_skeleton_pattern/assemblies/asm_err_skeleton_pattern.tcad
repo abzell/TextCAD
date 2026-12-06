@@ -1,0 +1,28 @@
+tcad 0.2
+
+assembly asm_err_skeleton_pattern "Invalid" {
+  instance layout = skeleton("../skeletons/frame_layout.tcad") at=(100 mm, 50 mm, 0 mm) rotate=[(+Z, 30 deg)]
+  instance rail_a = part("../parts/rail.tcad")
+  instance rail_b = part("../parts/rail.tcad")
+  instance crossbar = part("../parts/crossbar.tcad")
+
+  ground layout
+
+  mate a_on fastened(rail_a.seat, layout.rail_a_seat)
+  mate b_on fastened(rail_b.seat, layout.rail_b_seat)
+  mate bar_on fastened(crossbar.origin, layout.origin)
+
+  pattern layouts of=[layout] dir=+X count=2 spacing=1000 mm
+
+  config default narrow { }
+  config wide {
+    layout.config = wide
+    rail_a.config = wide
+    rail_b.config = wide
+    crossbar.config = wide
+  }
+
+  tag rail_a_end = rail_a.end
+  tag bar_center = crossbar.center
+  tag layout_center = layout.center
+}

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "An assembly does not change the layout it places: a skeleton instance takes no override block."
+}

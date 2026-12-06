@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6002"
+  ],
+  "fails": true,
+  "note": "The rail uses a skeleton file that does not exist."
+}
