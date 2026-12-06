@@ -6,7 +6,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
-- Draft rules for skeletons and `uses` (#41): `spec/assembly.md` § Skeleton lets a part read a
+- Rules for skeletons and `uses` (#41): `spec/assembly.md` § Skeleton lets a part read a
   skeleton's parameters, datums, sketches (as profiles and paths) and connectors (as coordinate
   systems) under an alias, in the skeleton's frame, from the skeleton file's own values in the
   configuration that `config=` or the part's `<alias>.config` chooses (`E6006`); nothing else of the

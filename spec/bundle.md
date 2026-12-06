@@ -48,7 +48,7 @@ encoding) and the byte string. The pieces, in order:
 | `tcad-source-v1` | none (length 0) |
 | `text` | the canonical text of the file, UTF-8 |
 | `config` | the resolved configuration's name, UTF-8; empty for the base part |
-| `uses:<alias>` | format 0.2 (draft, spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |
+| `uses:<alias>` | format 0.2 (spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |
 | `import:<path>` | the bytes of each imported file, in the order of the `import` statements (`<path>` as written) |
 
 The hash is written as `sha256:` and 64 lowercase hexadecimal digits.

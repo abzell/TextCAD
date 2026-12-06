@@ -7,7 +7,7 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
-`pattern` and `mirror_instance` with § Repetition and variation (#40), and the part
+`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -190,8 +190,8 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
-(§ Repetition and variation). The other statements, the
-`instance` argument `bom=` and `skeleton(...)` are drafts; a tool that does not support one yet
+(§ Repetition and variation), and `skeleton(...)` as an instance source (§ Skeleton). The other
+statements and the `instance` argument `bom=` are drafts; a tool that does not support one yet
 reports `E0001`.
 
 ```
@@ -826,7 +826,7 @@ state.
 
 ## Skeleton (top-down layout)
 
-Status: **draft** (format 0.2, #41).
+Status: **normative** (format 0.2, #41).
 
 A **skeleton** holds the layout that several parts share: driving parameters, datums, layout sketches
 and the frames where parts go. Parts read it with `uses` and build their geometry from it, so that
@@ -1072,26 +1072,18 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
-with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`
-(normative). The rules below add
-the draft statements.
+with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
+`skeleton(...)` and the part statement `uses` (normative). The rules below add the draft statements.
 
 ```
 asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
-source_call     = (* as in grammar.ebnf, plus *) "skeleton" , "(" , STRING , ")" ;
 bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
 weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 explode_decl    = "explode" , IDENT , "{" , { "step" , { arg } , [ ";" ] } , "}" ;
-config_item     = (* as in parts, plus *) reference , "." , "config" , "=" , IDENT ;
-
-(* additions to parts *)
-part_item       = (* ... *) | uses_decl ;
-uses_decl       = "uses" , IDENT , "=" , "skeleton" , "(" , STRING , ")" , { arg } ;   (* config= *)
-config_item     = (* in parts, as in grammar.ebnf, plus *) IDENT , "." , "config" , "=" , IDENT ;
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format
