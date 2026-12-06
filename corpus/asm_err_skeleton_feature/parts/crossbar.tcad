@@ -1,0 +1,16 @@
+tcad 0.2
+
+part crossbar "Crossbar along the layout's spine" {
+  uses layout = skeleton("../skeletons/frame_layout.tcad")
+
+  sketch profile on layout.bar_plane {
+    circle c center=(layout.span / 2, 0 mm) r=10 mm
+  }
+  sweep bar from profile.c path=layout.spine.bar
+
+  connector center csys=layout.center
+  connector top origin=layout.pad.cap_end z=+X
+
+  config default narrow { }
+  config wide { layout.config = wide }
+}

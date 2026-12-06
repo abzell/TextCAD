@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2401"
+  ],
+  "fails": true,
+  "note": "A part cannot override a skeleton's parameter."
+}

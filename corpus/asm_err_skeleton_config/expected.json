@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6006"
+  ],
+  "fails": true,
+  "note": "The layout has no configuration `wider`."
+}

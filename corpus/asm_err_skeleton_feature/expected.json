@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2102"
+  ],
+  "fails": true,
+  "note": "The layout has a solid `pad`; the crossbar names its face `layout.pad.cap_end`. A part sees only a skeleton's parameters, datums, sketches and connectors."
+}
