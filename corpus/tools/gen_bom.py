@@ -506,7 +506,7 @@ def diagnostics():
          "`structure=` takes `indented` or `flat`."),
         ("asm_err_bom_column", ["E2501"], "asm", [("columns=[item, number,", "columns=[item, colour, number,")],
          "`colour` is not a BOM column."),
-        ("asm_err_bom_argument", ["E5001"], "asm", [("structure=indented", "structure=indented sort=number")],
+        ("asm_err_bom_argument", ["E5001"], "asm", [("quantity, mass]", "quantity, mass] sort=number")],
          "`bom` has no argument `sort`."),
         ("asm_err_bom_kind", ["E2501"], "asm", [("bom=exclude", "bom=bought")],
          "`bom=` takes `made`, `purchased`, `phantom` or `exclude`."),

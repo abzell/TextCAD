@@ -2,7 +2,7 @@ tcad 0.2
 
 assembly asm_err_bom_argument "Invalid" {
   meta number="FR-1" revision="A"
-  bom numbering=first_appearance structure=indented sort=number columns=[item, number, description, quantity, mass]
+  bom numbering=first_appearance structure=indented columns=[item, number, description, quantity, mass] sort=number
 
   instance base = part("../parts/plate.tcad")
   instance post_a = assembly("post.tcad") at=(20 mm, 20 mm, 10 mm)
