@@ -1,0 +1,12 @@
+tcad 0.2
+
+assembly post "Post" {
+  meta number="PA-1"
+
+  instance block = part("../parts/block.tcad") item=1
+  instance bolt = part("../parts/bolt.tcad") at=(5 mm, 10 mm, 40 mm) item=1
+
+  ground block
+
+  pattern bolts of=[bolt] dir=+X count=2 spacing=10 mm
+}

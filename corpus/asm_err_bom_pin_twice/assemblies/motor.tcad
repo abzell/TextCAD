@@ -1,0 +1,10 @@
+tcad 0.2
+
+assembly motor "Gear motor 24 V" {
+  meta number="GM-24" kind=purchased vendor="Drives Ltd" vendor_number="DL-24-50" mass=1.2 kg
+
+  instance housing = part("../parts/housing.tcad")
+  instance shaft = part("../parts/shaft.tcad") at=(30 mm, 20 mm, 40 mm)
+
+  ground housing
+}

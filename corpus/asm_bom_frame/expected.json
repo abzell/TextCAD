@@ -1,0 +1,2049 @@
+{
+  "note": "A frame with two posts (a made sub-assembly whose bolts are purchased and patterned), a purchased gear motor pinned to item 7 (one line, no children), a phantom spacer kit (dissolved: its spacers join the frame's spacer line, its label the tag plate's), spacers patterned three times, one taller spacer (its own line, by its override block), an excluded shim (placed, not listed) and a label without a material (no mass). `lite` suppresses a post and a patterned spacer. Lines are numbered in order of first appearance, skipping 7.",
+  "codes": [],
+  "fails": false,
+  "instances": {
+    "base": {
+      "file": "parts/plate.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_a": {
+      "file": "assemblies/post.tcad",
+      "config": null,
+      "origin_mm": [
+        20.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_a.block": {
+      "file": "parts/block.tcad",
+      "config": null,
+      "origin_mm": [
+        20.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_a.bolt": {
+      "file": "parts/bolt.tcad",
+      "config": null,
+      "origin_mm": [
+        25.0,
+        30.0,
+        50.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_a.bolts.i2.bolt": {
+      "file": "parts/bolt.tcad",
+      "config": null,
+      "origin_mm": [
+        35.0,
+        30.0,
+        50.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_b": {
+      "file": "assemblies/post.tcad",
+      "config": null,
+      "origin_mm": [
+        160.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_b.block": {
+      "file": "parts/block.tcad",
+      "config": null,
+      "origin_mm": [
+        160.0,
+        20.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_b.bolt": {
+      "file": "parts/bolt.tcad",
+      "config": null,
+      "origin_mm": [
+        165.0,
+        30.0,
+        50.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post_b.bolts.i2.bolt": {
+      "file": "parts/bolt.tcad",
+      "config": null,
+      "origin_mm": [
+        175.0,
+        30.0,
+        50.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "motor": {
+      "file": "assemblies/motor.tcad",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        10.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "motor.housing": {
+      "file": "parts/housing.tcad",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        10.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "motor.shaft": {
+      "file": "parts/shaft.tcad",
+      "config": null,
+      "origin_mm": [
+        130.0,
+        30.0,
+        50.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit": {
+      "file": "assemblies/kit.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        70.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit.s1": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        70.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit.s2": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        80.0,
+        70.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit.label": {
+      "file": "parts/label.tcad",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        85.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spacer": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        110.0,
+        80.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "tall": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        180.0,
+        80.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "shim": {
+      "file": "parts/label.tcad",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "tag_plate": {
+      "file": "parts/label.tcad",
+      "config": null,
+      "origin_mm": [
+        85.0,
+        85.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spacers.i2.spacer": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        130.0,
+        80.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spacers.i3.spacer": {
+      "file": "parts/spacer.tcad",
+      "config": null,
+      "origin_mm": [
+        150.0,
+        80.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {},
+  "active": [],
+  "configs": {
+    "full": {
+      "instances": {
+        "base": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a": {
+          "file": "assemblies/post.tcad",
+          "config": null,
+          "origin_mm": [
+            20.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.block": {
+          "file": "parts/block.tcad",
+          "config": null,
+          "origin_mm": [
+            20.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            25.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.bolts.i2.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            35.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_b": {
+          "file": "assemblies/post.tcad",
+          "config": null,
+          "origin_mm": [
+            160.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_b.block": {
+          "file": "parts/block.tcad",
+          "config": null,
+          "origin_mm": [
+            160.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_b.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            165.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_b.bolts.i2.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            175.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor": {
+          "file": "assemblies/motor.tcad",
+          "config": null,
+          "origin_mm": [
+            100.0,
+            10.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor.housing": {
+          "file": "parts/housing.tcad",
+          "config": null,
+          "origin_mm": [
+            100.0,
+            10.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor.shaft": {
+          "file": "parts/shaft.tcad",
+          "config": null,
+          "origin_mm": [
+            130.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit": {
+          "file": "assemblies/kit.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.s1": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.s2": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            80.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.label": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            85.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spacer": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            110.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tall": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            180.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "shim": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tag_plate": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            85.0,
+            85.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spacers.i2.spacer": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            130.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spacers.i3.spacer": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            150.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {},
+      "active": []
+    },
+    "lite": {
+      "instances": {
+        "base": {
+          "file": "parts/plate.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a": {
+          "file": "assemblies/post.tcad",
+          "config": null,
+          "origin_mm": [
+            20.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.block": {
+          "file": "parts/block.tcad",
+          "config": null,
+          "origin_mm": [
+            20.0,
+            20.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            25.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "post_a.bolts.i2.bolt": {
+          "file": "parts/bolt.tcad",
+          "config": null,
+          "origin_mm": [
+            35.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor": {
+          "file": "assemblies/motor.tcad",
+          "config": null,
+          "origin_mm": [
+            100.0,
+            10.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor.housing": {
+          "file": "parts/housing.tcad",
+          "config": null,
+          "origin_mm": [
+            100.0,
+            10.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "motor.shaft": {
+          "file": "parts/shaft.tcad",
+          "config": null,
+          "origin_mm": [
+            130.0,
+            30.0,
+            50.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit": {
+          "file": "assemblies/kit.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.s1": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.s2": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            80.0,
+            70.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kit.label": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            60.0,
+            85.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spacer": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            110.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tall": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            180.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "shim": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tag_plate": {
+          "file": "parts/label.tcad",
+          "config": null,
+          "origin_mm": [
+            85.0,
+            85.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "spacers.i2.spacer": {
+          "file": "parts/spacer.tcad",
+          "config": null,
+          "origin_mm": [
+            130.0,
+            80.0,
+            10.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "joints": {},
+      "active": []
+    }
+  },
+  "bom": {
+    "full": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_frame.tcad",
+        "config": "full",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 2,
+            "kind": "made",
+            "file": "assemblies/post.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "PA-1",
+            "revision": null,
+            "description": "Post",
+            "material": null,
+            "mass_kg": 0.0552,
+            "vendor": null,
+            "vendor_number": null,
+            "lines": [
+              {
+                "item": 1,
+                "quantity": 1,
+                "kind": "made",
+                "file": "parts/block.tcad",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "number": "PB-40",
+                "revision": null,
+                "description": "Post block",
+                "material": "6061",
+                "mass_kg": 0.043199999999999995,
+                "vendor": null,
+                "vendor_number": null
+              },
+              {
+                "item": 2,
+                "quantity": 2,
+                "kind": "purchased",
+                "file": "parts/bolt.tcad",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "number": "ISO4017-M6x20",
+                "revision": null,
+                "description": "Hex bolt M6 x 20",
+                "material": "8.8 steel",
+                "mass_kg": 0.006,
+                "vendor": "Fastco",
+                "vendor_number": "FC-6020"
+              }
+            ]
+          },
+          {
+            "item": 3,
+            "quantity": 5,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.002292106000059113,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 4,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/label.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "LB-1",
+            "revision": null,
+            "description": "Label",
+            "material": null,
+            "mass_kg": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {
+              "h": 25.0
+            },
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.005730265000147782,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 7,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/motor.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "GM-24",
+            "revision": null,
+            "description": "Gear motor 24 V",
+            "material": null,
+            "mass_kg": 1.2,
+            "vendor": "Drives Ltd",
+            "vendor_number": "DL-24-50"
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_frame.tcad",
+        "config": "full",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/block.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "PB-40",
+            "revision": null,
+            "description": "Post block",
+            "material": "6061",
+            "mass_kg": 0.043199999999999995,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 4,
+            "kind": "purchased",
+            "file": "parts/bolt.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "ISO4017-M6x20",
+            "revision": null,
+            "description": "Hex bolt M6 x 20",
+            "material": "8.8 steel",
+            "mass_kg": 0.006,
+            "vendor": "Fastco",
+            "vendor_number": "FC-6020"
+          },
+          {
+            "item": 4,
+            "quantity": 5,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.002292106000059113,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/label.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "LB-1",
+            "revision": null,
+            "description": "Label",
+            "material": null,
+            "mass_kg": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 6,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {
+              "h": 25.0
+            },
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.005730265000147782,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 7,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/motor.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "GM-24",
+            "revision": null,
+            "description": "Gear motor 24 V",
+            "material": null,
+            "mass_kg": 1.2,
+            "vendor": "Drives Ltd",
+            "vendor_number": "DL-24-50"
+          }
+        ]
+      }
+    },
+    "lite": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_frame.tcad",
+        "config": "lite",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "assemblies/post.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "PA-1",
+            "revision": null,
+            "description": "Post",
+            "material": null,
+            "mass_kg": 0.0552,
+            "vendor": null,
+            "vendor_number": null,
+            "lines": [
+              {
+                "item": 1,
+                "quantity": 1,
+                "kind": "made",
+                "file": "parts/block.tcad",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "number": "PB-40",
+                "revision": null,
+                "description": "Post block",
+                "material": "6061",
+                "mass_kg": 0.043199999999999995,
+                "vendor": null,
+                "vendor_number": null
+              },
+              {
+                "item": 2,
+                "quantity": 2,
+                "kind": "purchased",
+                "file": "parts/bolt.tcad",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "number": "ISO4017-M6x20",
+                "revision": null,
+                "description": "Hex bolt M6 x 20",
+                "material": "8.8 steel",
+                "mass_kg": 0.006,
+                "vendor": "Fastco",
+                "vendor_number": "FC-6020"
+              }
+            ]
+          },
+          {
+            "item": 3,
+            "quantity": 4,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.002292106000059113,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 4,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/label.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "LB-1",
+            "revision": null,
+            "description": "Label",
+            "material": null,
+            "mass_kg": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {
+              "h": 25.0
+            },
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.005730265000147782,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 7,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/motor.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "GM-24",
+            "revision": null,
+            "description": "Gear motor 24 V",
+            "material": null,
+            "mass_kg": 1.2,
+            "vendor": "Drives Ltd",
+            "vendor_number": "DL-24-50"
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_bom_frame.tcad",
+        "config": "lite",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "BP-200",
+            "revision": "B",
+            "description": "Base plate",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/block.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "PB-40",
+            "revision": null,
+            "description": "Post block",
+            "material": "6061",
+            "mass_kg": 0.043199999999999995,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 2,
+            "kind": "purchased",
+            "file": "parts/bolt.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "ISO4017-M6x20",
+            "revision": null,
+            "description": "Hex bolt M6 x 20",
+            "material": "8.8 steel",
+            "mass_kg": 0.006,
+            "vendor": "Fastco",
+            "vendor_number": "FC-6020"
+          },
+          {
+            "item": 4,
+            "quantity": 4,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.002292106000059113,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 5,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/label.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "LB-1",
+            "revision": null,
+            "description": "Label",
+            "material": null,
+            "mass_kg": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 6,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/spacer.tcad",
+            "config": null,
+            "overrides": {
+              "h": 25.0
+            },
+            "mirrored": false,
+            "number": "SP-16",
+            "revision": null,
+            "description": "Spacer",
+            "material": "PA6",
+            "mass_kg": 0.005730265000147782,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 7,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/motor.tcad",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "number": "GM-24",
+            "revision": null,
+            "description": "Gear motor 24 V",
+            "material": null,
+            "mass_kg": 1.2,
+            "vendor": "Drives Ltd",
+            "vendor_number": "DL-24-50"
+          }
+        ]
+      }
+    }
+  }
+}

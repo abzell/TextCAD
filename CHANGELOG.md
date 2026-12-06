@@ -6,6 +6,16 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for bills of materials (#42): `spec/assembly.md` § BOM defines a BOM's content. Lines
+  are members (instances and pattern and mirror copies, in source order, phantoms dissolved where
+  they stand, suppressed and `bom=exclude` ones left out) with the same file, configuration,
+  overrides, mirroring and kind; quantities count them. An indented BOM nests the lines of `made`
+  sub-assemblies; a flat one lists parts and purchased assemblies with total quantities. Item numbers
+  per list of lines, by `numbering=first_appearance|sorted_by_number`, with `item=<n>` pins that the
+  other lines skip (`E6501` for a clash). Line fields (number, mirrored number with `W6503`,
+  revision, description, material, mass, vendor) and a canonical JSON form. New `meta
+  mirrored_number`; `bom` options `numbering=`, `structure=`, `columns=`. ADR 0023 records the
+  choices. Eighteen conformance cases `asm_bom_*` and `asm_err_bom_*`, from `tools/gen_bom.py`.
 - Rules for skeletons and `uses` (#41): `spec/assembly.md` § Skeleton lets a part read a
   skeleton's parameters, datums, sketches (as profiles and paths) and connectors (as coordinate
   systems) under an alias, in the skeleton's frame, from the skeleton file's own values in the

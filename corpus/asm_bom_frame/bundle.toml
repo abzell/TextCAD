@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_bom_frame"
+entry = "assemblies/asm_bom_frame.tcad"
+units = "mm"
+license = "Apache-2.0"

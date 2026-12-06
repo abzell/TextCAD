@@ -1,0 +1,23 @@
+tcad 0.2
+
+assembly asm_err_bom_item_fraction "Invalid" {
+  meta number="FR-1" revision="A"
+  bom numbering=first_appearance structure=indented columns=[item, number, description, quantity, mass]
+
+  instance base = part("../parts/plate.tcad")
+  instance post_a = assembly("post.tcad") at=(20 mm, 20 mm, 10 mm)
+  instance post_b = assembly("post.tcad") at=(160 mm, 20 mm, 10 mm)
+  instance motor = assembly("motor.tcad") at=(100 mm, 10 mm, 10 mm) item=2.5
+  instance kit = assembly("kit.tcad") at=(60 mm, 70 mm, 10 mm)
+  instance spacer = part("../parts/spacer.tcad") at=(110 mm, 80 mm, 10 mm)
+  instance tall = part("../parts/spacer.tcad") at=(180 mm, 80 mm, 10 mm) { h = 25 mm }
+  instance shim = part("../parts/label.tcad") at=(0 mm, 0 mm, -1 mm) bom=exclude
+  instance tag_plate = part("../parts/label.tcad") at=(85 mm, 85 mm, 10 mm)
+
+  ground base
+
+  pattern spacers of=[spacer] dir=+X count=3 spacing=20 mm
+
+  config default full { }
+  config lite { suppress post_b, spacers.i3 }
+}

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "fails": true,
+  "note": "`structure=` takes `indented` or `flat`."
+}

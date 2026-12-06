@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "fails": true,
+  "note": "`bom=` takes `made`, `purchased`, `phantom` or `exclude`."
+}

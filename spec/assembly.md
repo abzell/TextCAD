@@ -7,7 +7,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
-`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), and the part
+`pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
+with § BOM (#42), and the part
 side (§ `meta`, § `connector`,
 § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
@@ -143,6 +144,7 @@ meta number="HC-110-014" revision="B" kind=made vendor="" mass=0.84 kg color=(0.
 | Key | Value | Use |
 | --- | --- | --- |
 | `number` | string | part number (BOM, STEP product id) |
+| `mirrored_number` | string | part number of the mirror image (BOM lines of mirror copies) |
 | `revision` | string | revision (BOM, STEP product version, `rev=` pins) |
 | `kind` | `made`, `purchased`, `phantom` | BOM classification (default `made`) |
 | `vendor`, `vendor_number` | string | purchased parts |
@@ -190,9 +192,9 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
-(§ Repetition and variation), and `skeleton(...)` as an instance source (§ Skeleton). The other
-statements and the `instance` argument `bom=` are drafts; a tool that does not support one yet
-reports `E0001`.
+(§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM), and
+`skeleton(...)` as an instance source (§ Skeleton). The other statements are drafts; a tool that does
+not support one yet reports `E0001`.
 
 ```
 tcad 0.2
@@ -227,13 +229,13 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | --- | --- |
 | `meta` | as for parts (`kind=phantom` makes the assembly transparent in the BOM) |
 | `param` | as for parts; assembly parameters may be passed to instances and drive joints |
-| `instance` | `instance <name> = part("<path>") \| assembly("<path>") \| skeleton("<path>")`, then optional `config=<name>`, `rev="<revision>"`, `at=(x, y, z)`, `rotate=[(axis, angle), ...]`, flag `flexible` (sub-assemblies), `bom=made\|purchased\|phantom\|exclude`, `suppress if <expr>`, an optional override block `{ param = expr; ... }` and an optional `@hint(...)` |
+| `instance` | `instance <name> = part("<path>") \| assembly("<path>") \| skeleton("<path>")`, then optional `config=<name>`, `rev="<revision>"`, `at=(x, y, z)`, `rotate=[(axis, angle), ...]`, flag `flexible` (sub-assemblies), `bom=made\|purchased\|phantom\|exclude`, `item=<n>` (§ BOM), `suppress if <expr>`, an optional override block `{ param = expr; ... }` and an optional `@hint(...)` |
 | `ground` | `ground <instance>`: fixes the instance where its `at=` and `rotate=` place it (at the assembly origin without them). `ground` takes no arguments (`E5001`): the placement is written once, on the instance. At least one instance is grounded (`E6012` otherwise); the first instance is **not** grounded implicitly. |
 | `mate` | `mate <name> <kind>(<ref>, <ref>[, ...]) [= <value>] { <arg> } [suppress if <expr>]` (below) |
 | `pattern` | component patterns (below) |
 | `mirror_instance` | mirrored components (below) |
 | `config` | as for parts, plus instance configuration overrides and instance suppression (below) |
-| `bom` | BOM options (below) |
+| `bom` | BOM options (§ BOM) |
 | `check` | interference and clearance checks (below) |
 | `fastener` | fastener stacks (below) |
 | `route` | routed tubes, hoses and cables (below) |
@@ -717,7 +719,7 @@ path (`cyl.rod`) and its transform in the top assembly's frame.
 
 ## Repetition and variation
 
-Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM, a draft (#42).
+Status: **normative** (format 0.2, #40). How a BOM lists a mirror copy is § BOM (#42).
 
 ```
 pattern bolts of=[bolt, washer] follow=flange.seat                 # one copy per instance of the connector
@@ -989,18 +991,157 @@ table and, from Phase 3, as PMI items of the assembly. The parts welded into one
 
 ## BOM
 
+Status: **normative** (format 0.2, #42).
+
 ```
-bom numbering=first_appearance structure=indented columns=[number, revision, description, material, mass, kind]
+assembly frame "Frame with posts and a motor" {
+  meta number="FR-1" revision="A"
+  bom numbering=first_appearance structure=indented columns=[item, number, description, quantity, mass]
+
+  instance base = part("../parts/plate.tcad")
+  instance motor = assembly("motor.tcad") at=(100 mm, 60 mm, 10 mm) item=7
+  instance shim = part("../parts/label.tcad") bom=exclude
+  ...
+}
 ```
 
-- Lines are distinct (file, configuration, overrides, mirrored) combinations; quantities count
-  instances including pattern and fastener copies, per configuration, excluding suppressed and
-  `bom=exclude` instances. `phantom` sub-assemblies are dissolved into their parent.
-- Item numbers follow `numbering=` (`first_appearance`, the default, or `sorted_by_number`) and can be
-  pinned per instance with `item=<n>` so drawings keep their balloons; a pinned number used twice is
-  `E6501`.
-- How a BOM is presented (table, CSV, JSON) is up to tools; its lines, quantities and item numbers are
-  defined here.
+The format defines a BOM's **content**: its lines, their quantities, item numbers and fields, and a
+canonical JSON form (below) in which tools and conformance cases compare BOMs exactly. How a BOM is
+shown (a table, CSV, a drawing's parts list) is up to tools.
+
+### Options
+
+`bom` may appear once in an assembly (`E2303`). It takes:
+
+| Argument | Values | Default |
+| --- | --- | --- |
+| `numbering=` | `first_appearance`, `sorted_by_number` | `first_appearance` |
+| `structure=` | `indented`, `flat` | `indented` |
+| `columns=` | a list of `item`, `quantity`, `number`, `revision`, `description`, `kind`, `material`, `mass`, `vendor`, `vendor_number`, `file`, `config` | `[item, number, description, quantity]` |
+
+An unknown value is `E2501`; an unknown argument, a flag or a repeated argument is `E5001`.
+`columns=` says which fields a table shows and in which order; it does not change the lines. The
+options of the assembly a BOM is made for apply to the whole BOM; the `bom` statements of its
+sub-assemblies apply only when the BOM is made for them.
+
+### Instances
+
+- `bom=made|purchased|phantom|exclude` on an instance overrides the BOM kind of its file (`meta
+  kind` under the configuration it builds, `made` when unset). An unknown value is `E2501`.
+- `item=<n>` pins the item number of the instance's line: a positive integer (`E2202` for another
+  type, `E2301` for zero, a negative or a fractional number). An instance whose kind is `phantom`
+  or that has `bom=exclude` has no line of its own, so `item=` on it is `E5001`; so is `item=` on a
+  skeleton instance (§ Skeleton).
+
+### Lines
+
+A BOM is made for an assembly file in one of its configurations. Each assembly in it is a
+**level**; the **members** of a level are, in the source order of the statements that make them:
+
+- each instance of the assembly that is not suppressed (§ Configurations and suppression), is not a
+  skeleton instance and does not have `bom=exclude`;
+- the copies of each `pattern` (copy `i2`, `i3`, ... in order; within a copy, its seeds in `of=`
+  order) and each `mirror_instance` (its seeds in `of=` order), except suppressed and skipped copies
+  and copies of excluded seeds. The seeds themselves are members through their `instance`
+  statements.
+
+A member whose kind is `phantom` is replaced, where it stands, by the members of its own file's level
+(none for a part), recursively: a phantom sub-assembly is dissolved into its parent.
+
+Members with the same **key** form one **line**, ordered by their first member; the line's
+**quantity** is the number of its members. The key is:
+
+- the file (its path relative to the bundle root);
+- the configuration the file is built in, by name (the file's default when the instance names
+  none; none when the file declares no configuration);
+- the values of the instance's override block, as evaluated (none without one);
+- whether the member is **mirrored**: whether an odd number of mirror copies (not opposite-hand parts)
+  lie on its path from the level, counting the dissolved phantoms between;
+- the kind.
+
+A line whose file is an assembly of kind `made` has the lines of that assembly's own level (built in
+the line's configuration, with its overrides, mirrored when the line is) as its **children**; a part,
+or an assembly of kind `purchased`, has none.
+
+- **Indented** (`structure=indented`): the BOM is the lines of the top level, each with its
+  children; quantities are per one of the parent line.
+- **Flat** (`structure=flat`): only the lines without children (parts and purchased assemblies),
+  from every level, joined by key. A flat line's quantity is the sum, over every path from the top
+  level to it, of the product of the quantities along the path; flat lines are ordered by their
+  first member in a depth-first walk of the members (descending into each `made` sub-assembly where
+  its member stands).
+
+Instances added by fastener stacks, routes and weldments, and their lines, are defined with those
+statements (§ Fastener stacks, § Routed parts, § Welds).
+
+### Item numbers
+
+Within each list of lines (each level of an indented BOM, the whole of a flat one), every line gets
+an item number:
+
+- A **pinned** line takes the number its members' `item=` gives. Two lines of the same list pinned
+  to the same number, or one line whose members pin different numbers, are `E6501`. Copies made by
+  `pattern` share their seed's line and so its pin; a mirror copy is on another line (mirrored) and
+  takes no pin from its seed.
+- The other lines take 1, 2, 3, ... in order, skipping the numbers that are pinned in the list. The
+  order is the line order for `numbering=first_appearance`; for `numbering=sorted_by_number` the
+  lines are sorted by their `number` field, compared by Unicode code points, lines without one
+  after those with one, ties in line order.
+- A flat BOM takes only the pins of the top level's lines; pins inside sub-assemblies number their
+  level of an indented BOM only.
+- The lines of a list are given in ascending item number.
+
+### Fields
+
+Each line has these fields, from its file under the line's configuration and overrides:
+
+| Field | Value |
+| --- | --- |
+| `item` | the item number |
+| `quantity` | the quantity |
+| `kind` | `made` or `purchased` |
+| `file` | the file's path relative to the bundle root |
+| `config` | the configuration's name, or `null` |
+| `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
+| `mirrored` | `true` for a mirrored line |
+| `number` | `meta number`; for a mirrored line `meta mirrored_number`, else `meta number` with `W6503`; `null` if unset |
+| `revision` | `meta revision`, or `null` |
+| `description` | the string after the part's or assembly's name, or `null` |
+| `material` | a part's material name, or `null` (and for assemblies) |
+| `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume, `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
+| `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
+| `lines` | the children, in an indented BOM, for a `made` assembly only |
+
+`W6503` is reported once per mirrored line without a mirrored number (spec/features.md § Part
+metadata), when the BOM is made.
+
+### Canonical JSON
+
+```json
+{
+  "format": "0.2",
+  "assembly": "assemblies/frame.tcad",
+  "config": "full",
+  "structure": "indented",
+  "numbering": "first_appearance",
+  "columns": ["item", "number", "description", "quantity", "mass"],
+  "lines": [
+    {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.tcad", "config": null,
+     "overrides": {}, "mirrored": false, "number": "BP-200", "revision": "B",
+     "description": "Base plate", "material": "S235", "mass_kg": 1.57, "vendor": null,
+     "vendor_number": null}
+  ]
+}
+```
+
+- `format` is the format version; `assembly` the top file; `config` its configuration (`null` when it
+  declares none); `structure`, `numbering` and `columns` the options in effect.
+- Keys appear in the order of this example and of the table above (`lines` last, where present);
+  `item` and `quantity` are integers, other numbers the shortest decimal that reads back as the same
+  binary64; strings as in RFC 8259 with only `"`, `\` and control characters escaped. Written out,
+  the document is UTF-8 with two-space indentation, one key per line, and a final line feed.
+- Two BOMs are the same when their documents are equal as JSON values, masses within a relative
+  1e-9.
 
 ## Mass properties
 
@@ -1065,20 +1206,19 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6401 | no standard fastener length fits the grip |
 | E6402 | a route cannot keep its minimum bend radius |
 | E6403 | an interference or clearance check fails |
-| E6501 | a pinned BOM item number is used twice |
-| W6503 | mirrored copy without a mirrored part number |
+| E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
+| W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | instance without material (zero mass) |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)` and the part statement `uses` (normative). The rules below add the draft statements.
+`skeleton(...)`, `bom` and the part statement `uses` (normative). The rules below add the draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) bom_decl | check_decl | fastener_decl | route_decl | weld_decl | explode_decl
+asm_item        = (* the normative ones, plus *) check_decl | fastener_decl | route_decl | weld_decl | explode_decl
                 | sketch_decl | feature_stmt ;
-bom_decl        = "bom" , { arg } ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
