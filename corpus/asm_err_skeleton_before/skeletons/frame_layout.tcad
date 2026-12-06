@@ -10,7 +10,7 @@ part frame_layout "Frame layout" {
   point b_start at=(0 mm, -gap / 2, 0 mm)
   plane bar_plane from=plane.XZ offset=gap / 2
 
-  sketch section on plane.YZ {
+  sketch rail_profile on plane.YZ {
     rect r center=(0 mm, 0 mm) w=rail_w h=rail_h
   }
   sketch spine on plane.XY {

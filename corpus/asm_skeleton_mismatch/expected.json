@@ -1,5 +1,5 @@
 {
-  "note": "As asm_skeleton_frame, but the configuration `wide` leaves `rail_b` in its default configuration, which reads the narrow layout while the assembly places the wide one: W6016 names `rail_b`, the skeleton and both configurations. The assembly is still solved and built; `rail_b` stays as long as the narrow span.",
+  "note": "As asm_skeleton_frame, but the default configuration `narrow` builds `rail_b` in its configuration `wide`, which reads the wide layout while the assembly places the narrow one: W6016 names `rail_b`, the skeleton and both configurations. The assembly is still solved and built, `rail_b` as long as the wide span. In `wide` everything agrees.",
   "codes": [
     "W6016"
   ],
@@ -7,6 +7,8 @@
   "dof": 0,
   "free": {},
   "info": [],
+  "joints": {},
+  "active": [],
   "instances": {
     "layout": {
       "file": "skeletons/frame_layout.tcad",
@@ -58,7 +60,7 @@
     },
     "rail_b": {
       "file": "parts/rail.tcad",
-      "config": "narrow",
+      "config": "wide",
       "origin_mm": [
         175.0,
         -79.9038105676658,
@@ -175,7 +177,7 @@
   },
   "volumes_mm3": {
     "rail_a": 960000.0,
-    "rail_b": 960000.0,
+    "rail_b": 1440000.0,
     "crossbar": 94247.7796076938
   },
   "configs": {
@@ -231,7 +233,7 @@
         },
         "rail_b": {
           "file": "parts/rail.tcad",
-          "config": "narrow",
+          "config": "wide",
           "origin_mm": [
             175.0,
             -79.9038105676658,
@@ -348,9 +350,11 @@
       },
       "volumes_mm3": {
         "rail_a": 960000.0,
-        "rail_b": 960000.0,
+        "rail_b": 1440000.0,
         "crossbar": 94247.7796076938
-      }
+      },
+      "joints": {},
+      "active": []
     },
     "wide": {
       "instances": {
@@ -404,7 +408,7 @@
         },
         "rail_b": {
           "file": "parts/rail.tcad",
-          "config": "narrow",
+          "config": "wide",
           "origin_mm": [
             175.0,
             -79.9038105676658,
@@ -521,9 +525,11 @@
       },
       "volumes_mm3": {
         "rail_a": 1440000.0,
-        "rail_b": 960000.0,
+        "rail_b": 1440000.0,
         "crossbar": 94247.7796076938
-      }
+      },
+      "joints": {},
+      "active": []
     }
   }
 }

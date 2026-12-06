@@ -12,10 +12,11 @@ assembly asm_skeleton_mismatch "Rail built for another layout" {
   mate b_on fastened(rail_b.seat, layout.rail_b_seat)
   mate bar_on fastened(crossbar.origin, layout.origin)
 
-  config default narrow { }
+  config default narrow { rail_b.config = wide }
   config wide {
     layout.config = wide
     rail_a.config = wide
+    rail_b.config = wide
     crossbar.config = wide
   }
 

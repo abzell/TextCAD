@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Corpus cases for skeletons and `uses` (spec/assembly.md § Skeleton; issue #41).
 
-A skeleton with no solid lays out a frame: its span, the gap between two rails, the rails' section, a
+A skeleton with no solid lays out a frame: its span, the gap between two rails, the rails' profile, a
 spine line and the frames where the rails go. Two rails read the span and extrude the skeleton's
 section; a crossbar sweeps a circle on a skeleton plane along the skeleton's spine and takes a
 skeleton connector as its own. The assembly places the skeleton, mates the parts to it, and has a
@@ -48,7 +48,7 @@ part frame_layout "Frame layout" {
   point b_start at=(0 mm, -gap / 2, 0 mm)
   plane bar_plane from=plane.XZ offset=gap / 2
 
-  sketch section on plane.YZ {
+  sketch rail_profile on plane.YZ {
     rect r center=(0 mm, 0 mm) w=rail_w h=rail_h
   }
   sketch spine on plane.XY {
@@ -70,7 +70,7 @@ part rail "Rail, as long as the layout's span" {
   uses layout = skeleton("../skeletons/frame_layout.tcad")
   param len = layout.span
 
-  extrude body from layout.section.r distance=len
+  extrude body from layout.rail_profile.r distance=len
 
   connector seat origin=(0 mm, 0 mm, 0 mm) z=+Z
   connector end origin=(len, 0 mm, 0 mm) z=+X
@@ -257,8 +257,12 @@ def frame_case():
         "instances": inst,
         "references": refs,
         "volumes_mm3": vol,
-        "configs": {"narrow": {"instances": inst, "references": refs, "volumes_mm3": vol},
-                    "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol}},
+        "joints": {},
+        "active": [],
+        "configs": {"narrow": {"instances": inst, "references": refs, "volumes_mm3": vol, "joints": {},
+                               "active": []},
+                    "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol, "joints": {},
+                             "active": []}},
         "source_hashes": {"parts/rail.tcad": part_hashes(RAIL), "parts/crossbar.tcad": part_hashes(CROSSBAR),
                           "skeletons/frame_layout.tcad": {c: source_hash(LAYOUT, c) for c in SPANS}},
         "lock_written": True,
@@ -270,26 +274,30 @@ def mismatch_case():
     case = "asm_skeleton_mismatch"
     text = ASM.replace("asm_skeleton_frame \"Frame laid out by a skeleton\"",
                        f"{case} \"Rail built for another layout\"")
-    old = "    rail_b.config = wide\n"
+    old = "  config default narrow { }\n"
     assert old in text
-    text = text.replace(old, "")
-    inst, refs, vol = results(case, "narrow")
-    winst, wrefs, wvol = results(case, "wide", {"rail_b": "narrow"})
+    text = text.replace(old, "  config default narrow { rail_b.config = wide }\n")
+    inst, refs, vol = results(case, "narrow", {"rail_b": "wide"})
+    winst, wrefs, wvol = results(case, "wide")
     expected = {
-        "note": "As asm_skeleton_frame, but the configuration `wide` leaves `rail_b` in its default "
-                "configuration, which reads the narrow layout while the assembly places the wide one: "
-                "W6016 names `rail_b`, the skeleton and both configurations. The assembly is still "
-                "solved and built; `rail_b` stays as long as the narrow span.",
+        "note": "As asm_skeleton_frame, but the default configuration `narrow` builds `rail_b` in its "
+                "configuration `wide`, which reads the wide layout while the assembly places the narrow "
+                "one: W6016 names `rail_b`, the skeleton and both configurations. The assembly is still "
+                "solved and built, `rail_b` as long as the wide span. In `wide` everything agrees.",
         "codes": ["W6016"],
         "fails": False,
         "dof": 0,
         "free": {},
         "info": [],
+        "joints": {},
+        "active": [],
         "instances": inst,
         "references": refs,
         "volumes_mm3": vol,
-        "configs": {"narrow": {"instances": inst, "references": refs, "volumes_mm3": vol},
-                    "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol}},
+        "configs": {"narrow": {"instances": inst, "references": refs, "volumes_mm3": vol, "joints": {},
+                               "active": []},
+                    "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol, "joints": {},
+                             "active": []}},
     }
     bundle(case, {**FILES, f"assemblies/{case}.tcad": text}, f"assemblies/{case}.tcad", expected)
 
@@ -317,7 +325,7 @@ def diagnostics():
         ("asm_err_skeleton_unknown_name", ["E2102"], "parts/rail.tcad", "param len = layout.span",
          "param len = layout.spam", "The layout has no parameter `spam` (the message suggests `span`)."),
         ("asm_err_skeleton_feature", ["E2102"], "skeletons/frame_layout.tcad", "  sketch spine",
-         "  extrude pad from section.r distance=5 mm\n\n  sketch spine",
+         "  extrude pad from rail_profile.r distance=5 mm\n\n  sketch spine",
          None),
         ("asm_err_skeleton_config", ["E6006"], "parts/rail.tcad", "skeleton(\"../skeletons/frame_layout.tcad\")",
          "skeleton(\"../skeletons/frame_layout.tcad\") config=wider",
