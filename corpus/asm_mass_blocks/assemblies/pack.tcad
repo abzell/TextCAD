@@ -1,0 +1,11 @@
+tcad 0.2
+
+assembly pack "Lumped pack" {
+  meta kind=purchased mass=0.5 kg com=(10 mm, 0 mm, 5 mm)
+
+  instance a = part("../parts/block.tcad")
+  instance b = part("../parts/rod.tcad") at=(60 mm, 10 mm, 0 mm)
+  instance c = part("../parts/label.tcad") at=(0 mm, 30 mm, 0 mm)
+
+  ground a
+}

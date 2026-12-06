@@ -1,0 +1,20 @@
+tcad 0.2
+
+assembly asm_mass_blocks "Blocks, cylinders and sub-assemblies on a plate" {
+  instance base = part("../parts/plate.tcad")
+  instance blk = part("../parts/block.tcad") at=(10 mm, 5 mm, 10 mm) rotate=[(+Z, 30 deg)]
+  instance cyl = part("../parts/rod.tcad") at=(80 mm, 45 mm, 25 mm) rotate=[(+X, 90 deg)]
+  instance wt = part("../parts/weight.tcad") at=(60 mm, 5 mm, 10 mm)
+  instance lbl = part("../parts/label.tcad") at=(5 mm, 50 mm, 10 mm)
+  instance shim = part("../parts/shim.tcad") at=(0 mm, 0 mm, -1 mm) bom=exclude
+  instance pk = assembly("pack.tcad") at=(0 mm, 70 mm, 0 mm) rotate=[(+Z, 90 deg)]
+  instance pr = assembly("pair.tcad") at=(120 mm, 0 mm, 0 mm)
+
+  ground base
+
+  pattern rods of=[cyl] dir=+Y count=2 spacing=30 mm
+  mirror_instance blk_r of=blk plane=base.mid.yz
+
+  config default std { }
+  config lite { suppress cyl, pk }
+}

@@ -1,0 +1,12 @@
+tcad 0.2
+
+part plate "Base plate" {
+  material "S235" density=7.85 g/cm^3
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude body from s.r distance=10 mm
+
+  connector mid origin=(50 mm, 30 mm, 10 mm) z=+Z
+}

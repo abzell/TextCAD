@@ -114,6 +114,7 @@ Every diagnostic has:
 | W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
 | E6501 | a BOM item number is pinned (`item=`) twice in one list of lines, or one line's instances pin two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number`; the line uses `meta number` |
+| W6601 | a part instance has no mass (no `meta mass` and no material density); it counts as zero in the mass properties |
 | W6016 | a part instance reads a skeleton through `uses` in another configuration than the one the same assembly places the skeleton in (the message names the part instance, the skeleton and both configurations) |
 | E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
 | E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |

@@ -6,6 +6,16 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 ## [Unreleased]
 
 ### Added
+- Rules for assembly mass properties (#43, draft): `spec/assembly.md` § Mass properties defines an
+  assembly's mass, centre of mass and inertia tensor about it (kg, mm, kg·mm²) in a configuration or a
+  sweep step, from its bodies: part instances including pattern and mirror copies, excluded and phantom
+  ones, not suppressed or skeleton instances. A part's `meta mass` scales its unit-density inertia to
+  that mass, `meta com` moves its centre; a part with neither mass nor density counts as zero with new
+  `W6601`; a sub-assembly with `meta mass` is one body, its inertia scaled. Bodies combine by rotation
+  (reflections included) and the parallel-axis rule; the tensor has negated products. Principal moments
+  ascend, the axes follow a sign rule and are right-handed; § Comparing gives the tolerances. ADR 0024
+  records the choices. Conformance cases `asm_mass_blocks` and `asm_mass_slider`, from
+  `tools/gen_mass.py`.
 - Rules for bills of materials (#42): `spec/assembly.md` § BOM defines a BOM's content. Lines
   are members (instances and pattern and mirror copies, in source order, phantoms dissolved where
   they stand, suppressed and `bom=exclude` ones left out) with the same file, configuration,

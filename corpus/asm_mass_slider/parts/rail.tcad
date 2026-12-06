@@ -1,0 +1,12 @@
+tcad 0.2
+
+part rail "Rail" {
+  material "S235" density=7.85 g/cm^3
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=300 mm h=40 mm
+  }
+  extrude body from s.r distance=20 mm
+
+  connector track origin=(0 mm, 20 mm, 20 mm) z=+X
+}

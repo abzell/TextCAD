@@ -1,0 +1,15 @@
+tcad 0.2
+
+assembly asm_mass_slider "Carriage on a rail" {
+  param pos = 100 mm doc "Carriage position, the driving value"
+
+  instance rail = part("../parts/rail.tcad")
+  instance carriage = part("../parts/carriage.tcad") at=(50 mm, 0 mm, 20 mm)
+
+  ground rail
+
+  mate slide slider(carriage.shoe, rail.track) drive=pos
+
+  config default home { pos = 0 mm }
+  config out { pos = 240 mm }
+}

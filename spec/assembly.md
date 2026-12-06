@@ -1145,10 +1145,68 @@ metadata), when the BOM is made.
 
 ## Mass properties
 
-The mass properties of an assembly are the mass, the centre of mass and the inertia tensor about the
-centre of mass of the whole assembly in its current pose, combining each instance's part properties (or its
-`meta mass` / `com` override) with the parallel axis theorem. Parts without a material are reported
-(`W6601`) and counted with zero mass.
+Status: **draft** (format 0.2, #43).
+
+The **mass properties** of an assembly, in one configuration and pose (a configuration's solution, or
+a step of a sweep, § Joints), are its mass `M`, its centre of mass `C` and its inertia tensor `I`
+about `C`, with axes parallel to the assembly's frame, and the principal moments and axes of `I`.
+Units are kg, mm and kg·mm².
+
+### Bodies
+
+The **bodies** of a level are its part instances and the bodies of its sub-assemblies, including
+pattern and mirror copies, excluded (`bom=exclude`) and phantom instances (mass is physical); not
+suppressed instances or skeleton instances. Each body has a mass `m`, a centre `c` and an inertia
+`I_c` about `c`, in its file's frame:
+
+- **A part:** `m = ρ V`, `c` its centroid and `I_c = ρ J`, where `V`, the centroid and `J` (the
+  unit-density inertia tensor about the centroid) are those of its result (spec/kernel.md § Mass
+  properties) and `ρ` the material's density. With `meta mass` (spec/features.md § Part metadata),
+  `m` is that mass, `I_c = (m / V) J`, and `c` is `meta com` if given, else the centroid.
+- **A part without a mass:** neither `meta mass` nor a material with a density: `m = 0`, `I_c = 0`,
+  and `W6601` is reported for the instance when the mass properties are made: once per such part
+  instance (nested ones by path, depth first in source order), except inside a sub-assembly whose
+  `meta mass` replaces its contents.
+- **A sub-assembly:** its own mass properties `(M_s, C_s, I_s)` in its frame, by these rules in
+  the configuration and with the overrides it is built in. With its `meta mass`, it is one body
+  instead: `m` that mass, `c` its `meta com` if given, else `C_s`, and `I_c = (m / M_s) I_s` (`0`
+  when `M_s = 0`).
+
+### Combination
+
+With `(R, t)` the placement of a body in the level's frame (its rotation, which is a reflection for a
+mirror copy, and translation), the body contributes
+
+```
+c_w = R c + t          I_w = R I_c Rᵀ
+```
+
+and the level's mass properties are
+
+```
+M = Σ m        C = (Σ m c_w) / M        I = Σ ( I_w + m ((d · d) E − d dᵀ) ),   d = c_w − C
+```
+
+with `E` the identity. `I` is the tensor with the moments on its diagonal and the negated products
+of inertia off it (`I_xy = −∫ x y dm`). When `M = 0`, `C` is the level's origin and `I = 0`. The
+assembly's own `meta mass` and `meta com` replace its computed values in the same way as for a
+sub-assembly; tools should report the computed values alongside.
+
+### Principal moments and axes
+
+The principal moments are the eigenvalues of `I` in ascending order, `I₁ ≤ I₂ ≤ I₃`; the
+principal axes `a₁, a₂, a₃` are unit eigenvectors. `a₁` and `a₂` each have their component of
+largest magnitude positive (the first such component, in x, y, z order, where two are equal within
+1e-12); `a₃ = a₁ × a₂`, so that the axes are right-handed. Where two moments are equal (within a
+relative 1e-9 of `I₃`), the axes in their plane are not determined; tools may give any that meet
+these rules.
+
+### Comparing
+
+Two results are the same when the masses agree within a relative 1e-6, the centres within 1e-5 mm
+(T2, spec/kernel.md), every component of the tensors and the principal moments within 1e-6 of the
+largest principal moment, and each principal axis whose moment is separated from the others by more
+than 1e-6 of the largest moment within 1e-6 (as unit vectors).
 
 ## Checks
 
@@ -1208,7 +1266,7 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6403 | an interference or clearance check fails |
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
-| W6601 | instance without material (zero mass) |
+| W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 

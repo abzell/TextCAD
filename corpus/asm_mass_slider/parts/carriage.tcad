@@ -1,0 +1,12 @@
+tcad 0.2
+
+part carriage "Carriage" {
+  material "6061" density=2.7 g/cm^3
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude body from s.r distance=30 mm
+
+  connector shoe origin=(0 mm, 20 mm, 0 mm) z=+X
+}
